@@ -1,0 +1,10 @@
+{
+  "name": "Frascos e Intensidad — Perfumes y Pedidos",
+  "short_name": "Frascos e Intensidad",
+  "description": "Elige tu frasco e intensidad, revisa precios al día y haz tu pedido por WhatsApp.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1c2e",
+  "theme_color": "#0f1c2e"
+}
