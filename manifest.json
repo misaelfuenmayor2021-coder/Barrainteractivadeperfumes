@@ -1,0 +1,18 @@
+{
+  "name": "Fitocosmética, Perfumes, Productos y Servicios al 100%",
+  "short_name": "Fitocosmética y Perfumes",
+  "description": "Elige tu frasco e intensidad, consulta +600 fragancias y calcula precios al detal y al mayor en USD y Bs. BCV.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1c2e",
+  "theme_color": "#0f1c2e",
+  "icons": [
+    {
+      "src": "./1000919928.jpg",
+      "sizes": "any",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
