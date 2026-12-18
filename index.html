@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo de Fragancias — Fitocosmética, Perfumes, Productos y Servicios al 100%</title>
+  <link rel="canonical" href="https://misaelfuenmayor2021-coder.github.io/Fraganciasdisponibles-/" />
+  <style>
+    :root {
+      --bg-dark: #0f1c2e;
+      --bg-card: #16263d;
+      --gold: #d4af37;
+      --gold-light: #f3d778;
+      --text-light: #f4f6f9;
+      --text-muted: #b0bec5;
+      --green: #25d366;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #1b3150 0%, var(--bg-dark) 100%);
+      color: var(--text-light);
+      min-height: 100vh;
+      padding: 18px 12px 40px;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      background: rgba(22, 38, 61, 0.96);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+    h1 { color: var(--gold-light); font-size: 1.25rem; }
+    .sub { color: var(--text-muted); font-size: 0.85rem; margin-top: 4px; }
+    .btn-calc {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #0f1c2e;
+      text-decoration: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+    .search-box {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(212, 175, 55, 0.6);
+      background: #0d1b2d;
+      color: #fff;
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: #102035;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-title { color: var(--gold-light); font-weight: 800; font-size: 0.95rem; }
+    .card-cat { color: var(--text-muted); font-size: 0.78rem; margin-top: 2px; }
+    .btn-select {
+      background: var(--green);
+      color: #06210f;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <div>
+        <h1>Catálogo de Fragancias</h1>
+        <div class="sub">Elige una fragancia para enviarla a la Barra Interactiva (calculadora de frasco, intensidad y precio)</div>
+      </div>
+      <a class="btn-calc" href="https://misaelfuenmayor2021-coder.github.io/Barrainteractivadeperfumes/">Ir a Barra Interactiva</a>
+    </div>
+
+    <input type="text" id="searchInput" class="search-box" placeholder="Buscar fragancia (ej. Swiss Army, La Vie Est Belle)..." oninput="renderCards()" />
+    <div class="grid" id="cardsGrid"></div>
+  </div>
+
+  <script>
+    const CALC_URL = "https://misaelfuenmayor2021-coder.github.io/Barrainteractivadeperfumes/";
+    const STORAGE_KEY_SELECTED_NAME = "fito_fragancia_elegida_v1";
+    const STORAGE_KEY_SELECTED_NAME_V2 = "fito_fragancia_elegida_v2";
+    const STORAGE_KEY_SELECTED_OBJ = "fito_fragancia_elegida_detalle_v1";
+
+    const sampleFragrances = [
+      { name: "Swiss Army", category: "Masculina / Clásica" },
+      { name: "La Vie Est Belle", category: "Femenina / Floral Gourmand" },
+      { name: "Acqua di Giò", category: "Masculina / Cítrica Acuática" },
+      { name: "Good Girl", category: "Femenina / Oriental Floral" }
+    ];
+
+    function sendToCalculator(item) {
+      try {
+        localStorage.setItem(STORAGE_KEY_SELECTED_NAME, item.name);
+        localStorage.setItem(STORAGE_KEY_SELECTED_NAME_V2, item.name);
+        localStorage.setItem(STORAGE_KEY_SELECTED_OBJ, JSON.stringify({
+          fragancia: item.name,
+          categoria: item.category,
+          stock: "Disponible",
+          seleccionadoEn: Date.now()
+        }));
+      } catch (e) {}
+
+      const target = `${CALC_URL}?fragancia=${encodeURIComponent(item.name)}&categoria=${encodeURIComponent(item.category)}&stock=Disponible`;
+      window.location.href = target;
+    }
+
+    function renderCards() {
+      const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+      const filtered = sampleFragrances.filter(f =>
+        f.name.toLowerCase().includes(q) || f.category.toLowerCase().includes(q)
+      );
+      const grid = document.getElementById("cardsGrid");
+      grid.innerHTML = filtered.map((f, idx) => `
+        <div class="card">
+          <div>
+            <div class="card-title">${f.name}</div>
+            <div class="card-cat">${f.category}</div>
+          </div>
+          <button type="button" class="btn-select" onclick="sendToCalculator(sampleFragrances[${idx}])">
+            Cotizar en Barra Interactiva
+          </button>
+        </div>
+      `).join("");
+    }
+
+    renderCards();
+  </script>
+</body>
+</html>
