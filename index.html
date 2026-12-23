@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta name="theme-color" content="#0f1c2e" />
+  <title>Fitocosmética, Perfumes, Productos y Servicios al 100%</title>
+
+  <!-- Conexión con GitHub Pages, manifiesto PWA e ícono de instalación -->
+  <link rel="canonical" href="https://misaelfuenmayor2021-coder.github.io/Barrainteractivadeperfumes/" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./1000919928.jpg" />
+  <link rel="apple-touch-icon" href="./1000919928.jpg" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Fitocosmética y Perfumes" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Fitocosmética, Perfumes, Productos y Servicios al 100%" />
+  <meta property="og:description" content="Elige tu frasco e intensidad, consulta +600 fragancias y calcula precios al detal y al mayor en USD y Bs. BCV." />
+  <meta property="og:image" content="./1000919928.jpg" />
+  <meta property="og:url" content="https://misaelfuenmayor2021-coder.github.io/Barrainteractivadeperfumes/" />
+
+  <style>
+    :root {
+      --bg-dark: #0f1c2e;
+      --bg-card: #16263d;
+      --bg-inner: #102035;
+      --gold: #d4af37;
+      --gold-light: #f3d778;
+      --gold-soft: #f7e8b5;
+      --text-light: #f4f6f9;
+      --text-muted: #b0bec5;
+      --row-even: #f5f3ec;
+      --row-odd: #ffffff;
+      --bs-green: #1b5e20;
+      --bs-bright: #81c784;
+      --cart-green: #25d366;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1b3150 0%, var(--bg-dark) 100%);
+      color: var(--text-light);
+      min-height: 100vh;
+      padding-top: 112px;
+      padding-bottom: 44px;
+      padding-left: 8px;
+      padding-right: 8px;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-top: 86px;
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+
+    body.strip-condensed {
+      padding-top: 76px;
+    }
+
+    @media (min-width: 768px) {
+      body.strip-condensed {
+        padding-top: 54px;
+      }
+    }
+
+    /* ======================================================================
+       BARRA SUPERIOR COMPACTA, SIN RECORTE Y CON BOTÓN "PEDIDO" SIEMPRE VISIBLE
+       ====================================================================== */
+    .anchored-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      z-index: 1000;
+      background: rgba(12, 24, 41, 0.98);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--gold);
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.65);
+      padding: 6px 8px;
+      transition: padding 0.2s ease;
+      overflow-x: hidden;
+    }
+
+    .anchored-bar.condensed { padding: 4px 8px; }
+
+    .anchored-inner {
+      width: 100%;
+      max-width: 1160px;
+      min-width: 0;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .bar-main-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .bar-group, .bar-action-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .condense-btn {
+      background: #102035;
+      border: 1px solid rgba(212, 175, 55, 0.75);
+      color: var(--gold-light);
+      border-radius: 16px;
+      padding: 4px 9px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .condense-btn:hover { background: var(--gold); color: #0f1c2e; }
+
+    .mode-pill {
+      display: inline-flex;
+      flex-wrap: nowrap;
+      background: #0a1422;
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 2px;
+      gap: 2px;
+      min-width: 0;
+      max-width: 100%;
+      flex-shrink: 0;
+    }
+
+    .mode-pill button {
+      border: none;
+      background: transparent;
+      color: var(--gold-light);
+      padding: 4px 7px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.66rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 440px) {
+      .mode-pill button { padding: 4px 10px; font-size: 0.72rem; }
+    }
+
+    .mode-pill button.active {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #0f1c2e;
+    }
+
+    .bcv-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      padding: 3px 7px;
+      border-radius: 16px;
+      font-size: 0.7rem;
+      min-width: 0;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .bcv-badge a { color: var(--gold-light); font-weight: 800; text-decoration: underline; }
+
+    .bcv-badge input {
+      width: 58px;
+      background: #09121e;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-weight: 800;
+      border-radius: 5px;
+      padding: 2px 4px;
+      text-align: right;
+      font-size: 0.7rem;
+    }
+
+    .anchored-bar.condensed .bcv-badge,
+    .anchored-bar.condensed .share-top-btn,
+    .anchored-bar.condensed .install-top-btn,
+    .anchored-bar.condensed .wa-top-link { display: none; }
+
+    .share-top-btn, .install-top-btn {
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      border-radius: 16px;
+      padding: 4px 8px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .share-top-btn:hover { background: var(--gold); color: #0f1c2e; }
+    .install-top-btn { background: #162842; color: var(--gold-soft); }
+
+    .wa-top-link {
+      background: rgba(37, 211, 102, 0.16);
+      border: 1px solid rgba(37, 211, 102, 0.65);
+      color: var(--bs-bright);
+      text-decoration: none;
+      border-radius: 16px;
+      padding: 4px 8px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .cart-trigger-btn {
+      background: linear-gradient(135deg, #25d366, #1ebe5d);
+      color: #06210f;
+      border: 1px solid #80f2a8;
+      border-radius: 18px;
+      padding: 5px 11px;
+      font-weight: 900;
+      font-size: 0.74rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 0 12px rgba(37, 211, 102, 0.42);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .cart-count {
+      background: #0f1c2e;
+      color: #ffffff;
+      padding: 1px 6px;
+      border-radius: 10px;
+      font-size: 0.7rem;
+      font-weight: 900;
+    }
+
+    .bar-live-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px 8px;
+      font-size: 0.71rem;
+      color: var(--gold-soft);
+      padding-top: 3px;
+      border-top: 1px dashed rgba(212, 175, 55, 0.28);
+    }
+
+    .anchored-bar.condensed .bar-live-strip { display: none; }
+    .bar-live-prices { display: inline-flex; flex-wrap: wrap; gap: 7px; font-weight: 800; }
+    .bar-live-prices .usd-tag { color: var(--gold-light); }
+    .bar-live-prices .bs-tag { color: var(--bs-bright); }
+
+    /* ======================================================================
+       CONTENEDOR PRINCIPAL
+       ====================================================================== */
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      background: rgba(22, 38, 61, 0.96);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 12px 10px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 768px) { .container { padding: 18px 20px; } }
+    @media (min-width: 1200px) { .container { max-width: 1160px; } }
+
+    header {
+      text-align: center;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      padding-bottom: 10px;
+    }
+
+    .brand-hero-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    @media (min-width: 680px) {
+      .brand-hero-row { flex-direction: row; text-align: left; gap: 13px; }
+    }
+
+    .brand-emblem-img {
+      width: 78px;
+      height: 78px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+      background: #0d1b2d;
+    }
+
+    header h1 { color: var(--gold-light); font-size: 1.1rem; text-transform: uppercase; }
+    @media (min-width: 768px) { header h1 { font-size: 1.42rem; } }
+    header p { color: var(--text-muted); font-size: 0.8rem; margin-top: 3px; }
+
+    .header-actions {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+    }
+
+    @media (min-width: 680px) { .header-actions { justify-content: flex-start; } }
+    .bcv-link-row a { color: var(--gold-light); text-decoration: underline; font-weight: 700; }
+
+    .btn-install-app {
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold-light);
+      border: 1.5px solid var(--gold);
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-header-pedido {
+      background: linear-gradient(135deg, #25d366, #1ebe5d);
+      color: #06210f;
+      border: 1px solid #80f2a8;
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .install-tip { margin-top: 6px; font-size: 0.76rem; color: var(--gold-soft); min-height: 14px; }
+
+    /* ======================================================================
+       BANNER DE FRAGANCIA + RESPaldo HÍBRIDO / PDF OPCIONAL DISCRETO
+       ====================================================================== */
+    .perfume-bridge-banner {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.15) 0%, rgba(16, 32, 53, 0.95) 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (min-width: 720px) {
+      .perfume-bridge-banner { flex-direction: row; align-items: center; justify-content: space-between; padding: 11px 14px; }
+    }
+
+    .perfume-bridge-kicker { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; color: var(--gold-soft); }
+    .perfume-bridge-name { font-size: 0.95rem; font-weight: 900; color: var(--gold-light); margin-top: 2px; }
+    .perfume-bridge-meta { font-size: 0.75rem; color: var(--bs-bright); font-weight: 700; margin-top: 2px; }
+
+    .perfume-bridge-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+    .btn-bridge-catalog {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #0f1c2e;
+      text-decoration: none;
+      border: none;
+      border-radius: 9px;
+      padding: 6px 11px;
+      font-size: 0.75rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .btn-bridge-clear {
+      background: #102035;
+      color: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Botón opcional discreto para desplegar la hoja PDF sin alterar la interfaz */
+    .pdf-fallback-trigger-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn-pdf-fallback {
+      background: rgba(16, 32, 53, 0.92);
+      border: 1px dashed rgba(212, 175, 55, 0.75);
+      color: var(--gold-soft);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .btn-pdf-fallback:hover {
+      background: rgba(212, 175, 55, 0.18);
+      color: var(--gold-light);
+    }
+
+    .pdf-fallback-drawer {
+      display: none;
+      background: #0b1626;
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .pdf-fallback-drawer.open { display: block; }
+
+    .pdf-drawer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .pdf-drawer-title {
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: var(--gold-light);
+    }
+
+    .pdf-drawer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn-pdf-download {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #0f1c2e;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.75rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .btn-pdf-wa-share {
+      background: linear-gradient(135deg, #25d366, #1ebe5d);
+      color: #06210f;
+      border: 1px solid #80f2a8;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.75rem;
+      font-weight: 900;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pdf-instructions {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.42;
+      margin-bottom: 8px;
+    }
+
+    .pdf-hybrid-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .pdf-hybrid-input-row input {
+      flex: 1 1 220px;
+      background: #102035;
+      border: 1px solid var(--gold);
+      color: #fff;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+    }
+
+    .pdf-list-preview {
+      max-height: 180px;
+      overflow-y: auto;
+      background: #08101c;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 0.77rem;
+      user-select: text;
+    }
+
+    .pdf-list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 6px;
+      border-bottom: 1px dashed rgba(212, 175, 55, 0.18);
+    }
+
+    .pdf-list-item:last-child { border-bottom: none; }
+
+    .btn-use-perfume {
+      background: #182e4d;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* ======================================================================
+       CONFIGURADOR PRINCIPAL + DESTACADO 70% RECOMENDADO
+       ====================================================================== */
+    .section-label {
+      font-size: 0.75rem;
+      color: var(--gold-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+
+    .config-card {
+      width: 100%;
+      background: linear-gradient(135deg, #102035 0%, #1b3150 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 11px 10px;
+      margin-bottom: 14px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .config-card.recommended-70 {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 0 2px rgba(243, 215, 120, 0.35), 0 10px 26px rgba(0, 0, 0, 0.42);
+      background: linear-gradient(135deg, #12243b 0%, #233b5c 100%);
+    }
+
+    @media (min-width: 768px) { .config-card { padding: 15px; } }
+
+    .bottle-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    @media (min-width: 480px) { .bottle-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 680px) { .bottle-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+    .bottle-choice-btn {
+      background: #182e4d;
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
+      color: var(--text-light);
+      padding: 7px 6px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .bottle-choice-btn svg { width: 17px; height: 20px; fill: currentColor; }
+    .bottle-choice-btn.active {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #0f1c2e;
+      font-weight: 800;
+      border-color: #fff;
+    }
+
+    .ref-caption { margin-top: 5px; font-size: 0.73rem; color: var(--text-muted); }
+    .config-divider { border: none; border-top: 1px solid rgba(212, 175, 55, 0.28); margin: 10px 0; }
+
+    .config-top { display: flex; flex-direction: column; gap: 9px; }
+    @media (min-width: 700px) {
+      .config-top { flex-direction: row; justify-content: space-between; align-items: flex-start; gap: 14px; }
+    }
+
+    .selected-summary { font-size: 0.86rem; line-height: 1.4; flex: 1 1 auto; }
+    .selected-summary strong { color: var(--gold-light); }
+    .min-rule-note { margin-top: 3px; font-size: 0.76rem; color: var(--gold-soft); font-weight: 700; }
+
+    .pct-counter-box {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      background: #0b1626;
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 5px 8px;
+      margin-top: 6px;
+    }
+
+    .pct-step-btn {
+      background: #182e4d;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .pct-big-num { font-size: 1.28rem; font-weight: 900; color: var(--gold-light); min-width: 48px; text-align: center; }
+
+    .quick-presets { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+    .preset-pill-btn {
+      background: #102035;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      color: var(--gold-soft);
+      border-radius: 14px;
+      padding: 4px 9px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .preset-pill-btn.active { background: var(--gold); color: #0f1c2e; }
+
+    .recommended-70-banner {
+      display: none;
+      margin-top: 8px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.24), rgba(37, 211, 102, 0.14));
+      border: 1px solid var(--gold-light);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      line-height: 1.38;
+    }
+    .recommended-70-banner.show { display: block; }
+
+    .price-display {
+      background: rgba(11, 22, 38, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    @media (min-width: 700px) {
+      .price-display { text-align: right; background: transparent; border: none; padding: 0; flex-shrink: 0; }
+    }
+
+    .price-display .usd { font-size: 1.48rem; font-weight: 800; color: #fff; }
+    .price-display .bs { font-size: 0.9rem; font-weight: 700; color: var(--bs-bright); }
+    .price-display .unit-wholesale-callout {
+      margin-top: 5px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: rgba(37, 211, 102, 0.14);
+      border: 1px solid rgba(37, 211, 102, 0.55);
+      color: var(--gold-soft);
+      font-size: 0.76rem;
+    }
+    .price-display .bcv-sub { font-size: 0.73rem; color: var(--gold-soft); margin-top: 4px; }
+    .price-display .bcv-sub a { color: var(--gold-light); text-decoration: underline; }
+
+    input[type="range"] { display: block; width: 100%; accent-color: var(--gold); cursor: pointer; height: 10px; margin: 9px 0 7px; }
+
+    .intensity-brief {
+      font-size: 0.79rem;
+      color: var(--gold-soft);
+      background: rgba(212, 175, 55, 0.1);
+      border-left: 3px solid var(--gold);
+      padding: 7px 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .tech-drawer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+      background: rgba(11, 22, 38, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 10px;
+      padding: 7px 9px;
+      margin-bottom: 10px;
+    }
+
+    .tech-drawer-toggle {
+      background: #182e4d;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tech-jump-select {
+      background: #0b1626;
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      color: var(--gold-light);
+      border-radius: 7px;
+      padding: 4px 7px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .tech-drawer-panel {
+      display: none;
+      background: #0b1626;
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      border-radius: 10px;
+      padding: 10px 11px;
+      margin-bottom: 10px;
+      font-size: 0.79rem;
+    }
+    .tech-drawer-panel.open { display: block; }
+    .tech-panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; border-bottom: 1px solid rgba(212, 175, 55, 0.25); padding-bottom: 5px; margin-bottom: 7px; }
+    .tech-badge { background: rgba(243, 215, 120, 0.16); border: 1px solid rgba(212, 175, 55, 0.55); color: var(--gold-light); font-size: 0.69rem; font-weight: 800; padding: 2px 8px; border-radius: 12px; }
+    .tech-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    @media (min-width: 768px) { .tech-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 12px; } .tech-item-wide { grid-column: 1 / -1; } }
+    .tech-item { background: rgba(22, 38, 61, 0.55); border-radius: 8px; padding: 6px 9px; }
+    .tech-item strong { color: var(--gold-light); display: block; font-size: 0.74rem; margin-bottom: 2px; }
+
+    .add-actions { display: flex; flex-direction: column; gap: 7px; }
+    @media (min-width: 600px) { .add-actions { flex-direction: row; flex-wrap: wrap; align-items: center; } }
+
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #0a1524;
+      border: 1.5px solid var(--gold);
+      border-radius: 9px;
+      min-width: 108px;
+    }
+
+    .qty-control button { background: transparent; border: none; color: var(--gold-light); font-size: 1rem; font-weight: 800; padding: 5px 10px; cursor: pointer; }
+    .qty-control span { padding: 0 9px; font-weight: 800; font-size: 0.88rem; }
+
+    .btn-add-compact {
+      background: linear-gradient(135deg, #25d366 0%, #19b854 100%);
+      color: #051d0d;
+      border: 1.5px solid var(--gold-light);
+      border-radius: 9px;
+      padding: 6px 12px;
+      font-size: 0.79rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .btn-wa-direct {
+      background: #182e4d;
+      color: var(--bs-bright);
+      text-decoration: none;
+      border-radius: 9px;
+      padding: 6px 12px;
+      font-size: 0.79rem;
+      font-weight: 800;
+      border: 1px solid rgba(37, 211, 102, 0.65);
+      text-align: center;
+    }
+
+    .fragrance-consult-box {
+      margin-top: 10px;
+      background: rgba(37, 211, 102, 0.08);
+      border: 1.5px solid rgba(37, 211, 102, 0.55);
+      border-radius: 12px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    @media (min-width: 760px) { .fragrance-consult-box { flex-direction: row; align-items: center; justify-content: space-between; } }
+    .fragrance-consult-text { font-size: 0.8rem; line-height: 1.42; }
+    .fragrance-consult-sub { display: block; margin-top: 3px; font-size: 0.75rem; color: var(--bs-bright); font-weight: 700; }
+
+    .btn-wa-fragrance {
+      background: linear-gradient(135deg, #25d366, #1ebe5d);
+      color: #06210f;
+      text-decoration: none;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid #69eb97;
+    }
+
+    /* ======================================================================
+       VISOR DE PEDIDO + TABLA + COMPARTIR + DRAWER
+       ====================================================================== */
+    .live-cart-section {
+      background: linear-gradient(135deg, #0d1b2d 0%, #152942 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 12px 10px;
+      margin-bottom: 16px;
+    }
+
+    .live-cart-section.highlighted-focus { border-color: var(--cart-green); box-shadow: 0 0 0 2px rgba(37, 211, 102, 0.45); }
+    .live-cart-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 7px; padding-bottom: 9px; margin-bottom: 10px; border-bottom: 1px solid rgba(212, 175, 55, 0.35); }
+    .live-cart-title { font-size: 0.9rem; font-weight: 900; color: var(--gold-light); text-transform: uppercase; }
+    .live-cart-pill { background: rgba(37, 211, 102, 0.16); border: 1px solid rgba(37, 211, 102, 0.6); color: var(--bs-bright); font-size: 0.71rem; font-weight: 800; padding: 2px 8px; border-radius: 12px; }
+    .btn-clear-cart { background: rgba(198, 40, 40, 0.22); border: 1px solid rgba(239, 154, 154, 0.65); color: #ffcdd2; border-radius: 8px; padding: 5px 9px; font-size: 0.72rem; font-weight: 800; cursor: pointer; }
+    .btn-expand-cart { background: #182e4d; border: 1px solid var(--gold); color: var(--gold-light); border-radius: 8px; padding: 5px 9px; font-size: 0.72rem; font-weight: 800; cursor: pointer; }
+    .live-cart-empty { background: rgba(11, 22, 38, 0.65); border: 1px dashed rgba(212, 175, 55, 0.4); border-radius: 10px; padding: 11px; font-size: 0.8rem; color: var(--text-muted); text-align: center; }
+    .live-cart-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 10px; }
+    .live-cart-item { background: #0b1626; border: 1px solid rgba(212, 175, 55, 0.42); border-radius: 10px; padding: 9px 10px; display: flex; flex-direction: column; gap: 7px; }
+    .live-cart-item-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 7px; }
+    .live-cart-item-title { font-size: 0.85rem; font-weight: 800; color: var(--gold-light); }
+    .live-cart-item-perfume { font-size: 0.78rem; font-weight: 800; color: #fff; }
+    .live-cart-item-meta, .live-cart-item-unit { font-size: 0.74rem; color: var(--text-muted); }
+    .live-cart-item-unit { color: var(--bs-bright); font-weight: 700; }
+    .live-cart-item-usd { font-size: 0.87rem; font-weight: 900; color: #fff; display: block; }
+    .live-cart-item-bs { font-size: 0.73rem; font-weight: 700; color: var(--bs-bright); display: block; }
+    .live-cart-item-controls { display: flex; justify-content: space-between; align-items: center; padding-top: 6px; border-top: 1px dashed rgba(212, 175, 55, 0.22); }
+    .mini-qty-group { display: inline-flex; align-items: center; background: #12233b; border: 1px solid rgba(212, 175, 55, 0.65); border-radius: 8px; }
+    .mini-qty-group button { background: transparent; border: none; color: var(--gold-light); font-weight: 900; padding: 4px 10px; cursor: pointer; }
+    .mini-qty-group span { padding: 0 8px; font-size: 0.83rem; font-weight: 800; }
+    .remove-item-btn { background: #c62828; color: #fff; border: none; border-radius: 7px; padding: 5px 10px; cursor: pointer; font-size: 0.74rem; font-weight: 800; }
+    .live-cart-summary-bar { background: rgba(11, 22, 38, 0.85); border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 10px; padding: 10px 11px; display: flex; flex-direction: column; gap: 9px; }
+    @media (min-width: 720px) { .live-cart-summary-bar { flex-direction: row; align-items: center; justify-content: space-between; } }
+    .live-cart-total-usd { font-size: 1.2rem; font-weight: 900; color: var(--gold-light); }
+    .live-cart-total-bs { font-size: 0.84rem; font-weight: 800; color: var(--bs-bright); }
+    .live-cart-avg-unit { font-size: 0.76rem; font-weight: 800; color: var(--gold-soft); }
+    .live-cart-wa-btn { background: linear-gradient(135deg, #25d366, #1ebe5d); color: #06210f; text-decoration: none; border-radius: 10px; padding: 9px 13px; font-size: 0.82rem; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+
+    .table-header-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 7px; margin-bottom: 7px; }
+    .toggle-table-btn { background: var(--bg-inner); border: 1.5px solid var(--gold); color: var(--gold-light); border-radius: 9px; padding: 5px 11px; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
+    .table-wrapper { width: 100%; overflow: auto; max-height: 340px; border-radius: 10px; border: 1.5px solid var(--gold); background: #fff; }
+    .table-wrapper.hidden-table { display: none; }
+    table { width: 100%; min-width: 390px; border-collapse: collapse; text-align: center; color: #142236; }
+    thead th { position: sticky; top: 0; background: #13253d; color: var(--gold-light); padding: 6px 3px; font-size: 0.68rem; border-bottom: 2px solid var(--gold); }
+    tbody tr:nth-child(odd) { background: var(--row-odd); }
+    tbody tr:nth-child(even) { background: var(--row-even); }
+    tbody tr.highlight-70 { background: #fff8dc; }
+    tbody tr.selected-row td:first-child { background: #f3d778; color: #0f1c2e; font-weight: 900; }
+    td { padding: 5px 2px; border-bottom: 1px solid #dcd6c4; font-size: 0.68rem; font-weight: 700; }
+    tbody td.price-cell { cursor: pointer; }
+    tbody td.cell-active { background-color: rgba(212, 175, 55, 0.34); box-shadow: inset 0 0 0 2px #b88b12; }
+    .cell-usd { display: block; color: #0f1c2e; font-weight: 800; }
+    .cell-bs { display: block; font-size: 0.6rem; color: var(--bs-green); }
+
+    .share-card { margin-top: 16px; background: var(--bg-inner); border: 1.5px solid var(--gold); border-radius: 12px; padding: 13px 10px; text-align: center; }
+    .share-card h3 { color: var(--gold-light); font-size: 0.98rem; margin-bottom: 4px; }
+    .share-card p { color: var(--text-muted); font-size: 0.8rem; margin-bottom: 10px; }
+    .btn-share { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: #0f1c2e; border: none; border-radius: 10px; padding: 9px 15px; font-weight: 800; font-size: 0.84rem; cursor: pointer; }
+    .share-feedback { margin-top: 7px; font-size: 0.78rem; color: var(--bs-bright); font-weight: 700; min-height: 16px; }
+    .social-links { margin-top: 12px; padding-top: 11px; border-top: 1px solid rgba(212, 175, 55, 0.28); display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
+    .social-pill { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; padding: 7px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 800; }
+    .social-pill.wa-pill { background: linear-gradient(135deg, #25d366, #1ebe5d); color: #06210f; }
+    .social-pill.ig-pill { background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af); color: #fff; }
+    .social-pill.tt-pill { background: #101318; color: #fff; border: 1.5px solid #25f4ee; }
+    .social-pill.yt-pill { background: linear-gradient(135deg, #ff1e1e, #d90404); color: #fff; }
+
+    .cart-drawer-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); z-index: 2000; display: none; justify-content: flex-end; }
+    .cart-drawer-overlay.open { display: flex; }
+    .cart-drawer { width: 100%; max-width: 420px; background: #122238; border-left: 2px solid var(--gold); height: 100%; display: flex; flex-direction: column; padding: 16px; }
+    .cart-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(212, 175, 55, 0.4); padding-bottom: 10px; margin-bottom: 12px; }
+    .cart-header h2 { color: var(--gold-light); font-size: 1.05rem; }
+    .close-cart { background: transparent; border: 1px solid var(--gold); color: var(--gold-light); border-radius: 8px; padding: 4px 10px; cursor: pointer; font-weight: 800; }
+    .cart-items { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 9px; }
+    .cart-item { background: #0c1829; border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 10px; padding: 9px 11px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .cart-footer { border-top: 1px solid rgba(212, 175, 55, 0.4); padding-top: 12px; margin-top: 10px; }
+    .checkout-wa-btn { display: block; width: 100%; background: var(--cart-green); color: #06210f; text-align: center; text-decoration: none; padding: 11px; border-radius: 10px; font-weight: 800; font-size: 0.86rem; }
+
+    footer { text-align: center; margin-top: 14px; font-size: 0.78rem; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; gap: 7px; }
+    .footer-share-link { background: rgba(212, 175, 55, 0.14); border: 1px solid rgba(212, 175, 55, 0.6); color: var(--gold-light); border-radius: 18px; padding: 5px 13px; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR COMPACTA -->
+  <div class="anchored-bar" id="anchoredBar">
+    <div class="anchored-inner">
+      <div class="bar-main-row">
+        <div class="bar-group">
+          <button type="button" class="condense-btn" id="condenseBtn" onclick="toggleBarCondense()">Reducir</button>
+          <div class="mode-pill">
+            <button id="btnDetal" class="active" type="button" onclick="setMode('detal')">Al Detal (desde 1)</button>
+            <button id="btnMayor" type="button" onclick="setMode('mayor')">Al Mayor (desde 6)</button>
+          </div>
+          <div class="bcv-badge">
+            <a href="https://www.bcv.org.ve/" target="_blank" rel="noopener noreferrer">BCV:</a>
+            <input type="number" id="bcvRateInput" step="0.01" value="0" aria-label="Tasa BCV" oninput="manualRateChange()" />
+            <span>Bs.</span>
+          </div>
+        </div>
+        <div class="bar-action-cluster">
+          <a href="https://wa.me/584123184756" target="_blank" rel="noopener noreferrer" class="wa-top-link">WA 0412-3184756</a>
+          <button type="button" class="install-top-btn" onclick="handleInstallClick()">Instalar app</button>
+          <button type="button" class="share-top-btn" onclick="sharePageLink()">Comparte con tus amigos</button>
+          <button class="cart-trigger-btn" id="topPedidoBtn" type="button" onclick="focusLiveCart()">
+            <span>Pedido</span> <span class="cart-count" id="cartCountBadge">0</span>
+          </button>
+        </div>
+      </div>
+      <div class="bar-live-strip">
+        <span id="barSelectionText">Frasco 3 ml • 70% • Al Detal</span>
+        <div class="bar-live-prices">
+          <span class="usd-tag" id="barPriceUSD">$1,70</span>
+          <span class="bs-tag" id="barPriceBS">Bs. --</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <div class="container">
+    <header>
+      <div class="brand-hero-row">
+        <img src="./1000919928.jpg" alt="Fitocosmética y Perfumes al 100%" class="brand-emblem-img" onerror="this.style.display='none';" />
+        <div class="brand-hero-copy">
+          <h1 id="mainTitle">Fitocosmética, Perfumes, Productos y Servicios al 100%</h1>
+          <p id="subTitle">Precios al detal (desde 1) y al mayor (desde 6) • Tasa oficial BCV (<span id="bcvDateLabel">Actualizando...</span>)</p>
+          <div class="header-actions">
+            <div class="bcv-link-row">Tasa oficial: <a href="https://www.bcv.org.ve/" target="_blank" rel="noopener noreferrer">Banco Central de Venezuela (bcv.org.ve)</a></div>
+            <button type="button" class="btn-install-app" id="btnInstallMain" onclick="handleInstallClick()">Instalar aplicación</button>
+            <button type="button" class="btn-header-pedido" id="headerPedidoBtn" onclick="focusLiveCart()">
+              <span>Pedido</span> <span class="cart-count" id="headerCartCountBadge">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="install-tip" id="installTip">Toca "Instalar aplicación" para agregarla a tu pantalla de inicio.</div>
+    </header>
+
+    <!-- BANNER DE CONEXIÓN CON EL CATÁLOGO -->
+    <div class="perfume-bridge-banner" id="perfumeBridgeBanner" role="region" aria-label="Fragancia elegida desde el catálogo">
+      <div class="perfume-bridge-info">
+        <div class="perfume-bridge-kicker">Fragancia vinculada desde el catálogo</div>
+        <div class="perfume-bridge-name" id="bridgePerfumeName">Fragancia genérica / Por definir</div>
+        <div class="perfume-bridge-meta" id="bridgePerfumeMeta">Elige una fragancia en el catálogo o cotiza directamente aquí.</div>
+      </div>
+      <div class="perfume-bridge-actions">
+        <a href="https://misaelfuenmayor2021-coder.github.io/Fraganciasdisponibles-/" id="btnBridgeCatalog" class="btn-bridge-catalog">Abrir catálogo de fragancias</a>
+        <button type="button" class="btn-bridge-clear" id="btnClearBridgePerfume" onclick="clearSelectedPerfume()" style="display:none;">Usar sin fragancia</button>
+      </div>
+    </div>
+
+    <!-- BOTÓN OPCIONAL DISCRETO PARA HOJA PDF (NO VISIBLE POR DEFECTO) -->
+    <div class="pdf-fallback-trigger-row">
+      <button type="button" class="btn-pdf-fallback" id="btnTogglePdfFallback" onclick="togglePdfFallbackDrawer()" aria-expanded="false" aria-controls="pdfFallbackDrawer">
+        📄 Si no logras ver el catálogo, dale aquí para ver los perfumes disponibles en una hoja de PDF
+      </button>
+    </div>
+
+    <div class="pdf-fallback-drawer" id="pdfFallbackDrawer" role="region" aria-label="Hoja PDF de perfumes disponibles">
+      <div class="pdf-drawer-top">
+        <div class="pdf-drawer-title">Hoja PDF de fragancias (copiar y pegar)</div>
+        <div class="pdf-drawer-actions">
+          <button type="button" class="btn-pdf-download" onclick="exportCatalogPDF()">Descargar / Guardar PDF</button>
+          <a id="pdfShareWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-pdf-wa-share">Compartir por WhatsApp</a>
+        </div>
+      </div>
+      <p class="pdf-instructions">
+        <strong>Instrucciones:</strong> 1) Si el perfume no llegó automáticamente, copia su nombre de la lista o del PDF y pégalo aquí abajo. 2) Como asesor, al abrir el catálogo en tu navegador se guarda su lista local para generar el PDF actualizado sin base de datos.
+      </p>
+      <div class="pdf-hybrid-input-row">
+        <input type="text" id="perfumeManualInput" placeholder="Editar o pegar nombre del perfume desde el PDF..." oninput="handleManualPerfumeInput(this.value)" />
+      </div>
+      <div class="pdf-list-preview" id="pdfListPreview"></div>
+    </div>
+
+    <!-- CONFIGURADOR PRINCIPAL -->
+    <div class="config-card" id="configCard">
+      <div class="section-label">1. Elige tu frasco referencial</div>
+      <div class="bottle-grid">
+        <button class="bottle-choice-btn active" type="button" data-bottle="3ml" onclick="selectBottle('3ml')"><span>3 ml</span></button>
+        <button class="bottle-choice-btn" type="button" data-bottle="9ml" onclick="selectBottle('9ml')"><span>9 ml Roll-On</span></button>
+        <button class="bottle-choice-btn" type="button" data-bottle="30ml" onclick="selectBottle('30ml')"><span>30 ml</span></button>
+        <button class="bottle-choice-btn" type="button" data-bottle="50ml" onclick="selectBottle('50ml')"><span>50 ml</span></button>
+        <button class="bottle-choice-btn" type="button" data-bottle="100ml" onclick="selectBottle('100ml')"><span>100 ml</span></button>
+      </div>
+      <div class="ref-caption">Frascos ilustrativos referenciales: el modelo del envase puede variar según disponibilidad.</div>
+
+      <hr class="config-divider" />
+
+      <div class="section-label">2. Elige la intensidad (5%–100%), revisa el precio y pide</div>
+      <div class="config-top">
+        <div class="selected-summary">
+          <div>Frasco: <strong id="lblBottle">3 ml</strong> • Modalidad: <strong id="lblMode">Al Detal</strong></div>
+          <div class="min-rule-note" id="minRuleNote">Al detal: compra disponible desde 1 unidad.</div>
+
+          <div class="pct-counter-box">
+            <button id="btnPurityMinus" class="pct-step-btn" type="button" onclick="stepPurity(-5)">-5%</button>
+            <div class="pct-big-num" id="pctDisplay">70%</div>
+            <button id="btnPurityPlus" class="pct-step-btn" type="button" onclick="stepPurity(5)">+5%</button>
+            <span id="recTag" style="background:#d4af37;color:#0f1c2e;padding:2px 8px;border-radius:10px;font-size:0.7rem;font-weight:800;">RECOMENDADO · MÁXIMA FIJACIÓN</span>
+          </div>
+
+          <div class="quick-presets">
+            <button type="button" class="preset-pill-btn" data-preset="25" onclick="setPurity(25)">25%</button>
+            <button type="button" class="preset-pill-btn" data-preset="50" onclick="setPurity(50)">50%</button>
+            <button type="button" class="preset-pill-btn active" data-preset="70" onclick="setPurity(70)">70% Sugerido</button>
+            <button type="button" class="preset-pill-btn" data-preset="100" onclick="setPurity(100)">100%</button>
+          </div>
+
+          <div class="recommended-70-banner show" id="recommended70Banner">
+            <strong>⭐ Recomendado · Máxima fijación (70%):</strong> Es el punto óptimo que recomendamos porque equilibra alta persistencia en piel, mayor carga oleosa y rendimiento del frasco sin saturar el aroma.
+          </div>
+        </div>
+
+        <div class="price-display">
+          <div class="usd" id="mainPriceUSD">$1,70</div>
+          <div class="bs" id="mainPriceBS">Bs. --</div>
+          <div class="unit-wholesale-callout" id="mainUnitCallout" style="display:none;"></div>
+          <div class="bcv-sub">BCV: <strong id="cardBcvRate">-- Bs.</strong> • <a href="https://www.bcv.org.ve/" target="_blank" rel="noopener noreferrer">bcv.org.ve</a></div>
+        </div>
+      </div>
+
+      <input type="range" id="puritySlider" min="5" max="100" step="5" value="70" aria-label="Porcentaje de intensidad" oninput="updateUI()" />
+
+      <div class="intensity-brief" id="intensityBrief">
+        <strong>70% Alta fijación y carga oleosa (Sugerido):</strong> muy duradero; desde aquí sube el carácter aceitoso.
+      </div>
+
+      <div class="tech-drawer-bar">
+        <button type="button" class="tech-drawer-toggle" id="techDrawerBtn" onclick="toggleTechDrawer()">Ver ficha técnica detallada (5%–100%)</button>
+        <label class="tech-jump-group" for="techPctSelect">
+          <span>Porcentaje:</span>
+          <select id="techPctSelect" class="tech-jump-select" onchange="setPurity(this.value)">
+            <option value="5">5%</option><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option>
+            <option value="25">25%</option><option value="30">30%</option><option value="35">35%</option><option value="40">40%</option>
+            <option value="45">45%</option><option value="50">50%</option><option value="55">55%</option><option value="60">60%</option>
+            <option value="65">65%</option><option value="70" selected>70%</option><option value="75">75%</option><option value="80">80%</option>
+            <option value="85">85%</option><option value="90">90%</option><option value="95">95%</option><option value="100">100%</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="tech-drawer-panel" id="techDrawerPanel">
+        <div class="tech-panel-head">
+          <strong id="techHeading">70% — Alta fijación y mayor carga oleosa</strong>
+          <span class="tech-badge" id="techBadge">Alta fijación / Carga oleosa</span>
+        </div>
+        <div class="tech-grid">
+          <div class="tech-item"><strong>Balance de fórmula</strong><span id="techBalance"></span></div>
+          <div class="tech-item"><strong>Volatilidad y evaporación</strong><span id="techVolatility"></span></div>
+          <div class="tech-item"><strong>Carácter oleoso y fijación</strong><span id="techOiliness"></span></div>
+          <div class="tech-item"><strong>Piel y tejidos</strong><span id="techCare"></span></div>
+          <div class="tech-item tech-item-wide"><strong>Síntesis científica</strong><span id="techSummary"></span></div>
+        </div>
+      </div>
+
+      <div class="add-actions">
+        <div class="qty-control">
+          <button id="btnQtyMinus" type="button" onclick="changeQty(-1)">−</button>
+          <span id="qtyValue">1</span>
+          <button id="btnQtyPlus" type="button" onclick="changeQty(1)">+</button>
+        </div>
+        <button class="btn-add-compact" type="button" onclick="addToCart()">+ Agregar al pedido</button>
+        <a id="directWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-wa-direct">Pedir / Consultar por WhatsApp</a>
+      </div>
+
+      <div class="fragrance-consult-box">
+        <div class="fragrance-consult-text">
+          <strong>Consulta la disponibilidad de tu fragancia con tu asesor:</strong> ej. <strong>Swiss Army</strong>, <strong>La Vie Est Belle</strong> y más.
+          <span class="fragrance-consult-sub">Contamos con más de 600 fragancias disponibles.</span>
+        </div>
+        <a id="consultFragranceWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-wa-fragrance">Consultar disponibilidad</a>
+      </div>
+    </div>
+
+    <!-- VISOR DE PEDIDO -->
+    <section class="live-cart-section" id="liveCartSection" aria-label="Visor de tu pedido">
+      <div class="live-cart-header">
+        <div class="live-cart-title-wrap">
+          <span class="live-cart-title">Visor de tu pedido</span>
+          <span class="live-cart-pill" id="liveCartItemsPill">0 artículos</span>
+        </div>
+        <div class="live-cart-actions-top">
+          <button type="button" class="btn-clear-cart" id="btnClearLiveCart" onclick="clearCart()" disabled>Quitar todo</button>
+          <button type="button" class="btn-expand-cart" onclick="toggleCart(true)">Panel lateral</button>
+        </div>
+      </div>
+      <div id="liveCartContent"></div>
+      <div class="live-cart-summary-bar">
+        <div class="live-cart-totals">
+          <div class="live-cart-total-label">Total del pedido</div>
+          <div class="live-cart-total-usd" id="liveCartTotalUSD">$0,00</div>
+          <div class="live-cart-total-bs" id="liveCartTotalBS">Bs. 0,00</div>
+          <div class="live-cart-avg-unit" id="liveCartUnitSummary" style="display:none;"></div>
+        </div>
+        <a id="liveCartWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="live-cart-wa-btn">Enviar pedido por WhatsApp (0412-3184756)</a>
+      </div>
+    </section>
+
+    <!-- TABLA DE PRECIOS -->
+    <div class="table-section">
+      <div class="table-header-bar">
+        <div class="section-label" style="margin-bottom:0;" id="tableSectionLabel">3. Tabla de precios por frasco e intensidad (Toca cualquier precio)</div>
+        <button id="toggleTableBtn" type="button" class="toggle-table-btn" onclick="toggleTableVisibility()">Ocultar tabla</button>
+      </div>
+      <div class="table-wrapper" id="tableWrapper">
+        <table>
+          <thead>
+            <tr><th>INT.</th><th>3 ml</th><th>9 ml Roll-On</th><th>30 ml</th><th>50 ml</th><th>100 ml</th></tr>
+          </thead>
+          <tbody id="priceTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- COMPARTIR -->
+    <div class="share-card">
+      <h3>Comparte con tus amigos</h3>
+      <p>Comparte este enlace para que elijan frasco e intensidad, revisen precios al día en USD y Bs. BCV, y escriban por WhatsApp.</p>
+      <button type="button" class="btn-share" onclick="sharePageLink()">Comparte con tus amigos</button>
+      <div class="share-feedback" id="shareFeedback"></div>
+      <div class="social-links">
+        <a href="https://wa.me/584123184756" target="_blank" rel="noopener noreferrer" class="social-pill wa-pill">WhatsApp 0412-3184756</a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="social-pill ig-pill">Instagram</a>
+        <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" class="social-pill tt-pill">TikTok</a>
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="social-pill yt-pill">YouTube</a>
+      </div>
+    </div>
+
+    <footer>
+      <div>Fitocosmética, Perfumes, Productos y Servicios al 100% • Al detal desde 1 / Al mayor desde 6 • WhatsApp: <strong>0412-3184756</strong></div>
+      <button type="button" class="footer-share-link" onclick="sharePageLink()">Comparte con tus amigos</button>
+    </footer>
+  </div>
+
+  <!-- PANEL LATERAL -->
+  <div class="cart-drawer-overlay" id="cartOverlay" onclick="if(event.target===this) toggleCart(false)">
+    <div class="cart-drawer">
+      <div class="cart-header">
+        <h2>Tu Pedido • 0412-3184756</h2>
+        <button class="close-cart" type="button" onclick="toggleCart(false)">Cerrar</button>
+      </div>
+      <div class="cart-items" id="cartItemsList"></div>
+      <div class="cart-footer">
+        <div class="cart-totals">
+          <div>Total estimado:</div>
+          <div class="tot-usd" id="cartTotalUSD">$0,00</div>
+          <div class="tot-bs" id="cartTotalBS">Bs. 0,00</div>
+          <div class="tot-unit" id="cartUnitSummary" style="display:none;"></div>
+        </div>
+        <a id="checkoutWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="checkout-wa-btn">Enviar Pedido por WhatsApp (0412-3184756)</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "584123184756";
+    const BCV_OFFICIAL_URL = "https://www.bcv.org.ve/";
+    const REPO_BASE_URL = "https://misaelfuenmayor2021-coder.github.io/Barrainteractivadeperfumes/";
+    const CATALOG_REPO_URL = "https://misaelfuenmayor2021-coder.github.io/Fraganciasdisponibles-/";
+    const WHOLESALE_FACTOR = 0.55;
+
+    const STORAGE_KEY_SELECTED_NAME = "fito_fragancia_elegida_v1";
+    const STORAGE_KEY_SELECTED_NAME_V2 = "fito_fragancia_elegida_v2";
+    const STORAGE_KEY_SELECTED_OBJ = "fito_fragancia_elegida_detalle_v1";
+    const STORAGE_KEY_CART = "fito_carrito_pedido_v1";
+    const STORAGE_KEY_CATALOG_CACHE = "fito_catalogo_cache_v1";
+
+    const baseRetailPrices = [
+      { p: 5,   "3ml": 1.36, "9ml": 2.05, "30ml": 3.00, "50ml": 6.00,  "100ml": 12.00 },
+      { p: 10,  "3ml": 1.39, "9ml": 2.39, "30ml": 3.92, "50ml": 7.46,  "100ml": 14.54 },
+      { p: 15,  "3ml": 1.41, "9ml": 2.73, "30ml": 4.85, "50ml": 8.92,  "100ml": 17.08 },
+      { p: 20,  "3ml": 1.44, "9ml": 3.08, "30ml": 5.77, "50ml": 10.38, "100ml": 19.62 },
+      { p: 25,  "3ml": 1.46, "9ml": 3.42, "30ml": 6.69, "50ml": 11.85, "100ml": 22.15 },
+      { p: 30,  "3ml": 1.49, "9ml": 3.76, "30ml": 7.62, "50ml": 13.31, "100ml": 24.69 },
+      { p: 35,  "3ml": 1.51, "9ml": 4.10, "30ml": 8.54, "50ml": 14.77, "100ml": 27.23 },
+      { p: 40,  "3ml": 1.54, "9ml": 4.45, "30ml": 9.46, "50ml": 16.23, "100ml": 29.77 },
+      { p: 45,  "3ml": 1.57, "9ml": 4.79, "30ml": 10.38,"50ml": 17.69, "100ml": 32.31 },
+      { p: 50,  "3ml": 1.59, "9ml": 5.13, "30ml": 11.31,"50ml": 19.15, "100ml": 34.85 },
+      { p: 55,  "3ml": 1.62, "9ml": 5.47, "30ml": 12.23,"50ml": 20.62, "100ml": 37.38 },
+      { p: 60,  "3ml": 1.64, "9ml": 5.82, "30ml": 13.15,"50ml": 22.08, "100ml": 39.92 },
+      { p: 65,  "3ml": 1.67, "9ml": 6.16, "30ml": 14.08,"50ml": 23.54, "100ml": 42.46 },
+      { p: 70,  "3ml": 1.70, "9ml": 6.50, "30ml": 15.00,"50ml": 25.00, "100ml": 45.00 },
+      { p: 75,  "3ml": 1.72, "9ml": 6.84, "30ml": 15.92,"50ml": 26.46, "100ml": 47.54 },
+      { p: 80,  "3ml": 1.75, "9ml": 7.18, "30ml": 16.85,"50ml": 27.92, "100ml": 50.08 },
+      { p: 85,  "3ml": 1.77, "9ml": 7.53, "30ml": 17.77,"50ml": 29.38, "100ml": 52.62 },
+      { p: 90,  "3ml": 1.80, "9ml": 7.87, "30ml": 18.69,"50ml": 30.85, "100ml": 55.15 },
+      { p: 95,  "3ml": 1.82, "9ml": 8.21, "30ml": 19.62,"50ml": 32.31, "100ml": 57.69 },
+      { p: 100, "3ml": 1.85, "9ml": 8.55, "30ml": 20.54,"50ml": 33.77, "100ml": 60.23 }
+    ];
+
+    const pricingData = {
+      detal: baseRetailPrices.map(r => ({ ...r })),
+      mayor: baseRetailPrices.map(r => ({
+        p: r.p,
+        "3ml": Number((r["3ml"] * WHOLESALE_FACTOR).toFixed(2)),
+        "9ml": Number((r["9ml"] * WHOLESALE_FACTOR).toFixed(2)),
+        "30ml": Number((r["30ml"] * WHOLESALE_FACTOR).toFixed(2)),
+        "50ml": Number((r["50ml"] * WHOLESALE_FACTOR).toFixed(2)),
+        "100ml": Number((r["100ml"] * WHOLESALE_FACTOR).toFixed(2))
+      }))
+    };
+
+    const bottleLabels = { '3ml': '3 ml', '9ml': '9 ml Roll-On', '30ml': '30 ml', '50ml': '50 ml', '100ml': '100 ml' };
+
+    const purityTechData = {
+      70: {
+        brief: '<strong>70% Alta fijación y carga oleosa (Recomendado):</strong> equilibrio ideal entre fijación prolongada, estela y rendimiento.',
+        cls: 'Recomendado · Máxima fijación',
+        heading: '70% — Recomendado · Máxima fijación y carga oleosa',
+        balance: '70% esencia aromática / 30% vehículo disolvente.',
+        volatility: 'Evaporación lenta de compuestos pesados y gran persistencia en piel.',
+        oiliness: 'Carácter aceitoso marcado que ancla el aroma por horas.',
+        care: 'Aplicar con precaución en prendas delicadas o claras.',
+        summary: 'Nivel recomendado por su relación entre fijación, estela y duración.'
+      }
+    };
+
+    let currentMode = 'detal';
+    let currentBottle = '3ml';
+    let quantity = 1;
+    let bcvRate = 0;
+    let cart = [];
+    let selectedPerfume = { name: '', fragrances: [], category: '', stock: '' };
+    let barCondensed = false;
+    let techDrawerOpen = false;
+    let pdfDrawerOpen = false;
+    let deferredInstallPrompt = null;
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getMinQty(mode = currentMode) { return mode === 'mayor' ? 6 : 1; }
+    function formatUSD(val) { return '$' + Number(val || 0).toFixed(2).replace('.', ','); }
+    function formatRateNum() {
+      return (!bcvRate || bcvRate <= 0) ? '--' : bcvRate.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function formatBS(usdVal) {
+      return (!bcvRate || bcvRate <= 0) ? 'Bs. --' : 'Bs. ' + (usdVal * bcvRate).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function parsePerfumeList(rawVal) {
+      if (!rawVal) return [];
+      if (Array.isArray(rawVal)) return rawVal.map(x => String(x || '').trim()).filter(Boolean);
+      return String(rawVal).split(/\s*\|\s*|\s*;\s*|\s*,\s*/).map(s => s.trim()).filter(Boolean);
+    }
+
+    function persistSelectedPerfume(name, category = '', stock = '') {
+      const cleanName = String(name || '').trim();
+      try {
+        if (cleanName) {
+          localStorage.setItem(STORAGE_KEY_SELECTED_NAME, cleanName);
+          localStorage.setItem(STORAGE_KEY_SELECTED_NAME_V2, cleanName);
+          localStorage.setItem(STORAGE_KEY_SELECTED_OBJ, JSON.stringify({ fragancia: cleanName, categoria: category, stock: stock, seleccionadoEn: Date.now() }));
+        } else {
+          localStorage.removeItem(STORAGE_KEY_SELECTED_NAME);
+          localStorage.removeItem(STORAGE_KEY_SELECTED_NAME_V2);
+          localStorage.removeItem(STORAGE_KEY_SELECTED_OBJ);
+        }
+      } catch (e) {}
+    }
+
+    function saveCatalogSnapshotToLocal(items) {
+      try {
+        const list = (Array.isArray(items) ? items : [])
+          .map(it => typeof it === 'string' ? { nombre: it.trim() } : { nombre: String(it.nombre || it.name || '').trim(), categoria: String(it.categoria || it.category || '').trim() })
+          .filter(it => it.nombre);
+        if (!list.length) return;
+        localStorage.setItem(STORAGE_KEY_CATALOG_CACHE, JSON.stringify({ updatedAt: new Date().toLocaleString('es-VE'), items: list }));
+        renderPdfPreviewList();
+      } catch (e) {}
+    }
+
+    function getCatalogSnapshot() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_CATALOG_CACHE);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.items) && parsed.items.length) return parsed;
+        }
+      } catch (e) {}
+      const fallbackNames = ['212 SEXY MEN / CAROLINA HERRERA', '212 VIP FEM / CAROLINA HERRERA', 'SWISS ARMY', 'LA VIE EST BELLE'];
+      if (selectedPerfume && selectedPerfume.name) fallbackNames.unshift(selectedPerfume.name);
+      return {
+        updatedAt: 'Referencia local',
+        items: [...new Set(fallbackNames)].map(n => ({ nombre: n, categoria: 'Disponible' }))
+      };
+    }
+
+    function togglePdfFallbackDrawer() {
+      pdfDrawerOpen = !pdfDrawerOpen;
+      const drawer = document.getElementById('pdfFallbackDrawer');
+      const btn = document.getElementById('btnTogglePdfFallback');
+      drawer.classList.toggle('open', pdfDrawerOpen);
+      btn.setAttribute('aria-expanded', String(pdfDrawerOpen));
+      if (pdfDrawerOpen) {
+        const input = document.getElementById('perfumeManualInput');
+        if (input && selectedPerfume.name) input.value = selectedPerfume.name;
+        renderPdfPreviewList();
+      }
+    }
+
+    function handleManualPerfumeInput(val) {
+      const clean = String(val || '').trim();
+      selectedPerfume = { name: clean, fragrances: parsePerfumeList(clean), category: '', stock: '' };
+      persistSelectedPerfume(clean, '', '');
+      renderSelectedPerfumeBanner();
+      updateUI();
+    }
+
+    function renderPdfPreviewList() {
+      const box = document.getElementById('pdfListPreview');
+      if (!box) return;
+      const snap = getCatalogSnapshot();
+      box.innerHTML = snap.items.map((it, idx) => `
+        <div class="pdf-list-item">
+          <span><strong>${idx + 1}.</strong> ${escapeHtml(it.nombre)} <small style="color:var(--text-muted);">(${escapeHtml(it.categoria || 'Catálogo')})</small></span>
+          <button type="button" class="btn-use-perfume" onclick="applyPerfumeFromList(${idx})">Usar</button>
+        </div>
+      `).join('');
+    }
+
+    function applyPerfumeFromList(idx) {
+      const snap = getCatalogSnapshot();
+      const item = snap.items[idx];
+      if (!item) return;
+      const input = document.getElementById('perfumeManualInput');
+      if (input) input.value = item.nombre;
+      handleManualPerfumeInput(item.nombre);
+    }
+
+    function exportCatalogPDF() {
+      const snap = getCatalogSnapshot();
+      const rows = snap.items.map((it, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${escapeHtml(it.nombre)}</strong></td>
+          <td>${escapeHtml(it.categoria || 'Disponible')}</td>
+        </tr>
+      `).join('');
+
+      const html = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Hoja PDF - Fragancias</title>
+        <style>
+          body{font-family:Arial,sans-serif;padding:20px;color:#111}
+          h1{font-size:18px;margin:0 0 4px}
+          .meta{font-size:12px;color:#555;margin-bottom:12px}
+          table{width:100%;border-collapse:collapse;font-size:12px}
+          th,td{border:1px solid #bbb;padding:6px 8px;text-align:left;user-select:text}
+          th{background:#f3efe2}
+        </style></head><body>
+        <h1>Fragancias Disponibles — Fitocosmética y Perfumes</h1>
+        <div class="meta">Actualizado: ${escapeHtml(snap.updatedAt)} • Tasa BCV: ${escapeHtml(formatRateNum())} Bs.</div>
+        <table><thead><tr><th>#</th><th>Fragancia (copiar y pegar)</th><th>Categoría</th></tr></thead><tbody>${rows}</tbody></table>
+        <script>window.onload=()=>setTimeout(()=>window.print(),250);<\/script>
+      </body></html>`;
+
+      const win = window.open('', '_blank');
+      if (win) {
+        win.document.write(html);
+        win.document.close();
+      }
+    }
+
+    function loadSelectedPerfumeFromSource() {
+      let name = '';
+      let category = '';
+      let stock = '';
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const rawParam = (params.get('fragancias') || params.get('fragancia') || params.get('perfume') || '').trim();
+        if (rawParam) {
+          name = parsePerfumeList(rawParam).join(', ');
+          category = (params.get('categoria') || '').trim();
+          stock = (params.get('stock') || '').trim();
+          persistSelectedPerfume(name, category, stock);
+        } else {
+          const rawObj = localStorage.getItem(STORAGE_KEY_SELECTED_OBJ);
+          if (rawObj) {
+            const parsed = JSON.parse(rawObj);
+            if (parsed && parsed.fragancia) {
+              name = parsePerfumeList(parsed.fragancia).join(', ');
+              category = String(parsed.categoria || '').trim();
+              stock = String(parsed.stock || '').trim();
+            }
+          }
+          if (!name) {
+            name = parsePerfumeList(localStorage.getItem(STORAGE_KEY_SELECTED_NAME_V2) || localStorage.getItem(STORAGE_KEY_SELECTED_NAME) || '').join(', ');
+          }
+        }
+      } catch (e) {}
+
+      selectedPerfume = { name, fragrances: parsePerfumeList(name), category, stock };
+      const manualInput = document.getElementById('perfumeManualInput');
+      if (manualInput && document.activeElement !== manualInput) {
+        manualInput.value = name;
+      }
+      renderSelectedPerfumeBanner();
+    }
+
+    function renderSelectedPerfumeBanner() {
+      const nameEl = document.getElementById('bridgePerfumeName');
+      const metaEl = document.getElementById('bridgePerfumeMeta');
+      const clearBtn = document.getElementById('btnClearBridgePerfume');
+      const catalogLinkEl = document.getElementById('btnBridgeCatalog');
+
+      if (catalogLinkEl) {
+        catalogLinkEl.href = selectedPerfume.name
+          ? `${CATALOG_REPO_URL}?fragancia=${encodeURIComponent(selectedPerfume.name)}`
+          : CATALOG_REPO_URL;
+      }
+      if (selectedPerfume.name) {
+        nameEl.textContent = selectedPerfume.name;
+        metaEl.textContent = 'Listo para cotizar en la calculadora.';
+        clearBtn.style.display = 'inline-block';
+      } else {
+        nameEl.textContent = 'Fragancia genérica / Por definir';
+        metaEl.textContent = 'Elige una fragancia en el catálogo o cotiza directamente aquí.';
+        clearBtn.style.display = 'none';
+      }
+    }
+
+    function clearSelectedPerfume() {
+      handleManualPerfumeInput('');
+      const manualInput = document.getElementById('perfumeManualInput');
+      if (manualInput) manualInput.value = '';
+    }
+
+    function loadCartFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_CART);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) cart = parsed.filter(i => i && i.size && i.purity && i.qty > 0);
+        }
+      } catch (e) { cart = []; }
+    }
+
+    function saveCartToStorage() {
+      try { localStorage.setItem(STORAGE_KEY_CART, JSON.stringify(cart)); } catch (e) {}
+    }
+
+    function updateUI() {
+      const purity = parseInt(document.getElementById('puritySlider').value, 10);
+      const minQty = getMinQty();
+      if (quantity < minQty) quantity = minQty;
+      document.getElementById('qtyValue').textContent = quantity;
+      document.getElementById('btnQtyMinus').disabled = quantity <= minQty;
+
+      const is70 = purity === 70;
+      document.getElementById('pctDisplay').textContent = `${purity}%`;
+      document.getElementById('recTag').style.display = is70 ? 'inline-block' : 'none';
+      document.getElementById('configCard').classList.toggle('recommended-70', is70);
+      document.getElementById('recommended70Banner').classList.toggle('show', is70);
+
+      const tech = purityTechData[purity] || {
+        brief: `<strong>${purity}% Intensidad personalizada:</strong> ajusta entre 5% y 100% según preferencia.`,
+        cls: `Intensidad ${purity}%`,
+        heading: `${purity}% — Concentración personalizada`,
+        balance: `${purity}% esencia / ${100 - purity}% vehículo.`,
+        volatility: 'Evolución proporcional a la carga aromática.',
+        oiliness: purity >= 70 ? 'Mayor carga oleosa y fijación.' : 'Sensación más ligera.',
+        care: 'Evitar aplicar muy cerca de prendas delicadas.',
+        summary: 'Consulta la tabla o el 70% recomendado para máxima fijación.'
+      };
+
+      document.getElementById('intensityBrief').innerHTML = tech.brief;
+      document.getElementById('techPctSelect').value = String(purity);
+      document.getElementById('techHeading').textContent = tech.heading;
+      document.getElementById('techBadge').textContent = tech.cls;
+      document.getElementById('techBalance').textContent = tech.balance;
+      document.getElementById('techVolatility').textContent = tech.volatility;
+      document.getElementById('techOiliness').textContent = tech.oiliness;
+      document.getElementById('techCare').textContent = tech.care;
+      document.getElementById('techSummary').textContent = tech.summary;
+
+      const row = pricingData[currentMode].find(item => item.p === purity) || pricingData[currentMode][13];
+      const unitUSD = row[currentBottle];
+      const totalUSD = unitUSD * quantity;
+      const modeLabel = currentMode === 'mayor' ? 'Al Mayor' : 'Al Detal';
+      const perfumeLabel = selectedPerfume.name || 'Por definir';
+
+      document.getElementById('lblBottle').textContent = bottleLabels[currentBottle];
+      document.getElementById('lblMode').textContent = modeLabel;
+      document.getElementById('mainPriceUSD').textContent = formatUSD(totalUSD);
+      document.getElementById('mainPriceBS').textContent = formatBS(totalUSD);
+      document.getElementById('cardBcvRate').textContent = `${formatRateNum()} Bs.`;
+      document.getElementById('barSelectionText').textContent = `${selectedPerfume.name ? selectedPerfume.name + ' • ' : ''}${bottleLabels[currentBottle]} • ${purity}% • ${modeLabel} (x${quantity})`;
+      document.getElementById('barPriceUSD').textContent = formatUSD(totalUSD);
+      document.getElementById('barPriceBS').textContent = formatBS(totalUSD);
+
+      const waDirectMsg = encodeURIComponent(`¡Hola! Quiero consultar/pedir:\n• Fragancia: ${perfumeLabel}\n• Frasco: ${bottleLabels[currentBottle]}\n• Intensidad: ${purity}%\n• Cantidad: ${quantity} (${modeLabel})\n• Total: ${formatUSD(totalUSD)} / ${formatBS(totalUSD)}`);
+      document.getElementById('directWaBtn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${waDirectMsg}`;
+      document.getElementById('consultFragranceWaBtn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${waDirectMsg}`;
+
+      const pdfWaMsg = encodeURIComponent(`¡Hola! Aquí tienes la calculadora y hoja de fragancias disponibles (si no ves el catálogo, abre el enlace y toca el botón de hoja PDF):\n${REPO_BASE_URL}`);
+      const pdfShareBtn = document.getElementById('pdfShareWaBtn');
+      if (pdfShareBtn) pdfShareBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${pdfWaMsg}`;
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      document.getElementById('btnDetal').classList.toggle('active', mode === 'detal');
+      document.getElementById('btnMayor').classList.toggle('active', mode === 'mayor');
+      quantity = Math.max(getMinQty(mode), quantity);
+      document.getElementById('minRuleNote').textContent = mode === 'mayor' ? 'Al mayor: compra desde 6 unidades.' : 'Al detal: compra disponible desde 1 unidad.';
+      syncAllBCVViews();
+    }
+
+    function selectBottle(size) {
+      currentBottle = size;
+      document.querySelectorAll('.bottle-choice-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.bottle === size));
+      syncAllBCVViews();
+    }
+
+    function setPurity(p) {
+      document.getElementById('puritySlider').value = Math.max(5, Math.min(100, parseInt(p, 10) || 70));
+      updateUI();
+    }
+
+    function stepPurity(delta) {
+      const s = document.getElementById('puritySlider');
+      s.value = Math.max(5, Math.min(100, (parseInt(s.value, 10) || 70) + delta));
+      updateUI();
+    }
+
+    function changeQty(delta) { quantity = Math.max(getMinQty(), quantity + delta); updateUI(); }
+    function toggleBarCondense() {
+      barCondensed = !barCondensed;
+      document.getElementById('anchoredBar').classList.toggle('condensed', barCondensed);
+      document.body.classList.toggle('strip-condensed', barCondensed);
+    }
+    function toggleTechDrawer() {
+      techDrawerOpen = !techDrawerOpen;
+      document.getElementById('techDrawerPanel').classList.toggle('open', techDrawerOpen);
+    }
+    function toggleTableVisibility() {
+      const w = document.getElementById('tableWrapper');
+      const hidden = w.classList.toggle('hidden-table');
+      document.getElementById('toggleTableBtn').textContent = hidden ? 'Mostrar tabla' : 'Ocultar tabla';
+    }
+    function focusLiveCart() {
+      const el = document.getElementById('liveCartSection');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    function toggleCart(open) { document.getElementById('cartOverlay').classList.toggle('open', open); }
+
+    function addToCart() {
+      const purity = parseInt(document.getElementById('puritySlider').value, 10);
+      const row = pricingData[currentMode].find(r => r.p === purity) || pricingData[currentMode][13];
+      cart.push({
+        id: Date.now() + Math.random(),
+        perfumeName: selectedPerfume.name || 'Fragancia por definir',
+        size: currentBottle,
+        purity,
+        modeKey: currentMode,
+        mode: currentMode === 'mayor' ? 'Mayor' : 'Detal',
+        qty: Math.max(getMinQty(), quantity),
+        unitUSD: row[currentBottle]
+      });
+      saveCartToStorage();
+      renderCart();
+      focusLiveCart();
+    }
+
+    function updateCartItemQty(id, delta) {
+      const item = cart.find(e => e.id === id);
+      if (!item) return;
+      const minA = item.modeKey === 'mayor' ? 6 : 1;
+      if (item.qty + delta < minA) return;
+      item.qty += delta;
+      saveCartToStorage();
+      renderCart();
+    }
+
+    function removeFromCart(id) { cart = cart.filter(i => i.id !== id); saveCartToStorage(); renderCart(); }
+    function clearCart() { cart = []; saveCartToStorage(); renderCart(); }
+
+    function renderCart() {
+      const totalCount = cart.reduce((a, b) => a + b.qty, 0);
+      document.getElementById('cartCountBadge').textContent = totalCount;
+      document.getElementById('headerCartCountBadge').textContent = totalCount;
+      document.getElementById('liveCartItemsPill').textContent = `${totalCount} ${totalCount === 1 ? 'artículo' : 'artículos'}`;
+      document.getElementById('btnClearLiveCart').disabled = cart.length === 0;
+
+      const liveEl = document.getElementById('liveCartContent');
+      const drawerEl = document.getElementById('cartItemsList');
+      if (!cart.length) {
+        liveEl.innerHTML = '<div class="live-cart-empty">Aún no has agregado productos.</div>';
+        drawerEl.innerHTML = '<p style="color:var(--text-muted);text-align:center;">Tu carrito está vacío.</p>';
+        document.getElementById('liveCartTotalUSD').textContent = '$0,00';
+        document.getElementById('liveCartTotalBS').textContent = 'Bs. 0,00';
+        document.getElementById('cartTotalUSD').textContent = '$0,00';
+        document.getElementById('cartTotalBS').textContent = 'Bs. 0,00';
+        return;
+      }
+
+      let grandUSD = 0;
+      const html = cart.map(item => {
+        const subUSD = item.unitUSD * item.qty;
+        grandUSD += subUSD;
+        return `
+          <div class="live-cart-item">
+            <div class="live-cart-item-top">
+              <div>
+                <div class="live-cart-item-title">${item.qty}x Frasco ${bottleLabels[item.size]}</div>
+                <div class="live-cart-item-perfume">Fragancia: ${escapeHtml(item.perfumeName)}</div>
+                <div class="live-cart-item-meta">Intensidad ${item.purity}% • ${item.mode}</div>
+              </div>
+              <div>
+                <span class="live-cart-item-usd">${formatUSD(subUSD)}</span>
+                <span class="live-cart-item-bs">${formatBS(subUSD)}</span>
+              </div>
+            </div>
+            <div class="live-cart-item-controls">
+              <div class="mini-qty-group">
+                <button type="button" onclick="updateCartItemQty(${item.id}, -1)">−</button>
+                <span>${item.qty}</span>
+                <button type="button" onclick="updateCartItemQty(${item.id}, 1)">+</button>
+              </div>
+              <button class="remove-item-btn" type="button" onclick="removeFromCart(${item.id})">Quitar</button>
+            </div>
+          </div>`;
+      }).join('');
+
+      liveEl.innerHTML = `<div class="live-cart-list">${html}</div>`;
+      drawerEl.innerHTML = html;
+      document.getElementById('liveCartTotalUSD').textContent = formatUSD(grandUSD);
+      document.getElementById('liveCartTotalBS').textContent = `${formatBS(grandUSD)} (BCV: ${formatRateNum()} Bs.)`;
+      document.getElementById('cartTotalUSD').textContent = formatUSD(grandUSD);
+      document.getElementById('cartTotalBS').textContent = `${formatBS(grandUSD)} (BCV: ${formatRateNum()} Bs.)`;
+
+      const lines = cart.map(i => `• ${i.qty}x ${i.perfumeName} — ${bottleLabels[i.size]} ${i.purity}% (${i.mode}): ${formatUSD(i.unitUSD * i.qty)}`).join('\n');
+      const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('¡Hola! Pedido:\n' + lines + `\nTotal: ${formatUSD(grandUSD)} / ${formatBS(grandUSD)}`)}`;
+      document.getElementById('liveCartWaBtn').href = waHref;
+      document.getElementById('checkoutWaBtn').href = waHref;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('priceTableBody');
+      const cols = ['3ml', '9ml', '30ml', '50ml', '100ml'];
+      const curP = parseInt(document.getElementById('puritySlider').value, 10);
+      tbody.innerHTML = pricingData[currentMode].map(row => {
+        const cls = `${row.p === 70 ? 'highlight-70' : ''} ${row.p === curP ? 'selected-row' : ''}`;
+        const cells = cols.map(c => `<td class="price-cell${row.p === curP && c === currentBottle ? ' cell-active' : ''}" onclick="event.stopPropagation();currentBottle='${c}';setPurity(${row.p});renderTable();"><span class="cell-usd">${formatUSD(row[c])}</span><span class="cell-bs">${formatBS(row[c])}</span></td>`).join('');
+        return `<tr class="${cls}" onclick="setPurity(${row.p});renderTable();"><td>${row.p}%</td>${cells}</tr>`;
+      }).join('');
+    }
+
+    function syncAllBCVViews() {
+      renderTable();
+      updateUI();
+      renderCart();
+    }
+
+    async function fetchBCVRate() {
+      const input = document.getElementById('bcvRateInput');
+      const dateLabel = document.getElementById('bcvDateLabel');
+      try {
+        const res = await fetch(`https://ve.dolarapi.com/v1/dolares/oficial?t=${Date.now()}`, { cache: 'no-store' });
+        const data = await res.json();
+        const parsed = parseFloat(data.promedio);
+        if (parsed > 0) {
+          bcvRate = parsed;
+          input.value = bcvRate.toFixed(2);
+          dateLabel.textContent = data.fechaActualizacion ? new Date(data.fechaActualizacion).toLocaleDateString('es-VE') : 'Hoy';
+        }
+      } catch (e) {
+        if (!bcvRate) bcvRate = 50.00;
+        input.value = bcvRate.toFixed(2);
+        dateLabel.textContent = 'Ajuste manual';
+      }
+      syncAllBCVViews();
+    }
+
+    function manualRateChange() {
+      const val = parseFloat(document.getElementById('bcvRateInput').value);
+      bcvRate = isNaN(val) || val < 0 ? 0 : val;
+      syncAllBCVViews();
+    }
+
+    async function sharePageLink() {
+      const url = (window.location.href && window.location.href.startsWith('http')) ? window.location.href : REPO_BASE_URL;
+      const fb = document.getElementById('shareFeedback');
+      if (navigator.share) {
+        try { await navigator.share({ title: document.title, url }); fb.textContent = '¡Enlace compartido!'; return; } catch (e) {}
+      }
+      try { await navigator.clipboard.writeText(url); fb.textContent = '¡Enlace copiado!'; } catch (e) { fb.textContent = url; }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; });
+    function handleInstallClick() {
+      const tip = document.getElementById('installTip');
+      if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); deferredInstallPrompt = null; return; }
+      tip.textContent = 'Abre el menú del navegador (⋮ o Compartir) y selecciona "Agregar a pantalla principal".';
+    }
+
+    window.addEventListener('message', (event) => {
+      try {
+        const data = event && event.data;
+        if (!data || typeof data !== 'object') return;
+        if (Array.isArray(data.catalogItems) && data.catalogItems.length) {
+          saveCatalogSnapshotToLocal(data.catalogItems);
+        }
+        const incoming = data.fragancias || data.fragancia || data.perfume;
+        if (incoming) {
+          const joined = parsePerfumeList(incoming).join(', ');
+          persistSelectedPerfume(joined, data.categoria || '', data.stock || '');
+          loadSelectedPerfumeFromSource();
+          updateUI();
+        }
+      } catch (e) {}
+    });
+
+    loadSelectedPerfumeFromSource();
+    loadCartFromStorage();
+    renderPdfPreviewList();
+    setMode('detal');
+    fetchBCVRate();
+  </script>
+</body>
+</html>
