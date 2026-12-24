@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta name="theme-color" content="#0f1c2e" />
+  <meta name="theme-color" content="#0c3028" />
   <title>Fitocosmética, Perfumes, Productos y Servicios al 100%</title>
 
   <!-- Conexión con GitHub Pages, manifiesto PWA e ícono de instalación -->
   <link rel="canonical" href="https://misaelfuenmayor2021-coder.github.io/Barrainteractivadeperfumes/" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" href="./1000919928.jpg" />
-  <link rel="apple-touch-icon" href="./1000919928.jpg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Fitocosmética y Perfumes" />
+  <meta name="apple-mobile-web-app-title" content="Fito 100%" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Fitocosmética, Perfumes, Productos y Servicios al 100%" />
   <meta property="og:description" content="Elige tu frasco e intensidad, consulta +600 fragancias y calcula precios al detal y al mayor en USD y Bs. BCV." />
@@ -3266,226 +3266,64 @@
       } catch (e) {}
     }
 
-    function resolveAssetUrl(relPath) {
-      try {
-        if (window.location.href && window.location.href.startsWith('http')) {
-          return new URL(relPath, window.location.href).href;
-        }
-      } catch (e) {}
-      return new URL(relPath, REPO_BASE_URL).href;
+    function isFitoStandalone() {
+      return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
     }
-
-    function buildSquareIconFromImage(imgElement, size) {
-      try {
-        if (!imgElement || !imgElement.complete || !imgElement.naturalWidth) return '';
-        const canvas = document.createElement('canvas');
-        canvas.width = size;
-        canvas.height = size;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return '';
-
-        ctx.fillStyle = '#0f1c2e';
-        ctx.fillRect(0, 0, size, size);
-
-        const iw = imgElement.naturalWidth;
-        const ih = imgElement.naturalHeight;
-        const scale = Math.max(size / iw, size / ih);
-        const dw = iw * scale;
-        const dh = ih * scale;
-        const dx = (size - dw) / 2;
-        const dy = (size - dh) / 2;
-        ctx.drawImage(imgElement, dx, dy, dw, dh);
-
-        return canvas.toDataURL('image/png');
-      } catch (e) {
-        return '';
-      }
+    function setFitoInstallTip(message) {
+      const tip = document.getElementById('installTip');
+      if (tip) tip.textContent = message;
     }
-
-    function buildFallbackEmblemCanvas(size) {
-      try {
-        const canvas = document.createElement('canvas');
-        canvas.width = size;
-        canvas.height = size;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return '';
-
-        const grad = ctx.createLinearGradient(0, 0, size, size);
-        grad.addColorStop(0, '#1b3150');
-        grad.addColorStop(1, '#0f1c2e');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, size, size);
-
-        ctx.strokeStyle = '#d4af37';
-        ctx.lineWidth = Math.max(2, Math.round(size * 0.03));
-        ctx.strokeRect(size * 0.07, size * 0.07, size * 0.86, size * 0.86);
-
-        ctx.fillStyle = '#25d366';
-        ctx.beginPath();
-        ctx.ellipse(size * 0.36, size * 0.45, size * 0.14, size * 0.22, -0.35, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.ellipse(size * 0.64, size * 0.45, size * 0.14, size * 0.22, 0.35, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#f3d778';
-        ctx.beginPath();
-        ctx.arc(size * 0.5, size * 0.5, size * 0.17, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#1b5e20';
-        ctx.fillRect(size * 0.14, size * 0.72, size * 0.72, size * 0.15);
-
-        ctx.fillStyle = '#f3d778';
-        ctx.font = `bold ${Math.max(10, Math.round(size * 0.085))}px sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('100%', size * 0.5, size * 0.8);
-
-        return canvas.toDataURL('image/png');
-      } catch (e) {
-        return '';
-      }
-    }
-
-    function applyDynamicManifestWithEmblem(imgEl) {
-      try {
-        const assetUrl = resolveAssetUrl(BRAND_IMAGE_PATH);
-        const icon192 = buildSquareIconFromImage(imgEl, 192) || buildFallbackEmblemCanvas(192);
-        const icon512 = buildSquareIconFromImage(imgEl, 512) || buildFallbackEmblemCanvas(512);
-
-        const icons = [
-          { src: assetUrl, sizes: 'any', type: 'image/jpeg', purpose: 'any' }
-        ];
-        if (icon192) {
-          icons.push({ src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' });
-        }
-        if (icon512) {
-          icons.push({ src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' });
-        }
-
-        if (icon192) {
-          let appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
-          if (!appleIcon) {
-            appleIcon = document.createElement('link');
-            appleIcon.rel = 'apple-touch-icon';
-            document.head.appendChild(appleIcon);
-          }
-          appleIcon.href = icon192;
-        }
-
-        const startUrl = (window.location.href && window.location.href.startsWith('http'))
-          ? window.location.href
-          : REPO_BASE_URL;
-
-        const manifestObj = {
-          name: 'Fitocosmética, Perfumes, Productos y Servicios al 100%',
-          short_name: 'Fitocosmética y Perfumes',
-          description: 'Elige tu frasco e intensidad, consulta +600 fragancias y calcula precios al detal y al mayor en USD y Bs. BCV.',
-          start_url: startUrl,
-          scope: './',
-          display: 'standalone',
-          background_color: '#0f1c2e',
-          theme_color: '#0f1c2e',
-          icons: icons
-        };
-
-        const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-        const blobUrl = URL.createObjectURL(blob);
-        const manifestLink = document.querySelector('link[rel="manifest"]');
-        if (manifestLink) {
-          manifestLink.setAttribute('href', './manifest.json');
-          URL.revokeObjectURL(blobUrl);
-        }
-      } catch (err) {}
-    }
-
     function registerPWASupport() {
-      const tipEl = document.getElementById('installTip');
-      const heroImg = document.querySelector('.brand-emblem-img');
-
-      if (heroImg) {
-        if (heroImg.complete && heroImg.naturalWidth > 0) {
-          applyDynamicManifestWithEmblem(heroImg);
-        } else {
-          heroImg.addEventListener('load', () => applyDynamicManifestWithEmblem(heroImg), { once: true });
-          heroImg.addEventListener('error', () => applyDynamicManifestWithEmblem(null), { once: true });
-        }
-      } else {
-        applyDynamicManifestWithEmblem(null);
-      }
-
-      const isStandalone =
-        window.matchMedia('(display-mode: standalone)').matches ||
-        window.navigator.standalone === true;
-
-      if (isStandalone) {
-        if (tipEl) tipEl.textContent = 'Aplicación instalada y ejecutándose en modo independiente.';
-        return;
-      }
-
-      const isSecureContextOrigin =
-        window.location.protocol === 'https:' ||
-        window.location.hostname === 'localhost' ||
-        window.location.hostname === '127.0.0.1';
-
-      if ('serviceWorker' in navigator && isSecureContextOrigin) {
-        try {
-          navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
-        } catch (err) {}
+      if (isFitoStandalone()) setFitoInstallTip('Aplicación abierta en modo independiente.');
+      if ('serviceWorker' in navigator && window.isSecureContext) {
+        navigator.serviceWorker.register('./sw.js', {scope:'./',updateViaCache:'none'})
+          .then(reg => reg.update().catch(()=>{}))
+          .catch(() => {
+            if (!isFitoStandalone() && !deferredInstallPrompt)
+              setFitoInstallTip('No se pudo preparar la instalación. Recarga con conexión e inténtalo nuevamente.');
+          });
       }
     }
-
-    window.addEventListener('beforeinstallprompt', (e) => {
+    window.addEventListener('beforeinstallprompt', e => {
       e.preventDefault();
       deferredInstallPrompt = e;
-      const heroImg = document.querySelector('.brand-emblem-img');
-      applyDynamicManifestWithEmblem(heroImg);
-      const tipEl = document.getElementById('installTip');
-      if (tipEl) {
-        tipEl.textContent = '¡Lista para instalar! Toca "Instalar aplicación" para añadirla con su emblema.';
-      }
+      setFitoInstallTip('¡Lista para instalar! Toca Instalar aplicación.');
     });
-
     window.addEventListener('appinstalled', () => {
       deferredInstallPrompt = null;
-      const tipEl = document.getElementById('installTip');
-      if (tipEl) {
-        tipEl.textContent = '¡Aplicación instalada en tu pantalla de inicio!';
-      }
+      setFitoInstallTip('¡Aplicación instalada en tu pantalla de inicio!');
     });
-
     function handleInstallClick() {
-      const heroImg = document.querySelector('.brand-emblem-img');
-      applyDynamicManifestWithEmblem(heroImg);
-      const tipEl = document.getElementById('installTip');
-
-      if (deferredInstallPrompt) {
-        deferredInstallPrompt.prompt();
-        deferredInstallPrompt.userChoice.then((choiceResult) => {
-          if (tipEl) {
-            tipEl.textContent = choiceResult && choiceResult.outcome === 'accepted'
-              ? '¡Aplicación instalada en tu pantalla de inicio!'
-              : 'Instalación cancelada. Puedes intentarlo cuando quieras desde el menú del navegador.';
-          }
-          deferredInstallPrompt = null;
-        }).catch(() => {});
+      if (isFitoStandalone()) {
+        setFitoInstallTip('Ya estás utilizando la aplicación instalada.');
         return;
       }
-
-      const ua = navigator.userAgent || '';
-      const isIOS = /iphone|ipad|ipod/i.test(ua);
-      const isInAppBrowser = /fban|fbav|instagram|line|wv|webview/i.test(ua);
-
-      if (tipEl) {
-        if (isInAppBrowser) {
-          tipEl.textContent = `Estás en un navegador integrado: abre el enlace en Chrome o Safari (${REPO_BASE_URL}) para instalar la app.`;
-        } else if (isIOS) {
-          tipEl.textContent = 'En iPhone/iPad (Safari): toca Compartir (ícono cuadrado con flecha hacia arriba) y luego "Agregar a inicio".';
-        } else {
-          tipEl.textContent = 'En Android/Chrome: toca el menú de tres puntos (⋮) arriba a la derecha y selecciona "Instalar aplicación" o "Agregar a pantalla principal".';
+      if (deferredInstallPrompt) {
+        const prompt = deferredInstallPrompt;
+        deferredInstallPrompt = null;
+        try {
+          prompt.prompt();
+          prompt.userChoice.then(choice => {
+            if (choice && choice.outcome === 'accepted') {
+              if (!isFitoStandalone()) setFitoInstallTip('Instalación solicitada. Confirma que aparezca Fito 100% en tu pantalla de inicio.');
+            } else {
+              setFitoInstallTip('Instalación cancelada. Puedes volver a intentarlo desde el menú del navegador.');
+            }
+          }).catch(() => setFitoInstallTip('Abre el menú del navegador y selecciona Instalar aplicación.'));
+        } catch (_) {
+          setFitoInstallTip('Abre el menú del navegador y selecciona Instalar aplicación.');
         }
+        return;
+      }
+      const ua = navigator.userAgent || '';
+      const ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const embedded = /fban|fbav|instagram|line|; wv\)|webview/i.test(ua);
+      if (embedded) {
+        setFitoInstallTip('Abre esta página en Chrome o Safari, no dentro de WhatsApp u otra aplicación, para instalar Fito 100%.');
+      } else if (ios) {
+        setFitoInstallTip('En Safari: Compartir → Añadir a pantalla de inicio → Añadir.');
+      } else {
+        setFitoInstallTip('En Chrome o Edge, abre el menú y elige Instalar aplicación. Si no aparece, recarga la página con internet y vuelve a intentarlo.');
       }
     }
 

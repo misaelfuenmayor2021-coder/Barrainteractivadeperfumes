@@ -1,18 +1,43 @@
 {
-  "name": "Fitocosmética, Perfumes, Productos y Servicios al 100%",
-  "short_name": "Fitocosmética y Perfumes",
-  "description": "Elige tu frasco e intensidad, consulta +600 fragancias y calcula precios al detal y al mayor en USD y Bs. BCV.",
+  "id": "./",
+  "name": "Fitocosmética y Perfumes al 100%",
+  "short_name": "Fito 100%",
+  "description": "Explora fragancias, personaliza tu perfume, consulta existencias y precios y envía pedidos.",
+  "lang": "es",
+  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0f1c2e",
-  "theme_color": "#0f1c2e",
+  "background_color": "#0c3028",
+  "theme_color": "#0c3028",
   "icons": [
     {
-      "src": "./1000919928.jpg",
-      "sizes": "any",
-      "type": "image/jpeg",
-      "purpose": "any maskable"
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
+  ],
+  "categories": [
+    "shopping",
+    "lifestyle"
   ]
 }
