@@ -2427,7 +2427,7 @@
           <button type="button" class="audio-invite-btn" id="audioVoiceInviteBtn" onclick="toggleVoiceGuide()">Voz guía</button>
           <button type="button" class="audio-invite-btn" id="btnLoadCustomAudio" onclick="triggerCustomAudioUpload()">Subir música MP3</button>
           <button type="button" class="audio-invite-btn" id="btnClearCustomAudio" onclick="clearCustomAudio()" style="display:none;">Quitar MP3</button>
-          <label style="display:inline-flex;align-items:center;gap:4px;font-size:0.72rem;color:var(--gold-soft);font-weight:800;">Vol <input id="customAudioVolume" type="range" min="0" max="1" step="0.05" value="0.45" style="width:72px;margin:0;" oninput="setAudioVolume(this.value)" /></label>
+          <label style="display:inline-flex;align-items:center;gap:4px;font-size:0.72rem;color:var(--gold-soft);font-weight:800;">Vol <input id="customAudioVolume" type="range" min="0" max="1" step="0.05" value="0.45" style="width:72px;margin:0;" oninput="setAudioVolume(this.value)" /></label><label class="music-speed-label" style="display:inline-flex;align-items:center;gap:5px;font-size:.72rem;color:var(--gold-soft);font-weight:800;">Ritmo <select id="customMusicSpeed" aria-label="Velocidad de música" onchange="setMusicSpeed(this.value)" style="max-width:100px"><option value="0.85">Suave 85 %</option><option value="0.90" selected>Natural 90 %</option><option value="1">Original</option></select></label>
           <input type="file" id="customAudioInput" accept="audio/*" style="display:none;" onchange="handleCustomAudioFile(this)" />
           <audio id="customAudioPlayer" src="musica.mp3" loop preload="none"></audio>
         </div>
@@ -2459,7 +2459,7 @@
         </button>
       </div>
       <p class="fito-capacity-help">Aquí aparecen únicamente las capacidades y modelos de Fitocosmética. Los modelos agotados se pueden consultar y solicitar por encargo.</p>
-      <section class="fito-envases" aria-label="Modelos de envases y disponibilidad"><div class="fito-envase-head"><strong>Elige el modelo de envase</strong><button type="button" id="fitoTV" onclick="toggleFitoTV()">Modo TV</button></div><p id="fitoBottleStatus" role="status">Consultando envases…</p><div id="fitoBottleModels" class="fito-model-grid"></div><details id="fitoOtherEnvases" style="margin-top:12px"><summary>Otros envases · capacidad por confirmar</summary><div id="fitoOtherModels" class="fito-model-grid"></div></details><p id="fitoModelChosen" role="status" aria-live="polite">Modelo por confirmar</p><button id="fitoContinueToPurity" type="button" hidden>Continuar a concentración →</button></section><div class="ref-caption">Los precios actuales corresponden a la capacidad; cualquier diferencia por modelo debe confirmarse con Fitocosmética.</div>
+      <section class="fito-envases" aria-label="Modelos de envases y disponibilidad"><div class="fito-envase-head"><strong>Elige el modelo de envase</strong><button type="button" id="fitoTV" onclick="toggleFitoTV()">Modo TV</button></div><p id="fitoBottleStatus" role="status">Consultando envases…</p><p id="fitoInventorySync" role="status" style="font-size:.76rem;color:var(--gold-soft);margin:5px 0;">Consultando existencias...</p><button type="button" id="fitoRefreshInventory" class="fito-zoom-btn" onclick="refreshFito()">Actualizar existencias</button><div id="fitoBottleModels" class="fito-model-grid"></div><details id="fitoOtherEnvases" style="margin-top:12px"><summary>Otros envases · capacidad por confirmar</summary><div id="fitoOtherModels" class="fito-model-grid"></div></details><p id="fitoModelChosen" role="status" aria-live="polite">Modelo por confirmar</p><button id="fitoContinueToPurity" type="button" hidden>Continuar a concentración →</button></section><div class="ref-caption">Los precios actuales corresponden a la capacidad; cualquier diferencia por modelo debe confirmarse con Fitocosmética.</div>
 
       <hr class="config-divider" />
 
@@ -2732,6 +2732,9 @@
     let fitoModels=FITO_REFERENCE_MODELS.slice(), fitoFragrances=[], fitoModelId="", fitoStockLoaded=false, fitoFragrancesLoaded=false;
     function fitoEsc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
     function currentModel(){return fitoModels.find(x=>x.id===fitoModelId&&x.ml===parseInt(currentBottle))||null}
+    const FITO_MASTER_PREVIEW=new URLSearchParams(location.search).get("vista")==="master";
+    const FITO_DRAFT_KEYS={envases:"fito-envases-demo-v1",fragancias:"fito_catalogo_fragancias_v3"};
+    function mergeMasterStock(published,key){if(!FITO_MASTER_PREVIEW)return published;try{const draft=JSON.parse(localStorage.getItem(FITO_DRAFT_KEYS[key])||"null");if(!Array.isArray(draft))return published;const byId=new Map(draft.map(x=>[String(x.id),x]));return published.map(x=>{const d=byId.get(String(x.id));if(!d||typeof d.disponible!=="boolean")return x;const result={...x,disponible:d.disponible};if(key==="envases"&&Object.hasOwn(d,"ml")&&(d.ml===null||Number.isInteger(d.ml)&&d.ml>0&&d.ml<=1000))result.ml=d.ml;return result})}catch{return published}}
     function modelInStock(x){return !!(fitoStockLoaded&&x?.disponible===true)}
     function fragranceInStock(name){return !!(name&&fitoFragrancesLoaded&&fitoFragrances.some(x=>x.nombre===name&&x.disponible===true))}
     function isFitoRequest(){return !modelInStock(currentModel())||!fragranceInStock(selectedPerfume.name)}
@@ -2790,8 +2793,9 @@
     }
     document.getElementById("fitoContinueToPurity").onclick=()=>{if(!currentModel())return;const slider=document.getElementById("puritySlider");slider.scrollIntoView({block:"center",behavior:"auto"});slider.focus({preventScroll:true})};
     async function refreshFito(){
-      try{const r=await fetch(new URL("envases.json",CATALOG_REPO_URL),{cache:"no-cache"});if(!r.ok)throw Error();const d=await r.json();if(!Array.isArray(d.envases)||!d.envases.every(x=>typeof x.id==="string"&&typeof x.nombre==="string"&&typeof x.disponible==="boolean"))throw Error();fitoModels=d.envases;fitoStockLoaded=true}catch{fitoStockLoaded=false}
-      try{const r=await fetch(new URL("fragancias.json",CATALOG_REPO_URL),{cache:"no-cache"});if(!r.ok)throw Error();const d=await r.json();if(!Array.isArray(d.fragancias))throw Error();fitoFragrances=d.fragancias;fitoFragrancesLoaded=true;const id=new URLSearchParams(location.search).get("id");const name=selectedPerfume.name;const item=fitoFragrances.find(x=>String(x.id)===id&&x.nombre===name)||fitoFragrances.find(x=>x.nombre===name);if(item){selectedPerfume.category=item.categoria;selectedPerfume.stock=item.disponible?"Disponible":"Consultar disponibilidad";renderSelectedPerfumeBanner()}}catch{fitoFragrancesLoaded=false}
+      try{const r=await fetch(new URL("envases.json",CATALOG_REPO_URL),{cache:"no-cache"});if(!r.ok)throw Error();const d=await r.json();if(!Array.isArray(d.envases)||!d.envases.every(x=>typeof x.id==="string"&&typeof x.nombre==="string"&&typeof x.disponible==="boolean"))throw Error();fitoModels=mergeMasterStock(d.envases,"envases");fitoStockLoaded=true}catch{fitoStockLoaded=false}
+      try{const r=await fetch(new URL("fragancias.json",CATALOG_REPO_URL),{cache:"no-cache"});if(!r.ok)throw Error();const d=await r.json();if(!Array.isArray(d.fragancias))throw Error();fitoFragrances=mergeMasterStock(d.fragancias,"fragancias");fitoFragrancesLoaded=true;const id=new URLSearchParams(location.search).get("id");const name=selectedPerfume.name;const item=fitoFragrances.find(x=>String(x.id)===id&&x.nombre===name)||fitoFragrances.find(x=>x.nombre===name);if(item){selectedPerfume.category=item.categoria;selectedPerfume.stock=item.disponible?"Disponible":"Consultar disponibilidad";renderSelectedPerfumeBanner()}}catch{fitoFragrancesLoaded=false}
+      const stamp=document.getElementById("fitoInventorySync");if(stamp)stamp.textContent=(FITO_MASTER_PREVIEW?"Vista de borrador local":"Inventario público de GitHub")+(fitoStockLoaded&&fitoFragrancesLoaded?" · actualizado "+new Date().toLocaleTimeString("es-VE",{hour:"2-digit",minute:"2-digit"}):" · disponibilidad por confirmar");
       syncFitoCapacityButtons();renderFitoModels();renderTable();updateUI();renderCart()
     }
     function toggleFitoTV(){const on=document.body.classList.toggle("fito-tv");document.getElementById("fitoTV").textContent=on?"Salir modo TV":"Modo TV";if(on&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
@@ -3098,7 +3102,7 @@
     function getCatalogUrlWithPerfume(name) {
       if (!name) return CATALOG_REPO_URL;
       const sep = CATALOG_REPO_URL.includes('?') ? '&' : '?';
-      return `${CATALOG_REPO_URL}${sep}fragancia=${encodeURIComponent(name)}`;
+      return `${CATALOG_REPO_URL}${sep}fragancia=${encodeURIComponent(name)}${FITO_MASTER_PREVIEW?"&vista=master":""}`;
     }
 
     function persistSelectedPerfume(name, category = '', stock = '') {
@@ -3703,12 +3707,20 @@
     }
 
     // Usar exclusivamente las pistas MP3 existentes, sin sintetizador de respaldo ni amplificación digital.
-    let musicPlaySerial=0, musicDucked=false;
+    let musicPlaySerial=0, musicDucked=false, musicEQ=null;
+    function setMusicSpeed(value){const p=document.getElementById("customAudioPlayer");if(!p)return;const speed=Math.max(.85,Math.min(1,Number(value)||.9));p.playbackRate=speed;p.defaultPlaybackRate=speed;if("preservesPitch" in p)p.preservesPitch=true;if("webkitPreservesPitch" in p)p.webkitPreservesPitch=true;}
+    async function prepareMusicEQ(player){
+      if(musicEQ){try{await musicEQ.ctx.resume()}catch{}return}
+      const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
+      let ctx;try{ctx=new Ctx();await ctx.resume();if(ctx.state!=="running"){await ctx.close().catch(()=>{});return}if(musicEQ){await ctx.close().catch(()=>{});return}
+        const low=ctx.createBiquadFilter(),high=ctx.createBiquadFilter(),gain=ctx.createGain();low.type="lowshelf";low.frequency.value=130;low.gain.value=-2;high.type="highshelf";high.frequency.value=4200;high.gain.value=-2.5;gain.gain.value=.35;low.connect(high);high.connect(gain);gain.connect(ctx.destination);const source=ctx.createMediaElementSource(player);source.connect(low);musicEQ={ctx,source,low,high,gain};applyMusicVolume();
+      }catch(e){if(!musicEQ&&ctx)try{await ctx.close()}catch{}}
+    }
     function setMusicDucked(on){musicDucked=!!on;applyMusicVolume()}
-    function applyMusicVolume(){const player=document.getElementById('customAudioPlayer');const control=document.getElementById('customAudioVolume');if(player){const level=Math.max(0,Math.min(1,Number(control?.value??.45)));player.volume=level*(musicDucked ? .22 : 1)}}
+    function applyMusicVolume(){const player=document.getElementById('customAudioPlayer');const control=document.getElementById('customAudioVolume');if(player){const level=Math.max(0,Math.min(1,Number(control?.value??.45)));const adjusted=level*(musicDucked ? .22 : 1);if(musicEQ){player.volume=1;musicEQ.gain.gain.setTargetAtTime(adjusted*.85,musicEQ.ctx.currentTime,.035)}else player.volume=adjusted}}
     function initDefaultTrackFallback(){
       const player=document.getElementById('customAudioPlayer');if(!player)return;
-      applyMusicVolume();
+      setMusicSpeed(document.getElementById('customMusicSpeed')?.value);applyMusicVolume();
       player.addEventListener('error',()=>{if(caribbeanMusicEnabled)musicUnavailable('No se pudo cargar el MP3. Toca Música para reintentar o selecciona tu archivo.')});
       const voice=document.getElementById('fitoRecorded70');if(voice){voice.addEventListener('play',()=>setMusicDucked(true));voice.addEventListener('pause',()=>setMusicDucked(false));voice.addEventListener('ended',()=>setMusicDucked(false));voice.addEventListener('error',()=>setMusicDucked(false))}
     }
@@ -3718,8 +3730,8 @@
       const serial=++musicPlaySerial;
       if(!player.getAttribute('src'))player.src=customAudioUrl||'musica.mp3';
       if(player.error)player.load();
-      applyMusicVolume();
-      Promise.resolve(player.play()).then(()=>{if(serial!==musicPlaySerial||!caribbeanMusicEnabled)return;setVoiceStatus(customAudioUrl?'MP3 propio activo':'Música original activa')}).catch(()=>{if(serial===musicPlaySerial&&caribbeanMusicEnabled)musicUnavailable('No se pudo iniciar la música. Pulsa Música para reintentar.')});
+      setMusicSpeed(document.getElementById('customMusicSpeed')?.value);applyMusicVolume();prepareMusicEQ(player);
+      Promise.resolve(player.play()).then(()=>{if(serial!==musicPlaySerial||!caribbeanMusicEnabled)return;setVoiceStatus(customAudioUrl?'MP3 propio activo · ritmo ajustable':'Música original · ritmo ajustable')}).catch(()=>{if(serial===musicPlaySerial&&caribbeanMusicEnabled)musicUnavailable('No se pudo iniciar la música. Pulsa Música para reintentar.')});
     }
     function stopCaribbeanMusic(){++musicPlaySerial;const p=document.getElementById('customAudioPlayer');if(p)p.pause()}
     function setMusicStyle(style){if(!MUSIC_STYLE_LABELS[style])return;currentMusicStyle=style;persistAudioPrefs();syncAudioButtons()}
@@ -4410,6 +4422,7 @@ ${lines}
 
     loadSelectedPerfumeFromSource();
     loadCartFromStorage();
+    if(FITO_MASTER_PREVIEW){const banner=document.createElement("div");banner.style.cssText="position:relative;background:#fff0bb;color:#492d12;padding:10px 12px;text-align:center;font-weight:800;z-index:3";banner.textContent="VISTA MÁSTER · borrador de este dispositivo, no publicado para clientes. ";const link=document.createElement("a");const url=new URL(location.href);url.searchParams.delete("vista");link.href=url.href;link.textContent="Ver versión pública";banner.append(link);document.body.prepend(banner);window.addEventListener("storage",e=>{if(Object.values(FITO_DRAFT_KEYS).includes(e.key))refreshFito()})}
     registerPWASupport();
     syncFitoCapacityButtons();
     setMode('detal');
