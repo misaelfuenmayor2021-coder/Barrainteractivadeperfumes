@@ -1,0 +1,5 @@
+// Network-first only for same-scope static files; never cache exchange rates or inventory.
+const CACHE='fito-calculator-static-v1';
+self.addEventListener('install',e=>{self.skipWaiting()});
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('fito-calculator-static-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==self.location.origin||!u.href.startsWith(self.registration.scope)||/\.json$/i.test(u.pathname)||u.pathname.endsWith('.mp3'))return;e.respondWith((async()=>{const c=await caches.open(CACHE);try{const r=await fetch(e.request);if(r.ok)await c.put(e.request,r.clone());return r}catch{const old=await c.match(e.request);if(old)return old;return new Response('Sin conexión',{status:503})}})())});
