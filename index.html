@@ -2310,6 +2310,8 @@
 #fito70Message.fito-show{animation:fito70-enter .42s ease-out both}@keyframes fito70-enter{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}.fito-recommended #recTag{background:linear-gradient(105deg,#fff4ca,#e6bc53,#fff0b4)!important;box-shadow:0 0 16px #e1ba5e9e;color:#29220d!important;font-size:.8rem!important}.fito-recommended #pctDisplay{color:#634907!important;text-shadow:0 0 12px #ffec9c}.fito-recommended #configCard{box-shadow:0 0 30px #e4c36560,0 12px 34px #23483225!important}.fito-recommended #puritySlider{accent-color:#cba447;filter:drop-shadow(0 0 7px #d6b25377)}.fito70-inline{padding:10px 13px;background:#fcf1d3;color:#533b14;border:1px solid #ceac64;border-radius:12px;font-weight:700;text-align:center;line-height:1.4;margin:10px 0 0;font-size:.92rem}.fito70-inline[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){#fito70Message{animation:none!important}#fireworksCanvas70{display:none!important}}body.fito-motion-off #fito70Message{animation:none!important}body.fito-motion-off #fireworksCanvas70{display:none!important}
 </style><style id="fito-model-selection">
 .fito-model-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,135px),1fr));gap:12px!important}.fito-model-wrap{min-width:0;position:relative;display:flex;flex-direction:column;gap:5px}.fito-model{width:100%;flex:1;min-height:150px;text-align:center;border:2px solid #a58a59!important;transition:border-color .16s,background .16s,box-shadow .16s;opacity:1!important;padding:8px!important}.fito-model:not(:disabled):hover{border-color:#f5d78c!important;background:#385349}.fito-model.chosen{background:#204a39!important;border-color:#92e3ab!important;outline:2px solid #a5e8b8!important;outline-offset:1px;box-shadow:0 0 16px #8de4a24d;color:white!important}.fito-model img{height:138px;object-fit:contain}.fito-model .model-name{font-size:.83rem;font-weight:750;overflow-wrap:anywhere}.fito-model .model-action{border-radius:8px;padding:6px 4px;width:100%;background:#f4da9a;color:#35270f;font-size:.76rem;font-weight:800;line-height:1.3}.fito-model.chosen .model-action{background:#d0f4dc;color:#125c36}.fito-model:disabled{cursor:default;border-color:#536574!important;background:#263645!important}.fito-model:disabled .model-action{background:#425160;color:#fff}.fito-model:focus-visible{outline-offset:3px!important}.fito-model-wrap .fito-zoom-btn{position:static!important;width:100%;transform:none!important;text-align:center;min-height:35px}.fito-envases #fitoModelChosen{font-size:.94rem;font-weight:750;border:1px solid #657783;border-radius:10px;padding:12px;line-height:1.4;color:#f2e4c8;background:#1d3042}.fito-envases #fitoModelChosen.confirmed{background:#123c2b;border-color:#73d597;color:#e2fbea}.fito-envases #fitoContinueToPurity{display:block;width:100%;border:1px solid #e5b65a;background:#e9c777;color:#1f2c27;border-radius:10px;font-weight:800;font-size:.95rem;min-height:46px;cursor:pointer;padding:10px}#fitoContinueToPurity[hidden]{display:none!important}.fito-order-notice{margin:10px 0;padding:10px 12px;background:#ffedc2;border:1px solid #ca9e4e;border-radius:10px;color:#543911;font-size:.88rem;line-height:1.4;font-weight:700}.fito-order-notice[hidden]{display:none!important}#fitoAddOrderBtn:disabled{opacity:.56;cursor:not-allowed;filter:none}#puritySlider{scroll-margin-block:130px 50px}#fitoSelectedModelSummary{display:block;margin:4px 0;color:inherit;font-size:.9rem;font-weight:700}.fito-tv .fito-model img{height:180px}@media(max-width:480px){.fito-model-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.fito-model img{height:115px}}
+</style><style id="fito-all-capacity-style">
+.bottle-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,92px),1fr))!important;gap:7px!important}.bottle-choice-btn{min-height:76px;padding:8px 5px!important;line-height:1.15}.bottle-choice-btn .capacity-stock{font-size:.65rem;line-height:1.1;border-radius:6px;padding:3px 4px;background:#394a60;color:#f0e9df;max-width:100%}.bottle-choice-btn.stock-yes .capacity-stock{background:#d0f3dc;color:#135632}.bottle-choice-btn.stock-no .capacity-stock{background:#5d3038;color:#ffdfdd}.bottle-choice-btn.active.stock-no .capacity-stock{background:#ffe0dc;color:#7c2926}.bottle-choice-btn.active.stock-yes .capacity-stock{background:#d7f5df;color:#135632}.bottle-choice-btn.stock-no:not(.active){border-color:#736271!important;background:#26374c!important}.bottle-choice-btn.stock-yes:not(.active){border-color:#6dba83!important}.bottle-choice-btn .capacity-vol{font-size:1rem;font-weight:800}.fito-capacity-help{font-size:.78rem;color:var(--text-muted);margin:7px 0 0}.table-wrapper th,.table-wrapper td{min-width:68px}@media(max-width:480px){.bottle-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 </style></head>
 <body class="fito-cinecalc">
 
@@ -2429,8 +2431,8 @@
           <audio id="customAudioPlayer" src="musica.mp3" loop preload="none"></audio>
         </div>
       </div>
-      <div class="section-label">1. Elige tu frasco referencial</div>
-      <div class="bottle-grid">
+      <div class="section-label">1. Elige la capacidad de tu frasco</div>
+      <div class="bottle-grid" id="fitoCapacityGrid" aria-label="Capacidades de frasco">
         <button class="bottle-choice-btn active" type="button" data-bottle="3ml" onclick="selectBottle('3ml')">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v3h-1.5v2.1c2.6.5 4.5 2.7 4.5 5.4V20a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7.5c0-2.7 1.9-4.9 4.5-5.4V5H9V2zm3 7.5a3 3 0 0 0-3 3V19h6v-6.5a3 3 0 0 0-3-3z"/></svg>
           <span>3 ml Spray</span>
@@ -2439,6 +2441,8 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4v3h-1v2.3c1.8.4 3 2 3 3.9V20a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-8.8c0-1.9 1.2-3.5 3-3.9V5h-1V2zm2 7.5c-.8 0-1.5.7-1.5 1.5V19h3v-8c0-.8-.7-1.5-1.5-1.5z"/></svg>
           <span>9 ml Roll-On</span>
         </button>
+        <button class="bottle-choice-btn" type="button" data-bottle="20ml" onclick="selectBottle('20ml')"><span class="capacity-vol">20 ml</span></button>
+        <button class="bottle-choice-btn" type="button" data-bottle="25ml" onclick="selectBottle('25ml')"><span class="capacity-vol">25 ml</span></button>
         <button class="bottle-choice-btn" type="button" data-bottle="30ml" onclick="selectBottle('30ml')">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8v3h-2v2.2c2.9.6 5 3.1 5 6.3V20a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6.5c0-3.2 2.1-5.7 5-6.3V5H8V2zm4 8a3.5 3.5 0 0 0-3.5 3.5V19h7v-5.5A3.5 3.5 0 0 0 12 10z"/></svg>
           <span>30 ml</span>
@@ -2447,11 +2451,13 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2h9v3h-2.2v2.3c3 .7 5.2 3.3 5.2 6.7V20a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-6c0-3.4 2.2-6 5.2-6.7V5H7.5V2zm4.5 8.5a3.5 3.5 0 0 0-3.5 3.5V19h7v-5a3.5 3.5 0 0 0-3.5-3.5z"/></svg>
           <span>50 ml</span>
         </button>
+        <button class="bottle-choice-btn" type="button" data-bottle="80ml" onclick="selectBottle('80ml')"><span class="capacity-vol">80 ml</span></button>
         <button class="bottle-choice-btn" type="button" data-bottle="100ml" onclick="selectBottle('100ml')">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10v3h-2.5v2.4c3.2.8 5.5 3.6 5.5 7.1V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-5.5c0-3.5 2.3-6.3 5.5-7.1V5H7V2zm5 9a3.5 3.5 0 0 0-3.5 3.5V19h7v-4.5A3.5 3.5 0 0 0 12 11z"/></svg>
           <span>100 ml</span>
         </button>
       </div>
+      <p class="fito-capacity-help">Las capacidades sin existencias también se pueden explorar como referencia. Solo los modelos activados en inventario se pueden elegir.</p>
       <section class="fito-envases" aria-label="Modelos disponibles"><div class="fito-envase-head"><strong>Elige el modelo de envase</strong><button type="button" id="fitoTV" onclick="toggleFitoTV()">Modo TV</button></div><p id="fitoBottleStatus" role="status">Consultando envases…</p><div id="fitoBottleModels" class="fito-model-grid"></div><p id="fitoModelChosen" role="status" aria-live="polite">Modelo por confirmar</p><button id="fitoContinueToPurity" type="button" hidden>Continuar a concentración →</button></section><div class="ref-caption">Los precios actuales corresponden a la capacidad; cualquier diferencia por modelo debe confirmarse con Fitocosmética.</div>
 
       <hr class="config-divider" />
@@ -2765,16 +2771,17 @@
     function syncFitoOrderSelection(){
       const chosen=currentModel(),notice=document.getElementById("fitoOrderNotice"),btn=document.getElementById("fitoAddOrderBtn");
       const count=resolveFitoSelection(fitoModels,currentBottle,fitoModelId,fitoStockLoaded).available.length;
-      btn.disabled=!chosen;notice.hidden=!!chosen;
-      notice.textContent=!fitoStockLoaded?"No podemos confirmar el inventario. Consulta por WhatsApp.":count>1?"Elige el frasco que prefieres antes de agregarlo al pedido.":"Sin frascos disponibles en esta capacidad. Elige otra capacidad o consulta por WhatsApp.";
+      const priced=currentFitoPrice()!==null;
+      btn.disabled=!chosen||!priced;notice.hidden=!!chosen&&priced;
+      notice.textContent=chosen&&!priced?"Frasco disponible. Tarifa pendiente de confirmar: solicita una cotización por WhatsApp.":!fitoStockLoaded?"No podemos confirmar el inventario. Consulta por WhatsApp.":count>1?"Elige el frasco que prefieres antes de agregarlo al pedido.":"Sin frascos disponibles en esta capacidad. Elige otra capacidad o consulta por WhatsApp.";
       document.getElementById("fitoSelectedModelSummary").textContent=chosen?"✓ Modelo: "+chosen.nombre:"Modelo por confirmar";
-      document.getElementById("directWaBtn").textContent=chosen?"Pedir / Consultar por WhatsApp":"Consultar disponibilidad por WhatsApp";
+      document.getElementById("directWaBtn").textContent=chosen?(priced?"Pedir / Consultar por WhatsApp":"Solicitar cotización por WhatsApp"):"Consultar disponibilidad por WhatsApp";
     }
     document.getElementById("fitoContinueToPurity").onclick=()=>{if(!currentModel())return;const slider=document.getElementById("puritySlider");slider.scrollIntoView({block:"center",behavior:"auto"});slider.focus({preventScroll:true})};
     async function refreshFito(){
       try{const r=await fetch(new URL("envases.json",CATALOG_REPO_URL),{cache:"no-cache"});if(!r.ok)throw Error();const d=await r.json();if(!Array.isArray(d.envases)||!d.envases.every(x=>typeof x.id==="string"&&typeof x.nombre==="string"&&typeof x.disponible==="boolean"))throw Error();fitoModels=d.envases;fitoStockLoaded=true}catch{fitoStockLoaded=false;fitoModels=[]}
       try{const r=await fetch(new URL("fragancias.json",CATALOG_REPO_URL),{cache:"no-cache"});if(!r.ok)throw Error();const d=await r.json();if(!Array.isArray(d.fragancias))throw Error();fitoFragrances=d.fragancias;fitoFragrancesLoaded=true;const id=new URLSearchParams(location.search).get("id");const name=selectedPerfume.name;const item=fitoFragrances.find(x=>String(x.id)===id&&x.nombre===name)||fitoFragrances.find(x=>x.nombre===name);if(item){selectedPerfume.category=item.categoria;selectedPerfume.stock=item.disponible?"Disponible":"Consultar disponibilidad";renderSelectedPerfumeBanner()}}catch{fitoFragrancesLoaded=false}
-      renderFitoModels();updateUI();renderCart()
+      syncFitoCapacityButtons();renderFitoModels();renderTable();updateUI();renderCart()
     }
     function toggleFitoTV(){const on=document.body.classList.toggle("fito-tv");document.getElementById("fitoTV").textContent=on?"Salir modo TV":"Modo TV";if(on&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
     function fitoOrderStatus(item){if(item.modelId&&(!fitoStockLoaded||!fitoModels.some(x=>x.id===item.modelId&&x.disponible)))return " · modelo por confirmar";if(item.perfumeName&&(!fitoFragrancesLoaded||!fitoFragrances.some(x=>x.nombre===item.perfumeName&&x.disponible)))return " · fragancia por confirmar";return ""}
@@ -2833,11 +2840,31 @@
     const bottleLabels = {
       '3ml': '3 ml Spray',
       '9ml': '9 ml Roll-On',
+      '20ml': '20 ml',
+      '25ml': '25 ml',
       '30ml': '30 ml',
       '50ml': '50 ml',
+      '80ml': '80 ml',
       '100ml': '100 ml'
     };
 
+    const standardCapacityKeys=['3ml','9ml','20ml','25ml','30ml','50ml','80ml','100ml'];
+    function getFitoCapacityKeys(models=fitoModels){return [...new Set([...standardCapacityKeys,...models.map(x=>x.ml).filter(x=>Number.isInteger(x)&&x>0&&x<=1000).map(x=>x+'ml')])].sort((a,b)=>parseInt(a)-parseInt(b))}
+    function hasFitoUnitPrice(row,col){return typeof row?.[col]==='number'&&Number.isFinite(row[col])&&row[col]>0}
+    function currentFitoPrice(){const purity=Number(document.getElementById('puritySlider').value);const row=pricingData[currentMode].find(x=>x.p===purity);return hasFitoUnitPrice(row,currentBottle)?row[currentBottle]:null}
+    function syncFitoCapacityButtons(){
+      const wrap=document.getElementById('fitoCapacityGrid'),keys=getFitoCapacityKeys();
+      for(const key of keys){
+        if(!bottleLabels[key])bottleLabels[key]=parseInt(key)+' ml';
+        let btn=[...wrap.querySelectorAll('button[data-bottle]')].find(b=>b.dataset.bottle===key);
+        if(!btn){btn=document.createElement('button');btn.type='button';btn.className='bottle-choice-btn';btn.dataset.bottle=key;const label=document.createElement('span');label.className='capacity-vol';label.textContent=bottleLabels[key];btn.append(label);btn.onclick=()=>selectBottle(key);wrap.append(btn)}
+        let badge=btn.querySelector('.capacity-stock');if(!badge){badge=document.createElement('span');badge.className='capacity-stock';btn.append(badge)}
+        const available=fitoStockLoaded?fitoModels.filter(x=>x.ml===parseInt(key)&&x.disponible===true).length:0;
+        const status=!fitoStockLoaded?'Por confirmar':available?available+' disponible'+(available===1?'':'s'):'No disponible';
+        badge.textContent=status;btn.classList.toggle('stock-yes',available>0);btn.classList.toggle('stock-no',fitoStockLoaded&&available===0);btn.classList.toggle('active',key===currentBottle);btn.setAttribute('aria-pressed',String(key===currentBottle));btn.setAttribute('aria-label',bottleLabels[key]+' · '+status);btn.disabled=false;
+      }
+      for(const btn of [...wrap.querySelectorAll('button[data-bottle]')].sort((a,b)=>parseInt(a.dataset.bottle)-parseInt(b.dataset.bottle)))wrap.append(btn);
+    }
     const purityTechData = {
       5: {
         brief: '<strong>5% Bruma muy ligera:</strong> fresca y sutil, ideal para refrescar tras la ducha o días calurosos.',
@@ -3448,7 +3475,7 @@
     }
 
     function formatUSD(val) {
-      return '$' + Number(val || 0).toFixed(2).replace('.', ',');
+      return val===null||val===undefined||!Number.isFinite(Number(val))?'Por cotizar':'$' + Number(val || 0).toFixed(2).replace('.', ',');
     }
 
     function formatRateNum() {
@@ -3464,6 +3491,7 @@
     }
 
     function formatBS(usdVal) {
+      if(usdVal===null||usdVal===undefined||!Number.isFinite(Number(usdVal)))return 'Bs. por cotizar';
       if (!bcvRate || bcvRate <= 0) return 'Bs. --';
       return 'Bs. ' + (usdVal * bcvRate).toLocaleString('es-VE', {
         minimumFractionDigits: 2,
@@ -4167,10 +4195,10 @@
       });
 
       const row = pricingData[currentMode].find(item => item.p === purity) || pricingData[currentMode][13];
-      const unitUSD = row[currentBottle];
-      const totalUSD = unitUSD * quantity;
+      const unitUSD = hasFitoUnitPrice(row,currentBottle)?row[currentBottle]:null;
+      const totalUSD = unitUSD===null?null:unitUSD * quantity;
       const modeLabel = currentMode === 'mayor' ? 'Al Mayor' : 'Al Detal';
-      const showUnitCallout = currentMode === 'mayor' || quantity >= 6;
+      const showUnitCallout = unitUSD!==null&&(currentMode === 'mayor' || quantity >= 6);
       const perfumeLabel = selectedPerfume.name ? selectedPerfume.name : 'Por definir';
 
       const catalogLinkEl = document.getElementById('btnBridgeCatalog');
@@ -4205,7 +4233,7 @@
         : '';
 
       const directMsg = encodeURIComponent(
-`¡Hola! ${currentModel()?"Quiero consultar/pedir:":"Quiero consultar disponibilidad de un frasco:"}
+`¡Hola! ${currentModel()?(unitUSD===null?"Quiero solicitar una cotización:":"Quiero consultar/pedir:"):"Quiero consultar disponibilidad de un frasco:"}
 • Fragancia: ${perfumeLabel}${selectedPerfume.category ? ` (${selectedPerfume.category})` : ''} — ${selectedPerfume.name&&fitoFragrancesLoaded&&fitoFragrances.some(x=>x.nombre===selectedPerfume.name&&x.disponible)?"Disponible en catálogo":"Disponibilidad por confirmar"}
 • Frasco: ${bottleLabels[currentBottle]} — ${currentModel()?.nombre || 'Modelo por confirmar'}
 • Intensidad: ${purity}%
@@ -4255,7 +4283,7 @@ ${selectedPerfume.name ? `• Fragancia(s) seleccionada(s): ${selectedPerfume.na
     }
 
     function addToCart() {
-      if(!currentModel()){syncFitoOrderSelection();document.getElementById("fitoBottleStatus").scrollIntoView({block:"center"});return}
+      if(!currentModel()||currentFitoPrice()===null){syncFitoOrderSelection();document.getElementById("fitoOrderNotice").scrollIntoView({block:"center"});return}
       const purity = parseInt(document.getElementById('puritySlider').value, 10);
       const modeKey = currentMode;
       const minQty = getMinQty(modeKey);
@@ -4462,7 +4490,8 @@ ${lines}
 
     function renderTable() {
       const tbody = document.getElementById('priceTableBody');
-      const cols = ['3ml', '9ml', '30ml', '50ml', '100ml'];
+      const cols = getFitoCapacityKeys();
+      const head=document.querySelector('#tableWrapper thead tr');head.innerHTML='<th>INT.</th>'+cols.map(col=>'<th data-col="'+col+'">'+fitoEsc(bottleLabels[col]||parseInt(col)+' ml')+'</th>').join('');
       const currentPurity = parseInt(document.getElementById('puritySlider').value, 10);
 
       tbody.innerHTML = pricingData[currentMode].map(row => {
@@ -4473,8 +4502,8 @@ ${lines}
           const isCellActive = row.p === currentPurity && col === currentBottle ? ' cell-active' : '';
           return `
             <td class="price-cell${isCellActive}" data-purity="${row.p}" data-col="${col}" onclick="event.stopPropagation(); selectBottleAndPurity('${col}', ${row.p})">
-              <span class="cell-usd">${formatUSD(row[col])}</span>
-              <span class="cell-bs">${formatBS(row[col])}</span>
+              <span class="cell-usd">${hasFitoUnitPrice(row,col)?formatUSD(row[col]):"Cotizar"}</span>
+              <span class="cell-bs">${hasFitoUnitPrice(row,col)?formatBS(row[col]):"Tarifa pendiente"}</span>
             </td>
           `;
         }).join('');
@@ -4562,6 +4591,7 @@ ${lines}
     loadSelectedPerfumeFromSource();
     loadCartFromStorage();
     registerPWASupport();
+    syncFitoCapacityButtons();
     setMode('detal');
     fetchBCVRate();
     refreshFito();
