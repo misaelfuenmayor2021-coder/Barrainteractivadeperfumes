@@ -2304,10 +2304,14 @@
   </style>
 <style>
 .fito-envases{padding:16px;margin:14px 0;border:1px solid #9b8052;border-radius:16px;background:#172a3c;color:#f7f2e9}.fito-envase-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.fito-envases p{font-size:.85rem;margin:10px 0;color:#e5d7be}.fito-envase-head button,.fito-model{border:1px solid #ab8f59;border-radius:12px;color:#f6e0b6;background:#24394a;cursor:pointer;padding:10px;font:inherit}.fito-model-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:9px}.fito-model{display:flex;flex-direction:column;align-items:center;gap:7px;min-height:80px;font-size:.8rem}.fito-model img{width:100%;height:110px;object-fit:contain;background:#f5f1e8;border-radius:8px}.fito-model.chosen{outline:3px solid #f2c46c;background:#375059}.fito-placeholder{display:grid;place-items:center;width:100%;height:70px;color:#f1d5a2;background:#152536;border-radius:8px;font-size:1.2rem}.fito-recommended{background:radial-gradient(ellipse at 50% 15%,#4d3d24,#132331 50%,#101b29)!important}.fito-tv .container{max-width:1500px!important}.fito-tv button,.fito-tv input,.fito-tv a{font-size:1.05rem!important;min-height:44px}.fito-tv .fito-model img{height:170px}.fito-tv .fito-model-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #eabd68!important;outline-offset:3px}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style><link rel="stylesheet" href="../Fraganciasdisponibles-/visor.css"><link rel="stylesheet" href="../Fraganciasdisponibles-/visual/cine.css"></head>
+</style><link rel="stylesheet" href="../Fraganciasdisponibles-/visor.css"><link rel="stylesheet" href="../Fraganciasdisponibles-/visual/cine.css"><style id="fito-olfactory-70">
+#fito70Message{position:fixed;z-index:2499;left:50%;top:32%;width:min(90vw,510px);transform:translateX(-50%);padding:22px 20px;background:linear-gradient(135deg,#102a28ef,#254c3df2);border:1px solid #f2d591;border-radius:22px;color:#fffaf0;text-align:center;box-shadow:0 0 48px #d5b06070,0 18px 55px #001a1999;pointer-events:none}
+#fito70Message[hidden]{display:none!important}#fito70Message strong{display:block;font-family:Georgia,serif;font-size:clamp(1.6rem,5vw,2.7rem);line-height:1.1;color:#ffe5a0;text-shadow:0 0 16px #c6a65866}#fito70Message span{display:block;margin-top:7px;font-size:clamp(.9rem,2vw,1.1rem)}#fito70Message .fito70-kicker{font:800 .72rem system-ui;letter-spacing:.12em;color:#f2d591;margin:0 0 8px}
+#fito70Message.fito-show{animation:fito70-enter .42s ease-out both}@keyframes fito70-enter{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}.fito-recommended #recTag{background:linear-gradient(105deg,#fff4ca,#e6bc53,#fff0b4)!important;box-shadow:0 0 16px #e1ba5e9e;color:#29220d!important;font-size:.8rem!important}.fito-recommended #pctDisplay{color:#634907!important;text-shadow:0 0 12px #ffec9c}.fito-recommended #configCard{box-shadow:0 0 30px #e4c36560,0 12px 34px #23483225!important}.fito-recommended #puritySlider{accent-color:#cba447;filter:drop-shadow(0 0 7px #d6b25377)}.fito70-inline{padding:10px 13px;background:#fcf1d3;color:#533b14;border:1px solid #ceac64;border-radius:12px;font-weight:700;text-align:center;line-height:1.4;margin:10px 0 0;font-size:.92rem}.fito70-inline[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){#fito70Message{animation:none!important}#fireworksCanvas70{display:none!important}}body.fito-motion-off #fito70Message{animation:none!important}body.fito-motion-off #fireworksCanvas70{display:none!important}
+</style></head>
 <body class="fito-cinecalc">
 
-  <canvas id="fireworksCanvas70" aria-hidden="true"></canvas>
+  <audio id="fitoRecorded70" src="./recomendacion-70.mp3" preload="none"></audio><canvas id="fireworksCanvas70" aria-hidden="true"></canvas><div id="fito70Message" hidden aria-hidden="true"><span class="fito70-kicker">FITOCOSMÉTICA · 70 %</span><strong>¡Esta es tu fragancia!</strong><span>Intensidad recomendada por Fitocosmética</span><span>Tu aroma. Tu estilo. Tu personalidad.</span></div>
 
   <!-- BARRA SUPERIOR COMPACTA CON BOTÓN "PEDIDO" SIEMPRE VISIBLE SIN DESLIZAR -->
   <div class="anchored-bar" id="anchoredBar">
@@ -2463,7 +2467,7 @@
             <span id="recTag" style="background:#d4af37;color:#0f1c2e;padding:2px 8px;border-radius:10px;font-size:0.7rem;font-weight:800;">Recomendado por Fitocosmética</span>
           </div>
 
-          <div class="quick-presets">
+          <p id="fito70Inline" class="fito70-inline" role="status" hidden>✿ ¡Excelente elección! 70 % recomendado por Fitocosmética.</p><div class="quick-presets">
             <button type="button" class="preset-pill-btn" data-preset="25" onclick="setPurity(25)">25%</button>
             <button type="button" class="preset-pill-btn" data-preset="50" onclick="setPurity(50)">50%</button>
             <button type="button" class="preset-pill-btn active" data-preset="70" onclick="setPurity(70)">70% Sugerido</button>
@@ -3554,8 +3558,10 @@
 
     function setPurity(p) {
       const clamped = Math.max(5, Math.min(100, parseInt(p, 10) || 70));
+      const repeat=clamped===70&&lastPurityFlash===70;
       document.getElementById('puritySlider').value = clamped;
       updateUI();
+      if(repeat){launchFireworks70();if(voiceGuideEnabled)speakPurityGuide(70,currentMode==='mayor'?'Al Mayor':'Al Detal',bottleLabels[currentBottle],document.getElementById('mainPriceUSD').textContent,true);}
     }
 
     function stepPurity(delta) {
@@ -3826,15 +3832,12 @@
       if (!('speechSynthesis' in window)) return null;
       const voices = window.speechSynthesis.getVoices() || [];
       if (!voices.length) return null;
-      const maleHints = /jorge|diego|carlos|mateo|alonso|enrique|pablo|miguel|raul|andres|antonio|male|hombre|locutor|david|alex/i;
       const esVoices = voices.filter(v => /^es/i.test(v.lang));
-      const pool = esVoices.length ? esVoices : voices;
-      cachedSpanishVoice =
-        pool.find(v => maleHints.test(v.name) && /es-VE|es-CO|es-419|es-MX|es-US|es-ES/i.test(v.lang)) ||
-        pool.find(v => maleHints.test(v.name)) ||
-        pool.find(v => /es-VE|es-CO|es-419|es-MX|es-US/i.test(v.lang)) ||
-        pool[0] ||
-        null;
+      const male = /jorge|diego|carlos|mateo|alonso|enrique|pablo|miguel|raul|andres|antonio|male|hombre|locutor|david|alex|alvaro|jorge|tom[aá]s/i;
+      const natural = /natural|neural|premium|enhanced|online|google|siri/i;
+      const latin = /es[-_](VE|CO|419|MX|US|PR|DO|CL|AR|PE)/i;
+      const score=v=>(natural.test(v.name)?8:0)+(male.test(v.name)?6:0)+(latin.test(v.lang)?5:0)+(/es[-_]VE/i.test(v.lang)?3:0);
+      cachedSpanishVoice=esVoices.slice().sort((a,b)=>score(b)-score(a))[0]||null;
       return cachedSpanishVoice;
     }
 
@@ -3855,15 +3858,15 @@
         const voice = cachedSpanishVoice || pickSpanishVoice();
         if (voice) utter.voice = voice;
         utter.lang = (voice && voice.lang) || 'es-VE';
-        utter.rate = 0.96;
-        utter.pitch = 0.84;
+        utter.rate = 0.93;
+        utter.pitch = 1.02;
         utter.volume = 1.0;
 
         if (speechWatchdogTimer) clearTimeout(speechWatchdogTimer);
         speechWatchdogTimer = setTimeout(() => {
           isSpeakingQueue = false;
           drainSpeechQueue();
-        }, 5500);
+        }, 16000);
 
         utter.onend = () => {
           if (speechWatchdogTimer) clearTimeout(speechWatchdogTimer);
@@ -3916,30 +3919,26 @@
       isSpeakingQueue = false;
     }
 
+    let fitoVoiceSerial=0, fitoLastSpokenPurity=null;
+    function fitoStopRecordedVoice(){const a=document.getElementById('fitoRecorded70');if(a){a.onended=null;a.onerror=null;a.pause();try{a.currentTime=0}catch{}}}
     function speakPurityGuide(purity, modeLabel, bottleLabel, priceUsdText, forceSpeak = false) {
-      if (!voiceGuideEnabled) return;
-      const extra = purity === 70 ? ' Recomendado por Fitocosmética, vista blanca y dorada.' : '';
-      const prefix = forceSpeak ? 'Voz guía activa. ' : '';
-      const phrase = `${prefix}${purity} por ciento.${extra} ${bottleLabel}, ${modeLabel}, ${priceUsdText}.`;
-
-      if (!('speechSynthesis' in window)) {
-        setVoiceStatus('Voz no soportada en este navegador');
-        return;
-      }
-
-      if (speechDebounceTimer) clearTimeout(speechDebounceTimer);
-      speechDebounceTimer = setTimeout(() => {
-        if (!voiceGuideEnabled) return;
-        speechQueue = [phrase];
-        try {
-          // Cancel & re-trigger cleanly so Android doesn't stay muted after utterance #1
-          window.speechSynthesis.cancel();
-        } catch (e) {}
-        isSpeakingQueue = false;
-        setTimeout(() => {
-          if (voiceGuideEnabled) drainSpeechQueue();
-        }, 70);
-      }, 150);
+      if(!voiceGuideEnabled)return;
+      const serial=++fitoVoiceSerial,celebrate=purity===70&&(forceSpeak||fitoLastSpokenPurity!==70);
+      fitoLastSpokenPurity=purity;
+      if(speechDebounceTimer)clearTimeout(speechDebounceTimer);
+      if(speechWatchdogTimer)clearTimeout(speechWatchdogTimer);
+      fitoStopRecordedVoice();
+      speechQueue=[];isSpeakingQueue=false;
+      try{window.speechSynthesis?.cancel()}catch{}
+      const detail=`${bottleLabel}, ${modeLabel}. Precio estimado: ${priceUsdText}.`;
+      const fallback=`${forceSpeak?'¡Vamos a personalizar tu perfume! ':''}${purity} por ciento.${purity===70?' ¡Excelente elección! Intensidad recomendada por Fitocosmética.':''} ${detail}`;
+      function speak(text){if(serial!==fitoVoiceSerial||!voiceGuideEnabled)return;if(!('speechSynthesis' in window)){setVoiceStatus('Voz guía del dispositivo no disponible');return}speechDebounceTimer=setTimeout(()=>{if(serial!==fitoVoiceSerial||!voiceGuideEnabled)return;speechQueue=[text];isSpeakingQueue=false;drainSpeechQueue()},170)}
+      const a=document.getElementById('fitoRecorded70');
+      if(celebrate&&a){
+        let settled=false;function finish(ok){if(settled||serial!==fitoVoiceSerial)return;settled=true;a.onended=null;a.onerror=null;speak(ok?detail:fallback)}
+        a.onended=()=>finish(true);a.onerror=()=>finish(false);a.volume=.9;
+        try{const play=a.play();if(play&&typeof play.catch==='function')play.catch(()=>finish(false));setVoiceStatus('Voz guía activa • recomendación Fitocosmética')}catch{finish(false)}
+      }else speak(fallback);
     }
 
     function syncAudioButtons() {
@@ -3993,6 +3992,8 @@
           true
         );
       } else {
+        ++fitoVoiceSerial;fitoStopRecordedVoice();fitoLastSpokenPurity=null;
+        if(speechDebounceTimer)clearTimeout(speechDebounceTimer);
         stopSpeechKeepAlive();
         if ('speechSynthesis' in window) {
           try { window.speechSynthesis.cancel(); } catch (e) {}
@@ -4059,56 +4060,25 @@
       }
     }
 
+    let fito70MessageTimer = null;
+    function stopFitoCelebration(){if(fwAnimId)cancelAnimationFrame(fwAnimId);fwAnimId=null;const c=document.getElementById('fireworksCanvas70');c?.classList.remove('active');if(c)c.getContext('2d')?.clearRect(0,0,c.width,c.height);clearTimeout(fito70MessageTimer);const m=document.getElementById('fito70Message');if(m){m.hidden=true;m.classList.remove('fito-show')}}
     function launchFireworks70() {
-      if(document.body.classList.contains('fito-motion-off'))return;try{if(localStorage.getItem("fito-motion-off")==="1")return}catch{}
-      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-      const canvas = document.getElementById('fireworksCanvas70');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      canvas.classList.add('active');
-      const palette = ['#ffffff', '#fff7cc', '#f3d778', '#d4af37', '#ffe58f'];
-      fwParticles = [];
-      for (let b = 0; b < 5; b++) {
-        const cx = canvas.width * (0.15 + Math.random() * 0.70);
-        const cy = canvas.height * (0.15 + Math.random() * 0.45);
-        for (let i = 0; i < 36; i++) {
-          const angle = (Math.PI * 2 * i) / 36 + (Math.random() - 0.5) * 0.25;
-          const speed = 2.2 + Math.random() * 5.4;
-          fwParticles.push({
-            x: cx, y: cy, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
-            alpha: 1, decay: 0.015 + Math.random() * 0.014, size: 1.9 + Math.random() * 2.8,
-            color: palette[Math.floor(Math.random() * palette.length)], delay: b * 5
-          });
-        }
-      }
-      if (fwAnimId) cancelAnimationFrame(fwAnimId);
-      let frame = 0;
-      function step() {
-        frame++;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        let alive = 0;
-        for (const p of fwParticles) {
-          if (frame < p.delay) { alive++; continue; }
-          if (p.alpha <= 0.02) continue;
-          alive++;
-          p.x += p.vx; p.y += p.vy; p.vy += 0.085; p.vx *= 0.985; p.alpha -= p.decay;
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, p.alpha);
-          ctx.fillStyle = p.color;
-          ctx.shadowColor = p.color;
-          ctx.shadowBlur = 14;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-        if (alive > 0 && frame < 160) fwAnimId = requestAnimationFrame(step);
-        else { ctx.clearRect(0, 0, canvas.width, canvas.height); canvas.classList.remove('active'); fwAnimId = null; }
-      }
-      fwAnimId = requestAnimationFrame(step);
+      stopFitoCelebration();
+      const msg=document.getElementById('fito70Message');
+      const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.classList.contains('fito-motion-off');
+      let paused=false;try{paused=localStorage.getItem('fito-motion-off')==='1'}catch{}
+      if(reduced||paused)return;
+      if(msg){msg.hidden=false;msg.classList.add('fito-show');fito70MessageTimer=setTimeout(()=>{msg.hidden=true;msg.classList.remove('fito-show')},3200)}
+      const canvas=document.getElementById('fireworksCanvas70'),ctx=canvas?.getContext('2d');if(!ctx)return;
+      const w=window.innerWidth,h=window.innerHeight,dpr=Math.min(1.5,window.devicePixelRatio||1);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);canvas.classList.add('active');
+      const colors=['#fff7d0','#f7c8c7','#f4afc1','#f8d46e','#fff9e4','#a4d8b6','#c8b3e5'];
+      let parts=[];
+      const count=w<650?75:125;
+      for(let i=0;i<count;i++){const burst=i%3===0;const t=Math.random()*Math.PI*2;const speed=1.8+Math.random()*4;parts.push({x:burst?w*(.25+Math.random()*.5):Math.random()*w,y:burst?h*(.18+Math.random()*.35):-40-Math.random()*h*.42,vx:burst?Math.cos(t)*speed:(Math.random()-.5)*1.5,vy:burst?Math.sin(t)*speed:1.2+Math.random()*2.1,rot:Math.random()*Math.PI*2,spin:(Math.random()-.5)*.05,size:burst?2+Math.random()*4:5+Math.random()*10,kind:burst?'spark':i%4===0?'leaf':i%4===1?'petal':'flower',color:colors[i%colors.length],delay:i%3===0?Math.random()*500:Math.random()*1150,phase:Math.random()*6})}
+      let start=performance.now(),prev=start;
+      function draw(p,alpha){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=alpha;ctx.fillStyle=p.color;const r=p.size;if(p.kind==='spark'){ctx.shadowColor=p.color;ctx.shadowBlur=13;ctx.beginPath();ctx.moveTo(0,-r*2);ctx.lineTo(r*.55,-r*.4);ctx.lineTo(r*1.6,0);ctx.lineTo(r*.55,r*.4);ctx.lineTo(0,r*2);ctx.lineTo(-r*.55,r*.4);ctx.lineTo(-r*1.6,0);ctx.lineTo(-r*.55,-r*.4);ctx.closePath();ctx.fill()}else if(p.kind==='flower'){for(let k=0;k<5;k++){ctx.save();ctx.rotate(k*Math.PI*2/5);ctx.beginPath();ctx.ellipse(0,-r*.62,r*.43,r*.8,0,0,Math.PI*2);ctx.fill();ctx.restore()}ctx.fillStyle='#e4b64c';ctx.beginPath();ctx.arc(0,0,r*.28,0,2*Math.PI);ctx.fill()}else{if(p.kind==='leaf')ctx.fillStyle='#a5d3ae';ctx.beginPath();ctx.moveTo(0,-r);ctx.bezierCurveTo(r*1.15,-r*.5,r*.8,r*.75,0,r);ctx.bezierCurveTo(-r*.8,r*.5,-r*.9,-r*.4,0,-r);ctx.fill();if(p.kind==='leaf'){ctx.strokeStyle='#5b8969';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,-r*.8);ctx.lineTo(0,r*.8);ctx.stroke()}}ctx.restore()}
+      function step(now){if(document.body.classList.contains('fito-motion-off')||window.matchMedia('(prefers-reduced-motion: reduce)').matches){stopFitoCelebration();return}const age=now-start,dt=Math.min(2.5,(now-prev)/16.67);prev=now;ctx.clearRect(0,0,w,h);for(const p of parts){if(age<p.delay)continue;p.x+=(p.vx+Math.sin(age/420+p.phase)*.7)*dt;p.y+=p.vy*dt;p.rot+=p.spin*dt;p.vy+=p.kind==='spark'?.045*dt:.012*dt;let alpha=Math.min(1,(age-p.delay)/180,Math.max(0,(4700-age)/1000));if(p.y<h+40&&alpha>0)draw(p,alpha)}if(age<4700)fwAnimId=requestAnimationFrame(step);else stopFitoCelebration()}
+      fwAnimId=requestAnimationFrame(step);
     }
 
     function apply70ThemeState(purity) {
@@ -4117,7 +4087,9 @@
       const is70 = purity === 70;
       card.classList.toggle('is-70-theme', is70);
       document.body.classList.toggle('fito-recommended',is70);
+      const inline=document.getElementById('fito70Inline');if(inline)inline.hidden=!is70;
       if (is70 && lastPurityFlash !== 70) launchFireworks70();
+      if(!is70 && lastPurityFlash === 70)stopFitoCelebration();
       lastPurityFlash = purity;
     }
 
@@ -4130,6 +4102,7 @@
       } catch (e) {}
     }
 
+    let fitoLastVoiceKey='';
     function updateUI() {
       renderCineStage();
       const purity = parseInt(document.getElementById('puritySlider').value, 10);
@@ -4227,6 +4200,9 @@ ${selectedPerfume.name ? `• Fragancia(s) seleccionada(s): ${selectedPerfume.na
         const match = parseInt(td.dataset.purity, 10) === purity && td.dataset.col === currentBottle;
         td.classList.toggle('cell-active', match);
       });
+      const key=[purity,currentBottle,currentMode,quantity,totalUSD].join('|');
+      if(voiceGuideEnabled&&key!==fitoLastVoiceKey)speakPurityGuide(purity,modeLabel,bottleLabels[currentBottle],formatUSD(totalUSD),false);
+      fitoLastVoiceKey=key;
     }
 
     function selectBottleAndPurity(size, purity) {
