@@ -3428,9 +3428,21 @@
       bcvPending=true;bcvLastAttempt=Date.now();const serial=++bcvRequestSerial;refresh.disabled=true;
       const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
       try{
-        const response=await fetch(BCV_CENTRAL_URL+'?v='+Date.now(),{cache:'no-store',signal:controller.signal});
-        if(!response.ok)throw Error('No se pudo consultar la tasa central');
-        const row=bcvReadCentral(await response.json());
+        const urls=[
+          {url:BCV_CENTRAL_URL+'?v='+Date.now(),api:false},
+          {url:'https://api.github.com/repos/misaelfuenmayor2021-coder/Barrainteractivadeperfumes/contents/bcv.json?ref=main&v='+Date.now(),api:true},
+          {url:new URL('./bcv.json?v='+Date.now(),location.href).href,api:false}
+        ];
+        const results=await Promise.allSettled(urls.map(async x=>{
+          const res=await fetch(x.url,{cache:'no-store',signal:controller.signal});
+          if(!res.ok)throw Error('Tasa central no disponible');
+          let data=await res.json();
+          if(x.api){if(data.encoding!=='base64'||typeof data.content!=='string')throw Error('Formato no válido');data=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(data.content.replace(/\s/g,'')),c=>c.charCodeAt(0))))}
+          return bcvReadCentral(data);
+        }));
+        const rows=results.filter(x=>x.status==='fulfilled').map(x=>x.value).sort((a,b)=>b.checked-a.checked);
+        if(!rows.length)throw Error('No se pudo consultar la tasa central');
+        const row=rows[0];
         if(serial!==bcvRequestSerial)return;
         bcvRate=row.rate;rateInput.value=row.rate.toFixed(2);
         const direct=row.state==='bcv_directo';

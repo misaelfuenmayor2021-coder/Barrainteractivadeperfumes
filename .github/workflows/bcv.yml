@@ -10,6 +10,7 @@ on:
     - cron: '7,22,37,52 * * * *'
 permissions:
   contents: write
+  pages: write
 concurrency:
   group: bcv-central
   cancel-in-progress: false
@@ -24,6 +25,7 @@ jobs:
       - name: Consultar directamente bcv.org.ve
         run: python3 scripts/actualizar_bcv.py
       - name: Publicar solo el JSON central
+        id: publish
         run: |
           if git diff --quiet -- bcv.json; then
             echo "Sin cambios"
@@ -35,3 +37,9 @@ jobs:
           git commit -m "Actualiza referencia oficial BCV"
           git pull --rebase origin main
           git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Actualizar copia web de GitHub Pages
+        if: steps.publish.outputs.changed == 'true' || github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent
