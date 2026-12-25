@@ -1,0 +1,37 @@
+name: Actualizar tasa oficial BCV
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/bcv.yml'
+      - 'scripts/actualizar_bcv.py'
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: bcv-central
+  cancel-in-progress: false
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Consultar directamente bcv.org.ve
+        run: python3 scripts/actualizar_bcv.py
+      - name: Publicar solo el JSON central
+        run: |
+          if git diff --quiet -- bcv.json; then
+            echo "Sin cambios"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- bcv.json
+          git commit -m "Actualiza referencia oficial BCV"
+          git pull --rebase origin main
+          git push origin HEAD:main
