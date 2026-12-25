@@ -2336,8 +2336,9 @@
 
           <div class="bcv-badge">
             <a href="https://www.bcv.org.ve/" target="_blank" rel="noopener noreferrer" title="Banco Central de Venezuela">BCV:</a>
-            <input type="number" id="bcvRateInput" step="0.01" value="0" aria-label="Tasa BCV" oninput="manualRateChange()" />
-            <span>Bs.</span>
+            <input type="number" id="bcvRateInput" step="0.0001" min="0" value="" aria-label="Tasa BCV" oninput="manualRateChange()" style="width:84px" />
+            <span>Bs.</span><button type="button" id="bcvRefreshBtn" onclick="fetchBCVRate(true)" aria-label="Actualizar tasa BCV" title="Consultar tasa ahora" style="border:1px solid #c9a56e;border-radius:7px;background:#122d2a;color:#ffe5a3;font-weight:800;padding:4px 6px">↻</button>
+            <span id="bcvShortStatus" role="status" style="font-weight:800">Consultando</span>
           </div>
         </div>
 
@@ -3350,7 +3351,7 @@
 
     function formatBS(usdVal) {
       if(usdVal===null||usdVal===undefined||!Number.isFinite(Number(usdVal)))return 'Bs. —';
-      if (!bcvRate || bcvRate <= 0) return 'Bs. --';
+      if (!bcvRate || bcvRate <= 0) return 'Bs. por confirmar';
       return 'Bs. ' + (usdVal * bcvRate).toLocaleString('es-VE', {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
@@ -3403,38 +3404,73 @@
       renderCart();
     }
 
-    async function fetchBCVRate() {
-      const rateInput = document.getElementById('bcvRateInput');
-      const dateLabel = document.getElementById('bcvDateLabel');
-
-      try {
-        const res = await fetch(`https://ve.dolarapi.com/v1/dolares/oficial?t=${Date.now()}`, {
-          cache: 'no-store'
-        });
-        if (!res.ok) throw new Error('Error BCV');
-        const data = await res.json();
-        const parsed = parseFloat(data.promedio);
-        if (isNaN(parsed) || parsed <= 0) throw new Error('Tasa inválida');
-        bcvRate = parsed;
-        try{localStorage.setItem('fito_bcv_verificada',JSON.stringify({rate:parsed,date:data.fechaActualizacion||new Date().toISOString()}))}catch{}
-        rateInput.value = bcvRate.toFixed(2);
-
-        const fecha = data.fechaActualizacion
-          ? new Date(data.fechaActualizacion).toLocaleDateString('es-VE')
-          : 'Hoy';
-        dateLabel.textContent = `Actualizada: ${fecha}`; fitoBCVSource="Consulta API: "+fecha;
-      } catch (e) {
-        let previous=null;try{previous=JSON.parse(localStorage.getItem('fito_bcv_verificada')||'null')}catch{}
-        if(previous&&Number.isFinite(previous.rate)&&previous.rate>0){bcvRate=previous.rate;rateInput.value=bcvRate.toFixed(2);dateLabel.textContent='Última tasa consultada: '+new Date(previous.date).toLocaleDateString('es-VE')+' (sin confirmar hoy)';fitoBCVSource=dateLabel.textContent}else{bcvRate=0;rateInput.value='';dateLabel.textContent='Tasa no disponible · ajuste manual';fitoBCVSource=dateLabel.textContent}
-      }
-
-      syncAllBCVViews();
+    // Cotizaciones con fecha valor de Venezuela; nunca usar una tasa futura como vigente.
+    let bcvPending=false,bcvRequestSerial=0,bcvLastAttempt=0;
+    const bcvDateInVE=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Caracas',year:'numeric',month:'2-digit',day:'2-digit'});
+    function bcvToday(){const p=Object.fromEntries(bcvDateInVE.formatToParts(new Date()).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day}
+    function bcvDisplayDate(d){return d.split('-').reverse().join('/')}
+    function bcvDateValue(raw){const m=String(raw||'').match(/^\d{4}-\d{2}-\d{2}(?=T|$)/);if(!m)return '';const t=new Date(m[0]+'T00:00:00Z');return Number.isFinite(t.getTime())&&t.toISOString().slice(0,10)===m[0]?m[0]:''}
+    function bcvCandidate(rate,date,source){const n=Number(rate),d=bcvDateValue(date);return Number.isFinite(n)&&n>0&&d?{rate:n,date:d,source}:null}
+    function bcvResolve(candidates,today){
+      const valid=candidates.filter(Boolean).sort((a,b)=>b.date.localeCompare(a.date));
+      const past=valid.filter(x=>x.date<=today),future=valid.filter(x=>x.date>today).sort((a,b)=>a.date.localeCompare(b.date));
+      const current=past[0]||null,next=future[0]||null;
+      const conflict=(row,group)=>!!row&&group.some(x=>x.date===row.date&&Math.abs(x.rate-row.rate)>.01);
+      if(!current)return {current:null,next,warning:'No hay tasa vigente confirmada'};
+      if(conflict(current,past))return {current:null,next,warning:'Las fuentes no coinciden en la tasa vigente'};
+      const age=(Date.parse(today+'T00:00:00Z')-Date.parse(current.date+'T00:00:00Z'))/86400000;
+      if(age>4&&!next)return {current:null,next,warning:'La tasa disponible tiene más de cuatro días y no hay publicación posterior confirmada'};
+      return {current,next:conflict(next,future)?null:next,warning:conflict(next,future)?'Fuentes en desacuerdo sobre próxima publicación':''};
     }
-
+    async function bcvGetJSON(url){
+      const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9000);
+      try{const res=await fetch(url+(url.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store',signal:controller.signal});if(!res.ok)throw Error('BCV HTTP '+res.status);return await res.json()}finally{clearTimeout(timer)}
+    }
+    function bcvSetStatus(short,full){
+      document.getElementById('bcvShortStatus').textContent=short;
+      document.getElementById('bcvDateLabel').textContent=full;
+      document.getElementById('bcvShortStatus').style.color=short==='Consultada'?'#92e6ad':short==='Manual'?'#ffe5a3':'#ffcc9d';
+    }
+    async function fetchBCVRate(force=false) {
+      const rateInput=document.getElementById('bcvRateInput'),refresh=document.getElementById('bcvRefreshBtn');
+      if(bcvPending||(!force&&(document.activeElement===rateInput||Date.now()-bcvLastAttempt<30000)))return;
+      bcvPending=true;bcvLastAttempt=Date.now();const serial=++bcvRequestSerial;refresh.disabled=true;
+      try{
+        const [official,latest,backup]=await Promise.allSettled([
+          bcvGetJSON('https://ve.dolarapi.com/v1/dolares/oficial'),
+          bcvGetJSON('https://ve.dolarapi.com/v1/dolares/oficial/ultimo'),
+          bcvGetJSON('https://rates.dolarvzla.com/bcv/current.json')
+        ]);
+        if(serial!==bcvRequestSerial)return;
+        const candidates=[];
+        const add=d=>{if(d?.moneda==='USD'&&d?.fuente==='oficial')candidates.push(bcvCandidate(d.promedio,d.fechaActualizacion,'DolarApi'))};
+        if(official.status==='fulfilled')add(official.value);
+        if(latest.status==='fulfilled')add(latest.value);
+        if(backup.status==='fulfilled')for(const x of [backup.value?.current,backup.value?.previous])if(x)candidates.push(bcvCandidate(x.usd,x.date,'DolarVZLA'));
+        const result=bcvResolve(candidates,bcvToday());
+        if(result.current&&latest.status!=='fulfilled'&&backup.status!=='fulfilled')result.warning='Próxima publicación no confirmada';
+        const pe=result.next?' · Próxima publicada: '+result.next.rate.toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:4})+' Bs. desde '+bcvDisplayDate(result.next.date):'';
+        const time=new Date().toLocaleTimeString('es-VE',{timeZone:'America/Caracas',hour:'2-digit',minute:'2-digit'});
+        if(result.current){
+          const x=result.current;bcvRate=x.rate;rateInput.value=String(x.rate);
+          const source=[...new Set(candidates.filter(y=>y&&y.date===x.date&&Math.abs(y.rate-x.rate)<=.01).map(y=>y.source))].join(' + ');
+          const details='Fecha valor '+bcvDisplayDate(x.date)+' · Consulta '+time+' VET · '+source+(result.warning?' · '+result.warning:'')+pe;
+          fitoBCVSource=details+' · Confirmar tasa al pagar';
+          bcvSetStatus(result.warning?'Revisar':'Consultada',details);
+          try{localStorage.setItem('fito_bcv_verificada',JSON.stringify({rate:x.rate,date:x.date,checked:Date.now()}))}catch(e){}
+        }else{
+          bcvRate=0;rateInput.value='';fitoBCVSource=result.warning+' · confirmar tasa al pagar';
+          bcvSetStatus('Revisar',result.warning+pe+' · Precios en USD disponibles; confirma en bcv.org.ve');
+        }
+      }catch(e){if(serial===bcvRequestSerial){bcvRate=0;rateInput.value='';fitoBCVSource='Tasa no confirmada · confirmar al pagar';bcvSetStatus('Revisar','No se pudo consultar la tasa · precios en USD disponibles')}}
+      finally{bcvPending=false;refresh.disabled=false;if(serial===bcvRequestSerial)syncAllBCVViews()}
+    }
     function manualRateChange() {
-      const val = parseFloat(document.getElementById('bcvRateInput').value);
-      bcvRate = !Number.isFinite(val) || val < 0 ? 0 : val;
-      document.getElementById('bcvDateLabel').textContent='Tasa manual (no verificada)';fitoBCVSource='Tasa manual (no verificada)';
+      ++bcvRequestSerial;
+      const val=Number(document.getElementById('bcvRateInput').value);
+      bcvRate=Number.isFinite(val)&&val>0?val:0;
+      fitoBCVSource='Tasa manual (no verificada) · confirmar al pagar';
+      bcvSetStatus('Manual','Tasa manual (no verificada) · próxima consulta automática la reemplazará');
       syncAllBCVViews();
     }
 
@@ -3926,7 +3962,7 @@
 ${selectedPerfume.name ? `• Fragancia(s) seleccionada(s): ${selectedPerfume.name}
 ` : ''}• Concentración / Intensidad deseada: ${purity}%
 • Frasco de interés: ${bottleLabels[currentBottle]||'Por definir'} (${modeLabel})
-• ${currentBottle?`Referencia estimada: ${formatUSD(totalUSD)} / ${formatBS(totalUSD)} (BCV: ${formatRateNum()} Bs.)`:"Sin frasco disponible, consultar existencias."}`
+• ${currentBottle?`Referencia estimada: ${formatUSD(totalUSD)} / ${formatBS(totalUSD)} (BCV: ${formatRateNum()} Bs. - ${fitoBCVSource})`:"Sin frasco disponible, consultar existencias."}`
       );
       document.getElementById('consultFragranceWaBtn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(window.FitoReferidos?.message(decodeURIComponent(consultMsg))||decodeURIComponent(consultMsg))}`;
 
@@ -4274,7 +4310,12 @@ ${lines}
     registerPWASupport();
     syncFitoCapacityButtons();
     setMode('detal');
-    fetchBCVRate();
+    fetchBCVRate(true);
+    setInterval(()=>{if(!document.hidden)fetchBCVRate()},300000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)fetchBCVRate()});
+    window.addEventListener('online',()=>fetchBCVRate(true));
+    window.addEventListener('offline',()=>{++bcvRequestSerial;bcvRate=0;document.getElementById('bcvRateInput').value='';fitoBCVSource='Sin conexión · confirmar tasa al pagar';bcvSetStatus('Revisar','Sin conexión · precios en USD disponibles');syncAllBCVViews()});
+    window.addEventListener('focus',()=>fetchBCVRate());
     refreshFito();
     setInterval(()=>{if(!document.hidden)refreshFito()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshFito()});
 
