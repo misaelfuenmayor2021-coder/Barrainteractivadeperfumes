@@ -2385,7 +2385,7 @@
           </div>
         </div>
       </div>
-      <div class="install-tip" id="installTip">Toca "Instalar aplicación" para agregarla a tu pantalla de inicio.</div>
+      <p id="fitoRefStatus" hidden role="status" style="padding:10px;border-radius:9px;background:#dff4e6;color:#174b33;font-weight:bold"></p><div class="install-tip" id="installTip">Toca "Instalar aplicación" para agregarla a tu pantalla de inicio.</div>
     </header>
 
     <section class="fito-cine-hero calc-scene" aria-label="Personaliza tu perfume">
@@ -2652,7 +2652,7 @@
       <h3>Comparte con tus amigos</h3>
       <p>Comparte este enlace para que elijan frasco e intensidad, revisen precios al día en USD y Bs. BCV, y escriban por WhatsApp.</p>
       <button type="button" class="btn-share" onclick="sharePageLink()">Comparte con tus amigos</button>
-      <div class="share-feedback" id="shareFeedback"></div>
+      <div class="share-feedback" id="shareFeedback"></div><p style="margin:12px 0;color:inherit">Gana 10% al detal y 5% al mayor por ventas pagadas de productos.</p><a class="social-pill wa-pill" href="https://wa.me/584123184756?text=Hola%2C%20quiero%20solicitar%20mi%20c%C3%B3digo%20de%20promotor%20Fitocosm%C3%A9tica." target="_blank" rel="noopener">Quiero ser promotor</a>
 
       <div class="social-links">
         <a href="https://wa.me/584123184756" target="_blank" rel="noopener noreferrer" class="social-pill wa-pill">
@@ -2715,7 +2715,8 @@
     </div>
   </div>
 
-  <script>
+  <script src="../Fraganciasdisponibles-/referidos.js"></script>
+<script>
     // Configuración principal de contacto, BCV, repositorios, emblema y puente con catálogo
     const WHATSAPP_NUMBER = "584123184756";
     const BCV_OFFICIAL_URL = "https://www.bcv.org.ve/";
@@ -3100,9 +3101,9 @@
     let focusHighlightTimer = null;
 
     function getCatalogUrlWithPerfume(name) {
-      if (!name) return CATALOG_REPO_URL;
+      if (!name) return window.FitoReferidos?.url(CATALOG_REPO_URL)||CATALOG_REPO_URL;
       const sep = CATALOG_REPO_URL.includes('?') ? '&' : '?';
-      return `${CATALOG_REPO_URL}${sep}fragancia=${encodeURIComponent(name)}${FITO_MASTER_PREVIEW?"&vista=master":""}`;
+      const link=`${CATALOG_REPO_URL}${sep}fragancia=${encodeURIComponent(name)}${FITO_MASTER_PREVIEW?"&vista=master":""}`;return window.FitoReferidos?.url(link)||link;
     }
 
     function persistSelectedPerfume(name, category = '', stock = '') {
@@ -3908,7 +3909,7 @@
 • Cantidad: ${quantity} (${modeLabel})${unitLineWa}
 • ${currentBottle?`Total estimado: ${formatUSD(totalUSD)} / ${formatBS(totalUSD)} (BCV: ${formatRateNum()} Bs. - ${fitoBCVSource} - ${BCV_OFFICIAL_URL})`:"Sin frasco disponible; confirmar existencias."}`
       );
-      document.getElementById('directWaBtn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${directMsg}`;
+      document.getElementById('directWaBtn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(window.FitoReferidos?.message(decodeURIComponent(directMsg),currentMode==='detal'&&totalUSD!==null?totalUSD:0,currentMode==='mayor'&&totalUSD!==null?totalUSD:0)||decodeURIComponent(directMsg))}`;
 
       const consultMsg = encodeURIComponent(
 `¡Hola! Quiero consultar disponibilidad de fragancias con mi asesor:
@@ -3917,7 +3918,7 @@ ${selectedPerfume.name ? `• Fragancia(s) seleccionada(s): ${selectedPerfume.na
 • Frasco de interés: ${bottleLabels[currentBottle]||'Por definir'} (${modeLabel})
 • ${currentBottle?`Referencia estimada: ${formatUSD(totalUSD)} / ${formatBS(totalUSD)} (BCV: ${formatRateNum()} Bs.)`:"Sin frasco disponible, consultar existencias."}`
       );
-      document.getElementById('consultFragranceWaBtn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${consultMsg}`;
+      document.getElementById('consultFragranceWaBtn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(window.FitoReferidos?.message(decodeURIComponent(consultMsg))||decodeURIComponent(consultMsg))}`;
 
       document.querySelectorAll('#priceTableBody tr').forEach(tr => {
         tr.classList.toggle('selected-row', parseInt(tr.dataset.purity, 10) === purity);
@@ -4044,7 +4045,7 @@ ${selectedPerfume.name ? `• Fragancia(s) seleccionada(s): ${selectedPerfume.na
         liveUnitSummaryEl.textContent = '';
         drawerUnitSummaryEl.style.display = 'none';
         drawerUnitSummaryEl.textContent = '';
-        const defaultWa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('¡Hola! Quiero consultar y hacer un pedido.')}`;
+        const defaultWa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(window.FitoReferidos?.message('¡Hola! Quiero consultar y hacer un pedido.')||'¡Hola! Quiero consultar y hacer un pedido.')}`;
         document.getElementById('checkoutWaBtn').href = defaultWa;
         liveWaBtn.href = defaultWa;
         liveWaBtn.classList.add('disabled-link');
@@ -4148,7 +4149,8 @@ ${lines}
 *Total estimado:* ${formatUSD(grandUSD)} / ${formatBS(grandUSD)}${avgLineWa}
 *Tasa BCV:* ${formatRateNum()} Bs. (${fitoBCVSource} · ${BCV_OFFICIAL_URL})`
       );
-      const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+      const refDetal=cart.filter(i=>i.modeKey==="detal").reduce((s,i)=>s+i.unitUSD*i.qty,0),refMayor=cart.filter(i=>i.modeKey==="mayor").reduce((s,i)=>s+i.unitUSD*i.qty,0);
+      const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(window.FitoReferidos?.message(decodeURIComponent(msg),refDetal,refMayor)||decodeURIComponent(msg))}`;
       document.getElementById('checkoutWaBtn').href = waHref;
       liveWaBtn.href = waHref;
     }
@@ -4193,9 +4195,7 @@ ${lines}
     }
 
     async function sharePageLink() {
-      const shareUrl = (window.location.href && window.location.href.startsWith('http'))
-        ? window.location.href
-        : REPO_BASE_URL;
+      const shareUrl = window.FitoReferidos?.share(window.location.href)||REPO_BASE_URL;
       const shareData = {
         title: document.title,
         text: 'Comparte con tus amigos: revisa frascos, intensidades, precios al día y escribe por WhatsApp.',
@@ -4268,6 +4268,7 @@ ${lines}
     refreshFito();
     setInterval(()=>{if(!document.hidden)refreshFito()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshFito()});
 
+    document.addEventListener("fito-ref-change",()=>{renderCart();updateUI()});
     initDefaultTrackFallback();
     loadAudioPrefs();
     syncAudioButtons();
