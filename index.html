@@ -2419,18 +2419,17 @@
           <span class="voice-status-note" id="voiceStatusNote">Voz en espera • Música a volumen moderado</span>
         </div>
         <div class="audio-invite-actions">
-          <select hidden id="musicStyleSelect" class="audio-style-select" aria-label="Estilo de música" onchange="setMusicStyle(this.value)">
-            <option value="merengue" selected>Merengue caribeño</option>
-            <option value="salsa">Salsa / Guaracha</option>
-            <option value="calipso">Calipso tropical</option>
-          </select>
+          <label style="display:flex;flex:1 1 100%;align-items:center;gap:8px;flex-wrap:wrap;font-weight:800;color:var(--gold-soft)">Canción <select id="musicStyleSelect" class="audio-style-select" aria-label="Seleccionar canción" onchange="setMusicStyle(this.value)" style="flex:1;min-width:0;max-width:100%">
+            <option value="salsa" selected>El aroma de tu corazón · Salsa</option>
+            <option value="original">Música original · Caribeña</option>
+          </select></label>
           <button type="button" class="audio-invite-btn" id="audioMusicInviteBtn" onclick="toggleCaribbeanMusic()">Música ON/OFF</button>
           <button type="button" class="audio-invite-btn" id="audioVoiceInviteBtn" onclick="toggleVoiceGuide()">Voz guía</button>
           <button type="button" class="audio-invite-btn" id="btnLoadCustomAudio" onclick="triggerCustomAudioUpload()">Subir música MP3</button>
           <button type="button" class="audio-invite-btn" id="btnClearCustomAudio" onclick="clearCustomAudio()" style="display:none;">Quitar MP3</button>
-          <label style="display:inline-flex;align-items:center;gap:4px;font-size:0.72rem;color:var(--gold-soft);font-weight:800;">Vol <input id="customAudioVolume" type="range" min="0" max="1" step="0.05" value="0.45" style="width:72px;margin:0;" oninput="setAudioVolume(this.value)" /></label><label class="music-speed-label" style="display:inline-flex;align-items:center;gap:5px;font-size:.72rem;color:var(--gold-soft);font-weight:800;">Ritmo <select id="customMusicSpeed" aria-label="Velocidad de música" onchange="setMusicSpeed(this.value)" style="max-width:100px"><option value="0.85">Suave 85 %</option><option value="0.90" selected>Natural 90 %</option><option value="1">Original</option></select></label>
+          <label style="display:inline-flex;align-items:center;gap:4px;font-size:0.72rem;color:var(--gold-soft);font-weight:800;">Vol <input id="customAudioVolume" type="range" min="0" max="1" step="0.05" value="0.45" style="width:72px;margin:0;" oninput="setAudioVolume(this.value)" /></label><label class="music-speed-label" style="display:inline-flex;align-items:center;gap:5px;font-size:.72rem;color:var(--gold-soft);font-weight:800;">Ritmo <select id="customMusicSpeed" aria-label="Velocidad de música" onchange="setMusicSpeed(this.value)" style="max-width:100px"><option value="0.85">Suave 85 %</option><option value="0.90">Suave 90 %</option><option value="1" selected>Original 100 %</option></select></label>
           <input type="file" id="customAudioInput" accept="audio/*" style="display:none;" onchange="handleCustomAudioFile(this)" />
-          <audio id="customAudioPlayer" src="musica.mp3" loop preload="none"></audio>
+          <audio id="customAudioPlayer" src="el_aroma_de_tu_coraz_n.mp3" loop preload="none"></audio>
         </div>
       </div>
       <div class="section-label">1. Elige la capacidad de tu frasco</div>
@@ -3499,17 +3498,15 @@
 
     const STORAGE_KEY_VOICE_GUIDE = 'fito_voice_guide_enabled_v5';
     const STORAGE_KEY_MUSIC_GUIDE = 'fito_caribbean_music_enabled_v4';
-    const STORAGE_KEY_MUSIC_STYLE = 'fito_music_style_v2';
-    const MUSIC_STYLE_LABELS = {
-      merengue: 'Merengue',
-      salsa: 'Salsa',
-      calipso: 'Calipso'
-    };
+    const STORAGE_KEY_MUSIC_STYLE = 'fito_music_track_v3';
+    const MUSIC_STYLE_LABELS = { salsa:'El aroma de tu corazón', original:'Música original' };
+    const MUSIC_TRACKS = { salsa:'el_aroma_de_tu_coraz_n.mp3', original:'musica.mp3' };
+    function selectedMusicSource(){return customAudioUrl||MUSIC_TRACKS[currentMusicStyle]||MUSIC_TRACKS.salsa}
     let lastPurityFlash = null;
     let screenRotated = false;
     let voiceGuideEnabled = false;
     let caribbeanMusicEnabled = false;
-    let currentMusicStyle = 'merengue';
+    let currentMusicStyle = 'salsa';
     let fwAnimId = null;
     let fwParticles = [];
     let audioCtx = null;
@@ -3548,7 +3545,7 @@
 
     // Usar exclusivamente las pistas MP3 existentes, sin sintetizador de respaldo ni amplificación digital.
     let musicPlaySerial=0, musicDucked=false, musicEQ=null;
-    function setMusicSpeed(value){const p=document.getElementById("customAudioPlayer");if(!p)return;const speed=Math.max(.85,Math.min(1,Number(value)||.9));p.playbackRate=speed;p.defaultPlaybackRate=speed;if("preservesPitch" in p)p.preservesPitch=true;if("webkitPreservesPitch" in p)p.webkitPreservesPitch=true;}
+    function setMusicSpeed(value){const p=document.getElementById("customAudioPlayer");if(!p)return;const speed=Math.max(.85,Math.min(1,Number(value)||1));p.playbackRate=speed;p.defaultPlaybackRate=speed;if("preservesPitch" in p)p.preservesPitch=true;if("webkitPreservesPitch" in p)p.webkitPreservesPitch=true;}
     async function prepareMusicEQ(player){
       if(musicEQ){try{await musicEQ.ctx.resume()}catch{}return}
       const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
@@ -3568,14 +3565,25 @@
     function startCaribbeanMusic(){
       const player=document.getElementById('customAudioPlayer');if(!player)return;
       const serial=++musicPlaySerial;
-      if(!player.getAttribute('src'))player.src=customAudioUrl||'musica.mp3';
+      if(player.getAttribute('src')!==selectedMusicSource())player.src=selectedMusicSource();
       if(player.error)player.load();
       setMusicSpeed(document.getElementById('customMusicSpeed')?.value);applyMusicVolume();prepareMusicEQ(player);
-      Promise.resolve(player.play()).then(()=>{if(serial!==musicPlaySerial||!caribbeanMusicEnabled)return;setVoiceStatus(customAudioUrl?'MP3 propio activo · ritmo ajustable':'Música original · ritmo ajustable')}).catch(()=>{if(serial===musicPlaySerial&&caribbeanMusicEnabled)musicUnavailable('No se pudo iniciar la música. Pulsa Música para reintentar.')});
+      Promise.resolve(player.play()).then(()=>{if(serial!==musicPlaySerial||!caribbeanMusicEnabled)return;setVoiceStatus(customAudioUrl?'MP3 propio activo · ritmo ajustable':MUSIC_STYLE_LABELS[currentMusicStyle]+' · reproduciendo')}).catch(()=>{if(serial===musicPlaySerial&&caribbeanMusicEnabled)musicUnavailable('No se pudo iniciar la música. Pulsa Música para reintentar.')});
     }
     function stopCaribbeanMusic(){++musicPlaySerial;const p=document.getElementById('customAudioPlayer');if(p)p.pause()}
-    function setMusicStyle(style){if(!MUSIC_STYLE_LABELS[style])return;currentMusicStyle=style;persistAudioPrefs();syncAudioButtons()}
-    function cycleMusicStyle(){setVoiceStatus('Reproduciendo tu archivo MP3. Para cambiar la música, selecciona otro MP3.')}
+    function setMusicStyle(style){
+      if(!Object.hasOwn(MUSIC_TRACKS,style))return;
+      const p=document.getElementById('customAudioPlayer');
+      stopCaribbeanMusic();
+      if(customAudioUrl){try{URL.revokeObjectURL(customAudioUrl)}catch(e){}customAudioUrl=''}
+      const input=document.getElementById('customAudioInput'),clear=document.getElementById('btnClearCustomAudio');
+      if(input)input.value='';if(clear)clear.style.display='none';
+      currentMusicStyle=style;
+      if(p)p.src=selectedMusicSource();
+      persistAudioPrefs();syncAudioButtons();
+      if(caribbeanMusicEnabled)startCaribbeanMusic();
+    }
+    function cycleMusicStyle(){setMusicStyle(currentMusicStyle==='salsa'?'original':'salsa')}
     
     function pickSpanishVoice() {
       if (!('speechSynthesis' in window)) return null;
@@ -3698,7 +3706,7 @@
       const invMusic = document.getElementById('audioMusicInviteBtn');
       const styleBtn = document.getElementById('musicStyleBtn');
       const styleSel = document.getElementById('musicStyleSelect');
-      const label = MUSIC_STYLE_LABELS[currentMusicStyle] || 'Merengue';
+      const label = MUSIC_STYLE_LABELS[currentMusicStyle] || MUSIC_STYLE_LABELS.salsa;
 
       if (topVoice) {
         topVoice.classList.toggle('active', voiceGuideEnabled);
@@ -3779,10 +3787,11 @@
       const player = document.getElementById('customAudioPlayer');
       const inp = document.getElementById('customAudioInput');
       const clearBtn = document.getElementById('btnClearCustomAudio');
-      if (player) { stopCaribbeanMusic(); player.src='musica.mp3'; player.load(); }
+      if (player) stopCaribbeanMusic();
       if (inp) inp.value = '';
       if (customAudioUrl) { try { URL.revokeObjectURL(customAudioUrl); } catch (e) {} customAudioUrl = ''; }
       if (clearBtn) clearBtn.style.display = 'none';
+      if(player)player.src=selectedMusicSource();
       syncAudioButtons();if(caribbeanMusicEnabled)startCaribbeanMusic();
     }
 
@@ -4270,8 +4279,10 @@ ${lines}
     setInterval(()=>{if(!document.hidden)refreshFito()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshFito()});
 
     document.addEventListener("fito-ref-change",()=>{renderCart();updateUI()});
-    initDefaultTrackFallback();
     loadAudioPrefs();
+    initDefaultTrackFallback();
+    const defaultMusicPlayer=document.getElementById('customAudioPlayer');
+    if(defaultMusicPlayer&&defaultMusicPlayer.getAttribute('src')!==selectedMusicSource())defaultMusicPlayer.src=selectedMusicSource();
     syncAudioButtons();
     if (voiceGuideEnabled || caribbeanMusicEnabled) {
       const unlockOnce = () => {
