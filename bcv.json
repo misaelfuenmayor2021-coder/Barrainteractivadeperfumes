@@ -2,7 +2,7 @@
   "moneda": "USD",
   "tasa": 949.2226,
   "fechaValor": "2026-12-28",
-  "consultado": "2026-12-25T21:09:01Z",
+  "consultado": "2026-12-26T07:48:25Z",
   "origen": "https://ve.dolarapi.com/v1/dolares/oficial/ultimo",
   "fuentes": [
     "https://ve.dolarapi.com/v1/dolares/oficial/ultimo",
