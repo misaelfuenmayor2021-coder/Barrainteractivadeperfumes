@@ -19,11 +19,15 @@ function make(sel){
 function stub(sel){if(!els.has(sel))els.set(sel,make(sel));return els.get(sel);}
 const panel={querySelector:stub,querySelectorAll:()=>[],dataset:{catalogo:"https://example.test/"}};
 const anchor=make("anchor"),recorded={paused:true,ended:false},calls=[];
-const ctx={document:{querySelector:()=>panel,querySelectorAll:()=>[anchor],getElementById:()=>recorded},window:{speechSynthesis:{}},voiceGuideEnabled:false,speechQueue:[],drainSpeechQueue:()=>calls.push("original queue"),Intl,Number,Date,URL};
+const dialog={open:false,querySelectorAll:()=>[],addEventListener(){},showModal(){this.open=true},close(){this.open=false}};
+const location={hash:"",pathname:"/",search:""};
+const window={speechSynthesis:{},addEventListener(){}};
+const history={state:null,pushState(s,t,h){location.hash=h},back(){location.hash=""},replaceState(){}};
+const ctx={document:{body:{classList:{add(){},remove(){}}},querySelector:()=>panel,querySelectorAll:()=>[anchor],getElementById:id=>id==="layering-screen"?dialog:recorded},window,location,history,voiceGuideEnabled:false,speechQueue:[],drainSpeechQueue:()=>calls.push("original queue"),Intl,Number,Date,URL};
 vm.runInNewContext(fs.readFileSync(path.join(__dirname,"layering.js"),"utf8"),ctx);
 stub("[data-layer-voice]").events.click();
 assert.match(stub("[data-layer-voice-status]").textContent,/Activa la voz/);
 assert.equal(calls.length,0);ctx.voiceGuideEnabled=true;recorded.paused=false;
 stub("[data-layer-voice]").events.click();assert.match(stub("[data-layer-voice-status]").textContent,/70%/);assert.equal(calls.length,0);
-recorded.paused=true;anchor.events.click();assert.equal(calls.length,1);assert.match(ctx.speechQueue[0],/dos fragancias/);anchor.events.click();assert.equal(calls.length,1);
+recorded.paused=true;anchor.events.click({preventDefault(){}});assert.equal(dialog.open,true);assert.equal(calls.length,1);assert.match(ctx.speechQueue[0],/dos fragancias/);anchor.events.click({preventDefault(){}});assert.equal(calls.length,1);
 console.log("PASS: reutiliza voz guía existente, respeta voz apagada, no solapa el MP3 del 70%.");

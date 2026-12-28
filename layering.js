@@ -51,11 +51,39 @@
  }
  const lesson=$("[data-layer-voice]");
  lesson.addEventListener("click",()=>explain(true));
- for(const link of document.querySelectorAll('a[href="#layering"]'))link.addEventListener("click",()=>explain());
- if("IntersectionObserver" in window){
-  const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){explain();if(guidePlayed)observer.disconnect();}},{threshold:.5});
-  observer.observe($("#layer-title"));
+ // Separate mobile-friendly screen: preserve calculator DOM, cart and audio.
+ const dialog=document.getElementById("layering-screen");
+ const links=[...document.querySelectorAll('a[href="#layering"]')];
+ let trigger=null,previousHash="",openedFromButton=false;
+ function openScreen(){
+  if(!dialog.open){dialog.showModal();document.body.classList.add("layering-screen-open");dialog.scrollTop=0;}
+  explain();
  }
+ function stopScreen(){
+  if(dialog.open)dialog.close();
+  document.body.classList.remove("layering-screen-open");
+  // Remove only this lesson if it hasn't been spoken yet. Other existing audio stays intact.
+  if(typeof speechQueue!=="undefined"){const pending=speechQueue.indexOf(guideText);if(pending!==-1)speechQueue.splice(pending,1);}
+  if(trigger){trigger.focus({preventScroll:true});trigger=null;}
+ }
+ function closeScreen(){
+  stopScreen();
+  if(location.hash==="#layering"){
+   if(openedFromButton){openedFromButton=false;history.back();}
+   else history.replaceState(history.state,"",location.pathname+location.search+previousHash);
+  }
+ }
+ function syncScreen(){if(location.hash==="#layering")openScreen();else{stopScreen();openedFromButton=false;}}
+ for(const link of links)link.addEventListener("click",event=>{
+  event.preventDefault();trigger=link;
+  if(location.hash!=="#layering"){previousHash=location.hash;openedFromButton=true;history.pushState(history.state,"","#layering");}
+  openScreen();
+ });
+ for(const button of dialog.querySelectorAll("[data-layer-close]"))button.addEventListener("click",closeScreen);
+ dialog.addEventListener("cancel",event=>{event.preventDefault();closeScreen();});
+ window.addEventListener("hashchange",syncScreen);
+ window.addEventListener("popstate",syncScreen);
+ if(location.hash==="#layering")openScreen();
  const fmt=n=>new Intl.NumberFormat("es-VE",{maximumFractionDigits:3}).format(n);
  const normalize=s=>String(s).normalize("NFD").replace(/\p{Diacritic}/gu,"").toLowerCase();
  function options(select,items,term=""){

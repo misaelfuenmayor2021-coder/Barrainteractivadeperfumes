@@ -45,3 +45,15 @@
 #layering .layer-voice-note{font-size:.85rem;color:#e1e9de;margin-top:8px}
 #layering .layer-voice-note:empty{display:none}
 #layering .layer-recommendation{color:#f3d18b;font-weight:750;margin-top:12px}
+
+/* Standalone screen; the existing calculator stays mounted behind it. */
+#layering-screen{border:1px solid #b8a27566;border-radius:20px;background:#081b17;color:#f8f3e8;width:min(100% - 28px,980px);max-width:980px;max-height:calc(100dvh - 28px);padding:0 18px 20px;overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 100px #000b}
+#layering-screen:not([open]){display:none!important}
+#layering-screen::backdrop{background:#03110de8;backdrop-filter:blur(5px)}
+body.layering-screen-open{overflow:hidden!important}
+#layering-screen .layer-screen-bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;background:#081b17;border-bottom:1px solid #beab7660;color:#f3d18b;font-size:1.1rem}
+#layering-screen .layer-screen-bar button{background:#17372b;border:1px solid #d0ad69;border-radius:12px;color:#f4e3c2;min-height:44px;padding:10px 14px;font:inherit;font-size:.9rem;cursor:pointer}
+#layering-screen #layering{margin:0 0 10px}
+#layering-screen #layering .layer-back-link{border:0;padding:0;background:none;font:inherit;cursor:pointer}
+#layering-screen #layering .layering-hero{margin:16px 0}
+@media(max-width:760px){#layering-screen{position:fixed;inset:0;margin:0;width:100%;max-width:100%;height:100dvh;max-height:100dvh;padding:0 12px max(14px,env(safe-area-inset-bottom));border:0;border-radius:0}#layering-screen .layer-screen-bar{padding-top:max(12px,env(safe-area-inset-top))}#layering-screen #layering .layering-hero{min-height:180px}#layering-screen #layering .layering-hero>div{padding:20px}#layering-screen #layering .layer-choice-grid input,#layering-screen #layering .layer-choice-grid select{font-size:16px}#layering-screen #layering .layer-range{padding:12px}#layering-screen #layering .layer-amounts strong{font-size:1rem}}
