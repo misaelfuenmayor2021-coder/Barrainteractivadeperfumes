@@ -21,15 +21,23 @@
   const mix=formula(e.ml,percent,ids.length);
   return mix?{selected,e,mix}:null;
  }
+ // Pure helper: value supplied by the original price engine (not a separate price table).
+ function totals(unit,qty,mode,rate){
+  const min=mode==="mayor"?6:1;
+  if(!["detal","mayor"].includes(mode)||!Number.isSafeInteger(qty)||qty<min||qty>999||typeof unit!=="number"||!Number.isFinite(unit)||unit<=0)return null;
+  const usd=Math.round(unit*qty*100)/100;
+  return {unit,usd,bs:typeof rate==="number"&&Number.isFinite(rate)&&rate>0?Math.round(usd*rate*100)/100:null,min};
+ }
  function message(sel,qty,p,fmt){
   return "Hola, deseo solicitar un perfume Layering de "+sel.selected.length+" fragancias (partes iguales de la esencia total).\n"+sel.selected.map((x,i)=>"Fragancia "+(i+1)+": "+x.nombre+" · aprox. "+fmt(sel.mix.parts[i])+" ml por frasco").join("\n")+"\nFrasco: "+sel.e.nombre+" ("+fmt(sel.e.ml)+" ml)\nCantidad: "+qty+" unidad(es)\nConcentración total: "+p+"% · "+fmt(sel.mix.essence)+" ml de esencia por frasco\nVehículo: "+fmt(sel.mix.vehicle)+" ml por frasco.\nPor favor confirmar preparación, compatibilidad, disponibilidad y cotización.";
  }
- if(typeof module==="object"&&module.exports){module.exports={formula,records,choice,message};return;}
+ if(typeof module==="object"&&module.exports){module.exports={formula,records,choice,message,totals};return;}
  const panel=document.querySelector("[data-layering]");if(!panel)return;
  const $=s=>panel.querySelector(s),dialog=document.getElementById("layering-screen"),picker=dialog.querySelector("[data-layer-picker]"),frameHost=dialog.querySelector("[data-layer-frame]"),pickerStatus=dialog.querySelector("[data-layer-picker-status]"),closeButton=dialog.querySelector("[data-layer-close]");
  const form=$("[data-layer-final]"),load=$("[data-layer-load]"),status=$("[data-layer-status]"),requestStatus=$("[data-layer-request-status]"),purity=$("#layer-purity"),purityLabel=$("#layer-purity-label"),quantity=$("#layer-qty"),quote=$("[data-layer-quote]"),result=$("[data-layer-result]"),fill=$("[data-layer-fill]"),readout=$("[data-layer-readout]"),amounts=$("[data-layer-amounts]");
  const slots=[...panel.querySelectorAll("[data-layer-slot]")],base=new URL(panel.dataset.catalogo);
  const selected=["","",""];let bottleId="",size=null,fragrances=[],bottles=[],confirmed=false,refreshing=null,submitting=false,guidePlayed=false,lastGuideAt=0,activePicker=null,pickerTimer=0,trigger=null,previousHash="",openedFromButton=false,pickerReturnScroll=0;
+ let saleMode="detal";
  const guideText="En el layering eliges dos fragancias disponibles, o una tercera si lo deseas. Abre el catálogo, elige tus aromas, selecciona el frasco y mueve la barra de concentración. Mezclamos las esencias en partes iguales y enviamos tu solicitud al laboratorio.";
  function explain(manual=false){
   if(!manual&&guidePlayed)return;
@@ -59,6 +67,33 @@
  function photoUrl(v){if(!v)return "";try{const u=new URL(v,base);return u.protocol==="https:"||(u.protocol==="http:"&&u.origin===location.origin)?u.href:""}catch{return ""}}
  function photo(item,placeholder){const im=photoUrl(item?.imagen),fallback=photoUrl(item?.imagenGrande);const ph=document.createElement("span");ph.className="layer-photo-placeholder";ph.textContent=placeholder;if(!im&&!fallback)return ph;const img=document.createElement("img");img.alt=item.nombre;img.loading="lazy";img.decoding="async";img.src=im||fallback;img.onerror=()=>{if(fallback&&img.src!==fallback)img.src=fallback;else img.replaceWith(ph)};return img}
  const currentIds=()=>selected.filter(Boolean);
+ function sharedUnit(ml,p,mode){
+  // Uses exactly the price engine, capacity interpolation and cost floor of the existing calculator.
+  try{
+   const key=ml+"ml",table=pricingData[mode];
+   let row=table?.find(x=>x.p===p);
+   if(!row||!Object.hasOwn(row,key))row=buildFitoPricing([key])[mode]?.find(x=>x.p===p);
+   return hasFitoUnitPrice(row,key)?row[key]:null;
+  }catch{return null}
+ }
+ function sharedRate(){return typeof bcvRate==="number"&&Number.isFinite(bcvRate)&&bcvRate>0?bcvRate:null}
+ function currentTotals(model,p,q,mode=saleMode){return model?totals(sharedUnit(model.ml,p,mode),q,mode,sharedRate()):null}
+ function syncPrice(value){
+  $("[data-layer-usd]").textContent=value?formatUSD(value.usd):"—";
+  $("[data-layer-bs]").textContent=value?formatBS(value.usd):"Bs. —";
+  $("[data-layer-unit]").textContent=value?"Por frasco: "+formatUSD(value.unit)+" · "+formatBS(value.unit):"";
+  $("[data-layer-rate]").textContent=sharedRate()?formatRateNum()+" Bs./USD":"Por confirmar";
+  $("[data-layer-bcv-source]").textContent=typeof fitoBCVSource==="string"?fitoBCVSource:"Tasa central no confirmada";
+  $("[data-layer-refresh-bcv]").disabled=typeof bcvPending!=="undefined"&&bcvPending;
+ }
+ function syncMusic(){
+  const player=document.getElementById("customAudioPlayer"),on=typeof caribbeanMusicEnabled!=="undefined"&&caribbeanMusicEnabled;
+  const m=$("[data-layer-music]");m.textContent=on?"Ⅱ Música: ON":"▶ Música: OFF";m.setAttribute("aria-pressed",String(on));
+  $("[data-layer-track]").value=typeof currentMusicStyle==="string"?currentMusicStyle:"salsa";
+  const existingVolume=document.getElementById("customAudioVolume");if(existingVolume)$("[data-layer-volume]").value=existingVolume.value;
+  $("[data-layer-music-status]").textContent=on?(player&&!player.paused?"Música en reproducción":"Música activada · esperando reproducción"):"Música en pausa";
+ }
+ function syncMode(){quantity.min=saleMode==="mayor"?"6":"1";for(const b of panel.querySelectorAll("[data-layer-mode]"))b.setAttribute("aria-pressed",String(b.dataset.layerMode===saleMode));}
  function completeFrag(){return confirmed&&selected[0]&&selected[1]&&currentIds().every(id=>fragrances.some(x=>x.id===id&&x.disponible===true))}
  function selectedBottle(){return confirmed&&bottles.find(x=>x.id===bottleId&&x.disponible===true&&x.ml)}
  function renderSlots(){
@@ -76,11 +111,13 @@
   if(size===null||!sizes.includes(size)){const avail=bottles.find(x=>x.disponible&&x.ml);size=avail?.ml??sizes[0]??null}
   const sizeHost=$("[data-layer-sizes]"),grid=$("[data-layer-bottle-grid]"),other=$("[data-layer-other-bottles]"),otherGrid=$("[data-layer-bottle-other-grid]");
   sizeHost.replaceChildren();grid.replaceChildren();otherGrid.replaceChildren();
-  for(const n of sizes){const btn=document.createElement("button");btn.type="button";btn.textContent=n+" ml";btn.className="layer-size";btn.setAttribute("aria-pressed",String(n===size));btn.addEventListener("click",()=>{size=n;renderBottles()});sizeHost.append(btn)}
+  const available=bottles.filter(x=>x.disponible===true&&x.ml);
+  $("[data-layer-stock-summary]").textContent=available.length+" modelos disponibles de "+bottles.length+" publicados · solo se puede elegir un frasco confirmado.";
+  for(const n of sizes){const btn=document.createElement("button");btn.type="button";const count=available.filter(x=>x.ml===n).length;const label=document.createElement("strong");label.textContent=n+" ml";const stock=document.createElement("span");stock.textContent=count?count+" disponible"+(count===1?"":"s"):"Sin existencias";stock.className=count?"layer-capacity-yes":"layer-capacity-no";btn.append(label,stock);btn.className="layer-size";btn.setAttribute("aria-pressed",String(n===size));btn.addEventListener("click",()=>{size=n;renderBottles()});sizeHost.append(btn)}
   function card(item,target){
-   const outer=document.createElement("div");outer.className="layer-bottle-card";
+   const outer=document.createElement("div");outer.className="layer-bottle-card "+(item.disponible&&item.ml?"layer-bottle-in-stock":"layer-bottle-out-of-stock");
    const btn=document.createElement("button");btn.type="button";btn.dataset.layerBottleId=item.id;btn.className="layer-bottle-option";btn.disabled=!item.disponible||!item.ml||!confirmed||submitting;btn.setAttribute("aria-pressed",String(item.id===bottleId));btn.setAttribute("aria-label",item.nombre+" · "+(item.disponible&&item.ml?"Disponible":"No seleccionable"));
-   const label=document.createElement("strong");label.textContent=item.nombre;const badge=document.createElement("span");badge.className=item.disponible&&item.ml?"layer-stock-yes":"layer-stock-no";badge.textContent=item.disponible?(item.ml?"✓ Disponible":"Capacidad por confirmar"):"No disponible · por encargo";
+   const label=document.createElement("strong");label.textContent=item.nombre;const badge=document.createElement("span");badge.className=item.disponible&&item.ml?"layer-stock-yes":"layer-stock-no";badge.textContent=item.disponible?(item.ml?"✓ DISPONIBLE":"CAPACIDAD POR CONFIRMAR"):"✕ NO DISPONIBLE";
    btn.append(photo(item,item.ml?item.ml+" ml":"Frasco"),label,badge);btn.onclick=()=>{if(!confirmed||!bottles.some(x=>x.id===item.id&&x.disponible&&x.ml))return;bottleId=item.id;renderBottles();update();form.scrollIntoView({block:"start",behavior:"smooth"})};outer.append(btn);
    const im=photoUrl(item.imagenGrande)||photoUrl(item.imagen);if(im){const zoom=document.createElement("button");zoom.type="button";zoom.textContent="Ampliar foto";zoom.className="text-link layer-bottle-zoom";zoom.addEventListener("click",()=>{const view=document.getElementById("layer-bottle-photo");view.querySelector("img").src=im;view.querySelector("img").alt=item.nombre;view.querySelector("strong").textContent=item.nombre;view.showModal()});outer.append(zoom)}target.append(outer);
   }
@@ -91,14 +128,16 @@
  }
  function update(){
   const p=Number(purity.value),qty=Number(quantity.value),ids=currentIds();
-  const validQty=Number.isSafeInteger(qty)&&qty>=1&&qty<=999,model=selectedBottle(),sel=completeFrag()&&model?choice(fragrances,bottles,ids,bottleId,p):null;
-  form.hidden=!sel;result.hidden=!sel;quote.hidden=!sel||!validQty;quote.disabled=submitting||!confirmed;purityLabel.textContent=p+"%";fill.style.setProperty("--essence",p+"%");fill.style.setProperty("--parts",String(ids.length||2));fill.classList.toggle("layer-three",ids.length===3);$("[data-layer-70]").hidden=p!==70;
+  const min=saleMode==="mayor"?6:1,validQty=Number.isSafeInteger(qty)&&qty>=min&&qty<=999,model=selectedBottle(),sel=completeFrag()&&model?choice(fragrances,bottles,ids,bottleId,p):null;
+  const value=sel?currentTotals(model,p,qty):null;syncPrice(value);syncMode();
+  form.hidden=!sel;result.hidden=!sel;quote.hidden=!sel||!validQty||!value;quote.disabled=submitting||!confirmed;purityLabel.textContent=p+"%";fill.style.setProperty("--essence",p+"%");fill.style.setProperty("--parts",String(ids.length||2));fill.classList.toggle("layer-three",ids.length===3);$("[data-layer-70]").hidden=p!==70;
   if(!sel)return;
   readout.textContent=fmt(model.ml)+" ml · "+p+"% de concentración total · "+ids.length+" esencias en partes iguales";
   amounts.replaceChildren();
   const values=[...sel.selected.map((x,i)=>[x.nombre,sel.mix.parts[i],ids.length===3]),["Vehículo",sel.mix.vehicle,false]];
   for(const [name,volume,approx] of values){const box=document.createElement("div"),label=document.createElement("span"),number=document.createElement("strong");label.textContent=name;number.textContent=(approx?"≈ ":"")+fmt(volume)+" ml";box.append(label,number);amounts.append(box)}
-  if(!validQty)requestStatus.textContent="Indica entre 1 y 999 frascos.";
+  if(!validQty)requestStatus.textContent="Indica entre "+min+" y 999 frascos.";
+  else if(!value)requestStatus.textContent="Precio temporalmente no disponible: revisa la capacidad y el costo registrado.";
   else if(!submitting)requestStatus.textContent="";
  }
  function render(){renderSlots();renderBottles();update()}
@@ -149,7 +188,7 @@
   selected[p.slot-1]=d.id;closePicker();render();status.textContent="✓ Fragancia "+p.slot+" elegida. "+fragrances.filter(x=>x.disponible).length+" disponibles.";
   if(p.slot===1&&!selected[1])slots[1].focus({preventScroll:true});
  });
- function openScreen(){if(!dialog.open){dialog.showModal();document.body.classList.add("layering-screen-open");dialog.scrollTop=0;refreshStock()}explain()}
+ function openScreen(){if(!dialog.open){dialog.showModal();document.body.classList.add("layering-screen-open");dialog.scrollTop=0;syncMusic();refreshStock();if(typeof fetchBCVRate==="function")fetchBCVRate()}explain()}
  function stopScreen(){closePicker();if(dialog.open)dialog.close();document.body.classList.remove("layering-screen-open");if(typeof speechQueue!=="undefined"){const i=speechQueue.indexOf(guideText);if(i!==-1)speechQueue.splice(i,1)}if(trigger){trigger.focus({preventScroll:true});trigger=null}}
  function closeScreen(){if(activePicker){closePicker();return}stopScreen();if(location.hash==="#layering"){if(openedFromButton){openedFromButton=false;history.back()}else history.replaceState(history.state,"",location.pathname+location.search+previousHash)}}
  function syncScreen(){if(location.hash==="#layering")openScreen();else{stopScreen();openedFromButton=false}}
@@ -158,18 +197,29 @@
  closeButton.addEventListener("click",closeScreen);dialog.addEventListener("cancel",event=>{event.preventDefault();closeScreen()});window.addEventListener("hashchange",syncScreen);window.addEventListener("popstate",syncScreen);
  for(const btn of slots)btn.addEventListener("click",()=>openPicker(Number(btn.dataset.layerSlot)));
  $("[data-layer-remove]").addEventListener("click",()=>{selected[2]="";render()});$("[data-layer-voice]").addEventListener("click",()=>explain(true));load.addEventListener("click",refreshStock);
+ for(const btn of panel.querySelectorAll("[data-layer-mode]"))btn.addEventListener("click",()=>{saleMode=btn.dataset.layerMode;if(Number(quantity.value)<(saleMode==="mayor"?6:1))quantity.value=saleMode==="mayor"?"6":"1";update()});
+ $("[data-layer-music]").addEventListener("click",()=>{if(typeof toggleCaribbeanMusic==="function")toggleCaribbeanMusic();syncMusic()});
+ $("[data-layer-track]").addEventListener("change",event=>{if(typeof setMusicStyle==="function")setMusicStyle(event.target.value);syncMusic()});
+ $("[data-layer-volume]").addEventListener("input",event=>{const original=document.getElementById("customAudioVolume");if(original){original.value=event.target.value;if(typeof setAudioVolume==="function")setAudioVolume(original.value)}});
+ document.addEventListener("fito-layer-audio-change",syncMusic);
+ const musicPlayer=document.getElementById("customAudioPlayer");if(musicPlayer)for(const event of ["play","pause","ended","error"])musicPlayer.addEventListener(event,syncMusic);
+ $("[data-layer-refresh-bcv]").addEventListener("click",async()=>{if(typeof fetchBCVRate!=="function")return;const button=$("[data-layer-refresh-bcv]");button.disabled=true;try{await fetchBCVRate(true)}finally{button.disabled=false;update()}});
+ document.addEventListener("fito-layer-bcv-change",()=>{if(dialog.open)update()});
  form.addEventListener("input",update);form.addEventListener("change",update);
  for(const button of panel.querySelectorAll("[data-layer-purity]"))button.addEventListener("click",()=>{purity.value=button.dataset.layerPurity;update()});
  form.addEventListener("submit",async event=>{
-  event.preventDefault();if(submitting)return;const q=Number(quantity.value),p=Number(purity.value),ids=currentIds(),b=bottleId;
-  if(!choice(fragrances,bottles,ids,b,p)||!Number.isSafeInteger(q)||q<1||q>999||!confirmed)return;
+  event.preventDefault();if(submitting)return;const q=Number(quantity.value),p=Number(purity.value),ids=currentIds(),b=bottleId,mode=saleMode;
+  if(!choice(fragrances,bottles,ids,b,p)||!confirmed||!currentTotals(selectedBottle(),p,q,mode))return;
   submitting=true;quote.disabled=true;requestStatus.textContent="Verificando existencias antes de preparar el mensaje…";
   const ok=await refreshStock();submitting=false;
   const sel=ok&&String(currentIds())===String(ids)&&bottleId===b?choice(fragrances,bottles,ids,b,p):null;
   render();
-  if(!sel||!dialog.open||Number(quantity.value)!==q||Number(purity.value)!==p){requestStatus.textContent="Las existencias o tu selección cambiaron. Revisa la mezcla y vuelve a intentarlo.";return}
-  const msg=message(sel,q,p,fmt),url=new URL("https://wa.me/584123184756");url.searchParams.set("text",window.FitoReferidos?.message(msg)||msg);location.assign(url.href);
+  const value=sel?currentTotals(sel.e,p,q,mode):null;
+  if(!sel||!value||!dialog.open||Number(quantity.value)!==q||Number(purity.value)!==p||saleMode!==mode){requestStatus.textContent="Las existencias, el precio o tu selección cambiaron. Revisa la mezcla y vuelve a intentarlo.";return}
+  const msg=message(sel,q,p,fmt)+"\n\nModalidad: "+(mode==="mayor"?"Al mayor":"Al detal")+"\nPrecio por frasco: "+formatUSD(value.unit)+"\nTotal estimado: "+formatUSD(value.usd)+" / "+formatBS(value.usd)+"\nTasa BCV: "+(sharedRate()?formatRateNum()+" Bs./USD · "+(typeof fitoBCVSource==="string"?fitoBCVSource:""):"Por confirmar al pagar");
+  const url=new URL("https://wa.me/584123184756");url.searchParams.set("text",window.FitoReferidos?.message(msg,mode==="detal"?value.usd:0,mode==="mayor"?value.usd:0)||msg);location.assign(url.href);
  });
  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&dialog.open&&!activePicker)refreshStock()});
- if(location.hash==="#layering")openScreen();else render();
+ setInterval(()=>{if(!document.hidden&&dialog.open&&!activePicker&&!submitting)refreshStock()},60000);
+ syncMusic();if(location.hash==="#layering")openScreen();else render();
 })();

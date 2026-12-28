@@ -1,5 +1,5 @@
 const assert=require("node:assert/strict");
-const {formula,records,choice,message}=require("./layering.js");
+const {formula,records,choice,message,totals}=require("./layering.js");
 assert.deepEqual(formula(30,70,2),{essence:21,parts:[10.5,10.5],vehicle:9});
 assert.deepEqual(formula(30,70,3),{essence:21,parts:[7,7,7],vehicle:9});
 assert.equal(formula(30,70,4),null);assert.equal(formula(30,71,2),null);
@@ -20,3 +20,10 @@ const sel=choice(f,b,["1","2","3"],"a",70);assert.ok(sel);assert.deepEqual(sel.m
 assert.equal(choice(f,b,["1","2"],"a",70).mix.parts[0],10.5);
 assert.equal(choice(f.map(x=>x.id==="2"?{...x,disponible:false}:x),b,["1","2","3"],"a",70),null);
 console.log("PASS: mezclas 2/3, reparto exacto, duplicados y agotados bloqueados, capacidad válida, mensaje y cambios de inventario.");
+
+assert.deepEqual(totals(15,2,"detal",949.22),{unit:15,usd:30,bs:28476.6,min:1});
+assert.deepEqual(totals(8.25,6,"mayor",null),{unit:8.25,usd:49.5,bs:null,min:6});
+assert.equal(totals(8.25,5,"mayor",949.22),null);
+assert.equal(totals(null,1,"detal",949.22),null);
+assert.equal(totals(15,1,"detal",0).bs,null);
+console.log("PASS: precios unitarios, cantidad mínima, USD y tasa ausente sin inventar bolívares.");
