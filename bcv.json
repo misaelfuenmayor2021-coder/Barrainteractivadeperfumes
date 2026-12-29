@@ -1,8 +1,8 @@
 {
   "moneda": "USD",
-  "tasa": 949.2226,
-  "fechaValor": "2026-12-28",
-  "consultado": "2026-12-28T16:59:52Z",
+  "tasa": 950.0484,
+  "fechaValor": "2026-12-29",
+  "consultado": "2026-12-29T01:03:28Z",
   "origen": "https://ve.dolarapi.com/v1/dolares/oficial/ultimo",
   "fuentes": [
     "https://ve.dolarapi.com/v1/dolares/oficial/ultimo",
