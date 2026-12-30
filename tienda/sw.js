@@ -1,4 +1,4 @@
-const SHELL="fito-tienda-shell-v1",MEDIA="fito-tienda-media-v1";
+const SHELL="fito-tienda-shell-v2",MEDIA="fito-tienda-media-v1";
 const urls=["./","./index.html","./app.js","./manifest.webmanifest","../icon-192.png","../icon-512.png"];
 self.addEventListener("install",e=>e.waitUntil((async()=>{let c=await caches.open(SHELL);await c.addAll(urls);await self.skipWaiting()})()));
 self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
