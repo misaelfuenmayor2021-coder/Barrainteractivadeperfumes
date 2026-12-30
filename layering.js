@@ -167,7 +167,7 @@
   $("[data-layer-panel-frags]").textContent=sel.selected.map(x=>x.nombre).join(" + ");
   $("[data-layer-panel-bottle]").textContent=model.nombre+" · "+fmt(model.ml)+" ml";
   $("[data-layer-panel-qty]").textContent=(saleMode==="mayor"?"Al mayor":"Al detal")+" · "+qty+" "+(qty===1?"unidad":"unidades");
-  if(tech){$("[data-layer-brief]").innerHTML=tech.brief;$("[data-layer-care]").textContent=tech.shortCare;}
+  if(tech){$("[data-layer-brief]").innerHTML=tech.brief;$("[data-layer-care]").textContent=tech.shortCare;for(const field of ["balance","volatility","oiliness","care"]){const el=$("[data-layer-tech-"+field+"]");if(el)el.textContent=tech[field]}}
   $("[data-layer-formula]").textContent=p===100?"Sin vehículo añadido.":"Feromonas en fórmulas que las incorporan.";
   }
   readout.textContent=fmt(model.ml)+" ml · "+p+"% de concentración total · "+ids.length+" esencias en partes iguales";
