@@ -2344,7 +2344,37 @@
     #fitoIntensityPanel #puritySlider:focus-visible{outline:3px solid white!important;outline-offset:1px;border-radius:10px}
     .fito-intensity-scale{display:flex;justify-content:space-between;font-size:.8rem;font-weight:700;color:#e4f3ff;gap:8px}
     @media(max-width:480px){#fitoChangeBottle{width:100%}}
-</style><link rel="stylesheet" href="../Fraganciasdisponibles-/visual/promotores.css"><link rel="stylesheet" href="./layering.css?v=guide-6"></head>
+</style><link rel="stylesheet" href="../Fraganciasdisponibles-/visual/promotores.css"><link rel="stylesheet" href="./layering.css?v=panel-7"><style id="fito-unified-intensity">
+.fito-visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
+#fitoIntensityPanel,#layering .layer-range{font-family:system-ui,sans-serif}
+.fito-panel-selection{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;min-width:0;margin:10px 0 4px;padding:9px 10px;border-radius:10px;background:#092752;color:#fff;text-align:left}
+.fito-panel-selection>div{min-width:0;overflow-wrap:anywhere}
+.fito-panel-selection span{display:block;color:#d1e5ff;font-size:.72rem;font-weight:600}
+.fito-panel-selection strong{display:block;color:white!important;font-size:.84rem;line-height:1.3;font-weight:750}
+.fito-panel-selection .fito-panel-meta{grid-column:1/-1;color:#dfedff;font-size:.75rem;line-height:1.25}
+.fito-panel-selection .fito-panel-meta strong,.fito-panel-selection .fito-panel-meta span{display:inline;font-size:inherit}
+#fitoIntensityPanel #fitoSelectedModelSummary{margin:0;line-height:1.3}
+.fito-range-controls{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:8px}
+#fitoIntensityPanel .pct-step-btn{height:36px;padding:0;border:1px solid #92c8ff;color:#fff;background:#1d4a85;font-size:.78rem}
+#fitoIntensityPanel .fito-panel-result{display:grid;gap:9px;margin-top:9px}
+#fitoIntensityPanel .price-display{min-width:0;width:100%;max-width:none;text-align:left;background:#0b2854!important;border:1px solid #76b8ff!important;box-shadow:none;padding:9px 12px;color:#fff!important;border-radius:12px;margin:0}
+.fito-price-label,#layering .layer-price-total>span{display:block;color:#dceaff!important;font-size:.78rem;font-weight:650}
+.fito-price-numbers{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;min-width:0}
+#fitoIntensityPanel #mainPriceUSD,#layering [data-layer-usd]{font-size:clamp(1.8rem,6vw,2.7rem)!important;color:#ffe29a!important;line-height:1.12;font-weight:850;overflow-wrap:anywhere}
+#fitoIntensityPanel #mainPriceBS,#layering [data-layer-bs]{font-size:clamp(1.1rem,4vw,1.55rem)!important;color:#e8faff!important;font-weight:800;overflow-wrap:anywhere}
+#fitoIntensityPanel .bcv-sub,#fitoIntensityPanel .bcv-sub strong,#fitoIntensityPanel .bcv-sub a,#fitoIntensityPanel .unit-wholesale-callout{color:#dfedff!important;font-size:.75rem}
+#fitoIntensityPanel .unit-wholesale-callout{background:transparent;border:0;padding:0}
+#fitoIntensityPanel .intensity-brief,#layering .fito-panel-description .intensity-brief{margin:0;background:none!important;border:0;padding:0;color:#fff!important;font-size:.9rem;line-height:1.35}
+#fitoIntensityPanel .intensity-brief strong,#layering .intensity-brief strong{color:#ffe29a!important}
+.fito-panel-description{min-width:0;padding:9px 10px;background:#20477e;border-radius:10px;text-align:left;color:white}
+#fitoIntensityPanel .fito-panel-description p,#layering .fito-panel-description p{margin:5px 0 0;color:#e6efff!important;font-size:.77rem;line-height:1.3}
+#fitoIntensityPanel .fito-panel-description .fito-formula-note,#layering .fito-panel-description .fito-formula-note{color:#ffe5a2!important;font-weight:700}
+#fitoIntensityPanel .quick-presets{margin:10px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#fitoIntensityPanel .preset-pill-btn{padding:8px 3px;min-height:37px;white-space:normal;color:#eef8ff;background:#1a427b;border:1px solid #96c8ff;font-size:.76rem;}
+#fitoIntensityPanel .preset-pill-btn.active{background:#cce8ff!important;color:#143160!important}
+@media(min-width:700px){#fitoIntensityPanel .fito-panel-result{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}}
+@media(max-width:480px){#fitoIntensityPanel{padding:11px 10px;margin-top:6px}#fitoIntensityHeading{font-size:1rem}#fitoSliderValue{padding:6px 8px}.fito-panel-selection{grid-template-columns:1fr;gap:4px;padding:7px 9px;margin:6px 0 2px}.fito-panel-selection>div:not(.fito-panel-meta){display:flex;gap:5px;align-items:baseline}.fito-panel-selection span{flex-shrink:0}.fito-panel-selection strong{font-size:.77rem}.fito-panel-selection .fito-panel-meta{font-size:.73rem}.fito-panel-description{padding:8px}.fito-intensity-scale{font-size:.73rem}#fitoIntensityPanel .quick-presets{margin-top:7px}}
+</style></head>
 <body class="fito-cinecalc">
 
   <audio id="fitoRecorded70" src="./recomendacion-70.mp3" preload="none"></audio><canvas id="fireworksCanvas70" aria-hidden="true"></canvas><div id="fito70Message" hidden aria-hidden="true"><span class="fito70-kicker">FITOCOSMÉTICA · 70 %</span><strong>¡Esta es tu fragancia!</strong><span>Intensidad recomendada por Fitocosmética</span><span>Tu aroma. Tu estilo. Tu personalidad.</span></div>
@@ -2500,46 +2530,39 @@
 
       <section id="fitoIntensityPanel" aria-labelledby="fitoIntensityHeading">
         <div class="fito-intensity-top"><h2 id="fitoIntensityHeading">2. Elige la concentración</h2><output id="fitoSliderValue" for="puritySlider">70%</output></div>
-        <p>Desliza el círculo para ajustar la intensidad de tu perfume.</p>
-      <input type="range" id="puritySlider" min="5" max="100" step="5" value="70" aria-label="Porcentaje de intensidad" oninput="updateUI()" />
+        <div class="fito-panel-selection">
+          <div><span>Fragancia</span><strong id="fitoPanelFragrance">Por definir</strong></div>
+          <div><span>Frasco</span><strong id="fitoSelectedModelSummary">Modelo por confirmar</strong></div>
+          <div class="fito-panel-meta"><strong id="lblBottle">3 ml</strong> · <strong id="lblMode">Al Detal</strong> · <span id="fitoPanelQty">1 unidad</span><span id="minRuleNote" class="fito-visually-hidden"></span></div>
+        </div>
+        <div class="fito-range-controls" aria-label="Ajustar intensidad">
+          <button id="btnPurityMinus" class="pct-step-btn" type="button" onclick="stepPurity(-5)" aria-label="Disminuir 5%">−5%</button>
+          <span id="pctDisplay" class="fito-visually-hidden" aria-hidden="true">70%</span>
+          <input type="range" id="puritySlider" min="5" max="100" step="5" value="70" aria-label="Porcentaje de intensidad" oninput="updateUI()" />
+          <button id="btnPurityPlus" class="pct-step-btn" type="button" onclick="stepPurity(5)" aria-label="Aumentar 5%">+5%</button>
+        </div>
         <div class="fito-intensity-scale" aria-hidden="true"><span>5% · Suave</span><span>100% · Intenso</span></div>
+        <div class="fito-panel-result">
+          <div class="price-display">
+            <span class="fito-price-label" id="fitoPanelPriceLabel">Total estimado</span>
+            <div class="fito-price-numbers"><div class="usd" id="mainPriceUSD">$1,70</div><div class="bs" id="mainPriceBS">Bs. --</div></div>
+            <div class="unit-wholesale-callout" id="mainUnitCallout" style="display:none;"></div>
+            <div class="bcv-sub">BCV: <strong id="cardBcvRate">-- Bs.</strong> • <a href="https://www.bcv.org.ve/" target="_blank" rel="noopener noreferrer">bcv.org.ve</a></div>
+          </div>
+          <div class="fito-panel-description">
+            <div class="intensity-brief" id="intensityBrief" aria-live="polite"><strong>Recomendado por Fitocosmética:</strong> Nuestro punto de alta intensidad y 30% de vehículo.</div>
+            <p class="fito-short-care" id="fitoShortCare"></p>
+            <p class="fito-formula-note" id="fitoFormulaNote">Feromonas en fórmulas que las incorporan.</p>
+          </div>
+        </div>
+        <span id="recTag" class="fito-visually-hidden">Recomendado por Fitocosmética</span><p id="fito70Inline" class="fito-visually-hidden" role="status" hidden>✿ ¡Excelente elección! 70 % recomendado por Fitocosmética.</p>
+        <div class="quick-presets" aria-label="Concentraciones rápidas">
+          <button type="button" class="preset-pill-btn" data-preset="25" onclick="setPurity(25)">25%</button>
+          <button type="button" class="preset-pill-btn" data-preset="50" onclick="setPurity(50)">50%</button>
+          <button type="button" class="preset-pill-btn active" data-preset="70" onclick="setPurity(70)">70% Sugerido</button>
+          <button type="button" class="preset-pill-btn" data-preset="100" onclick="setPurity(100)">100%</button>
+        </div>
       </section>
-      <div class="config-top">
-        <div class="selected-summary">
-          <div>Frasco: <strong id="lblBottle">3 ml</strong> • Modalidad: <strong id="lblMode">Al Detal</strong></div><span id="fitoSelectedModelSummary">Modelo por confirmar</span>
-          <div class="min-rule-note" id="minRuleNote">Al detal: compra disponible desde 1 unidad.</div>
-
-          <div class="pct-counter-box" aria-label="Contador de intensidad">
-            <button id="btnPurityMinus" class="pct-step-btn" type="button" onclick="stepPurity(-5)">-5%</button>
-            <div class="pct-big-num" id="pctDisplay">70%</div>
-            <button id="btnPurityPlus" class="pct-step-btn" type="button" onclick="stepPurity(5)">+5%</button>
-            <span id="recTag" style="background:#d4af37;color:#0f1c2e;padding:2px 8px;border-radius:10px;font-size:0.7rem;font-weight:800;">Recomendado por Fitocosmética</span>
-          </div>
-
-          <p id="fito70Inline" class="fito70-inline" role="status" hidden>✿ ¡Excelente elección! 70 % recomendado por Fitocosmética.</p><div class="quick-presets">
-            <button type="button" class="preset-pill-btn" data-preset="25" onclick="setPurity(25)">25%</button>
-            <button type="button" class="preset-pill-btn" data-preset="50" onclick="setPurity(50)">50%</button>
-            <button type="button" class="preset-pill-btn active" data-preset="70" onclick="setPurity(70)">70% Sugerido</button>
-            <button type="button" class="preset-pill-btn" data-preset="100" onclick="setPurity(100)">100%</button>
-          </div>
-        </div>
-
-        <div class="price-display">
-          <div class="usd" id="mainPriceUSD">$1,70</div>
-          <div class="bs" id="mainPriceBS">Bs. --</div>
-          <div class="unit-wholesale-callout" id="mainUnitCallout" style="display:none;"></div>
-          <div class="bcv-sub">
-            BCV: <strong id="cardBcvRate">-- Bs.</strong> • <a href="https://www.bcv.org.ve/" target="_blank" rel="noopener noreferrer">bcv.org.ve</a>
-          </div>
-        </div>
-      </div>
-
-
-
-      <!-- Explicación técnica breve a la vista -->
-      <div class="intensity-brief" id="intensityBrief">
-        <strong>70% Alta fijación y carga oleosa (Sugerido):</strong> muy duradero; desde aquí sube el carácter aceitoso.
-      </div>
 
       <!-- Barra desplegable para consultar la ficha técnica y científica detallada -->
       <div class="tech-drawer-bar">
@@ -2742,10 +2765,7 @@
    <div class="layer-bottle-summary" data-layer-bottle-summary hidden><div><strong>Frasco elegido</strong><p data-layer-bottle-summary-name role="status"></p></div><button type="button" data-layer-change-bottle aria-controls="layerBottlePicker">Cambiar frasco</button></div>
    <form data-layer-final hidden>
    <h3>Personaliza tu perfume</h3>
-   <div class="layer-range"><div class="layer-label"><label for="layer-purity">3. Ajusta la concentración total</label><output id="layer-purity-label" for="layer-purity">70%</output></div><p class="layer-slider-hint">Desliza el círculo para ajustar la intensidad de tu mezcla.</p><input id="layer-purity" type="range" min="5" max="100" step="5" value="70"><div class="layer-slider-scale" aria-hidden="true"><span>5% · Suave</span><span>100% · Intenso</span></div><div class="layer-presets" aria-label="Concentraciones sugeridas"><button type="button" data-layer-purity="5">5%</button><button type="button" data-layer-purity="30">30%</button><button type="button" data-layer-purity="50">50%</button><button type="button" data-layer-purity="70">70%</button><button type="button" data-layer-purity="100">100%</button></div><div class="layer-fill" data-layer-fill aria-hidden="true"></div><p class="layer-recommendation" data-layer-70>70% recomendado por Fitocosmética</p><div class="layer-live-price" aria-label="Precio y tasa BCV">
-       <div class="layer-price-total"><span>Total estimado</span><strong data-layer-usd>—</strong><strong data-layer-bs>Bs. —</strong><p data-layer-unit></p></div>
-       <div class="layer-bcv"><div><span>Tasa BCV · misma de la calculadora</span><strong data-layer-rate>Por confirmar</strong></div><button type="button" class="layer-guide" data-layer-refresh-bcv>Actualizar BCV</button><p data-layer-bcv-source role="status"></p></div>
-     </div></div>
+   <div class="layer-range"><div class="layer-label"><label for="layer-purity">3. Ajusta la concentración total</label><output id="layer-purity-label" for="layer-purity">70%</output></div><div class="fito-panel-selection"><div><span>Fragancias</span><strong data-layer-panel-frags></strong></div><div><span>Frasco</span><strong data-layer-panel-bottle></strong></div><div class="fito-panel-meta" data-layer-panel-qty></div></div><input id="layer-purity" type="range" min="5" max="100" step="5" value="70"><div class="layer-slider-scale" aria-hidden="true"><span>5% · Suave</span><span>100% · Intenso</span></div><div class="layer-live-price" aria-label="Precio y tasa BCV"><div class="layer-price-total"><span>Total estimado</span><div class="fito-price-numbers"><strong data-layer-usd>—</strong><strong data-layer-bs>Bs. —</strong></div><p data-layer-unit></p></div><details class="layer-bcv"><summary>Tasa BCV · <strong data-layer-rate>Por confirmar</strong></summary><button type="button" class="layer-guide" data-layer-refresh-bcv>Actualizar BCV</button><p data-layer-bcv-source role="status"></p></details></div><div class="fito-panel-description"><div class="intensity-brief" data-layer-brief aria-live="polite"></div><p class="fito-short-care" data-layer-care></p><p class="fito-formula-note" data-layer-formula></p></div><div class="layer-presets" aria-label="Concentraciones sugeridas"><button type="button" data-layer-purity="5">5%</button><button type="button" data-layer-purity="30">30%</button><button type="button" data-layer-purity="50">50%</button><button type="button" data-layer-purity="70">70%</button><button type="button" data-layer-purity="100">100%</button></div><div class="layer-fill" data-layer-fill aria-hidden="true"></div><p class="layer-recommendation fito-visually-hidden" data-layer-70>70% recomendado por Fitocosmética</p></div>
    <div class="layer-sale-mode" aria-label="Modalidad de venta"><button type="button" data-layer-mode="detal" aria-pressed="true">Al detal</button><button type="button" data-layer-mode="mayor" aria-pressed="false">Al mayor · desde 6</button></div>
    <div class="layer-quantity"><label for="layer-qty">Cantidad de frascos</label><input id="layer-qty" type="number" min="1" max="999" step="1" value="1" required></div>
    <div class="layer-result" data-layer-result hidden aria-live="polite"><p data-layer-readout></p><div class="layer-amounts" data-layer-amounts></div><p>Distribución orientativa en partes iguales. El laboratorio confirma la compatibilidad, preparación y cotización. No se ha reservado inventario.</p></div>
@@ -2848,6 +2868,7 @@
     function confirmFitoBottle(){
       const model=currentModel();if(!model)return;
       fitoCollapsedModelId=model.id;syncFitoBottlePicker();
+      if(window.matchMedia("(max-width: 700px)").matches&&!barCondensed)toggleBarCondense();
       guideToFitoStep(document.getElementById("fitoIntensityPanel"),document.getElementById("puritySlider"));
     }
     document.getElementById("fitoChangeBottle").onclick=()=>{
@@ -2990,207 +3011,227 @@
       for(const btn of [...wrap.querySelectorAll('button[data-bottle]')].sort((a,b)=>parseInt(a.dataset.bottle)-parseInt(b.dataset.bottle)))wrap.append(btn);
     }
     const purityTechData = {
-      5: {
-        brief: '<strong>5% Bruma muy ligera:</strong> fresca y sutil, ideal para refrescar tras la ducha o días calurosos.',
-        cls: 'Bruma aromática / Splash',
-        heading: '5% — Bruma aromática muy ligera',
-        balance: '5% esencia aromática / 95% vehículo disolvente.',
-        volatility: 'Alta volatilidad inicial: las notas ligeras se evaporan rápido y ofrecen una estela corta.',
-        oiliness: 'Carga oleosa mínima; tacto ligero y casi imperceptible al secar sobre la piel.',
-        care: 'Apto para reaplicar con frecuencia; bajo riesgo de dejar marca en telas.',
-        summary: 'Concentración suave pensada para frescor inmediato sin saturar el entorno.'
-      },
-      10: {
-        brief: '<strong>10% Colonia suave:</strong> aroma limpio y discreto, de corta duración y sensación fresca.',
-        cls: 'Colonia suave',
-        heading: '10% — Concentración tipo colonia suave',
-        balance: '10% esencia aromática / 90% vehículo disolvente.',
-        volatility: 'Evaporación rápida de moléculas ligeras; se percibe mejor cerca del cuerpo en las primeras horas.',
-        oiliness: 'Prácticamente sin cuerpo graso; sensación limpia y ligera al evaporarse el vehículo.',
-        care: 'Rociar a distancia prudente; conviene reaplicar si se busca mayor duración.',
-        summary: 'Ideal para quienes prefieren un toque aromático sutil y de corta permanencia.'
-      },
-      15: {
-        brief: '<strong>15% Frescor moderado:</strong> ligeramente más presente que una colonia básica, ideal para uso casual.',
-        cls: 'Eau Fraîche / Colonia',
-        heading: '15% — Frescor moderado de corta estela',
-        balance: '15% esencia aromática / 85% vehículo disolvente.',
-        volatility: 'Transición rápida de notas de salida; disipación relativamente ágil.',
-        oiliness: 'Apenas un leve rastro aceitoso al secar; tacto suave y no pesado.',
-        care: 'Evitar pulverización muy cercana sobre tejidos finos o delicados.',
-        summary: 'Aporta un punto extra de frescura respecto al 5%–10% manteniendo ligereza.'
-      },
-      20: {
-        brief: '<strong>20% Suave diario:</strong> fresco y equilibrado para uso cotidiano o climas cálidos.',
-        cls: 'EDT ligero',
-        heading: '20% — Perfil fresco y equilibrado',
-        balance: '20% esencia aromática / 80% vehículo disolvente.',
-        volatility: 'Evaporación moderada-rápida; las notas medias acompañan brevemente tras la salida.',
-        oiliness: 'Ligero cuerpo aromático sin sensación grasa marcada en la piel.',
-        care: 'Probar antes en prendas delicadas; cómodo para uso diario.',
-        summary: 'Buen equilibrio inicial entre frescura y presencia suave para el día a día.'
-      },
-      25: {
-        brief: '<strong>25% Eau de Toilette (EDT):</strong> proyección ágil y definida para rutina diaria.',
-        cls: 'Eau de Toilette (EDT)',
-        heading: '25% — Concentración clásica Eau de Toilette',
-        balance: '25% esencia aromática / 75% vehículo disolvente.',
-        volatility: 'El vehículo arrastra las notas altas y cede paso a moléculas intermedias de volatilidad media.',
-        oiliness: 'Tacto ligero con leve adherencia lipofílica en zonas de pulso.',
-        care: 'Precaución habitual con tejidos delicados como seda o satén.',
-        summary: 'Concentración versátil para uso diario, oficina y ambientes activos.'
-      },
-      30: {
-        brief: '<strong>30% EDT intenso:</strong> mayor cuerpo aromático y presencia clara durante la jornada.',
-        cls: 'EDT concentrado',
-        heading: '30% — Mayor densidad aromática sobre EDT',
-        balance: '30% esencia aromática / 70% vehículo disolvente.',
-        volatility: 'Menor proporción de vehículo libre modera ligeramente la salida y alarga las notas medias.',
-        oiliness: 'Se percibe un leve cuerpo aceitoso al asentarse en la piel.',
-        care: 'Aplicar a distancia para evitar concentrar producto en un solo punto de la tela.',
-        summary: 'Refuerza la presencia de la fragancia manteniendo comodidad cotidiana.'
-      },
-      35: {
-        brief: '<strong>35% Semi-concentrado:</strong> cuerpo aromático definido con mayor permanencia que un EDT suave.',
-        cls: 'Semi-concentrado',
-        heading: '35% — Cuerpo aromático definido',
-        balance: '35% esencia aromática / 65% vehículo disolvente.',
-        volatility: 'Las moléculas de mayor peso molecular ganan participación y frenan la disipación rápida.',
-        oiliness: 'Sensación oleosa suave pero perceptible al tacto.',
-        care: 'Evitar rociar de cerca sobre prendas delicadas o claras.',
-        summary: 'Transición hacia fórmulas con mayor peso de notas medias y base.'
-      },
-      40: {
-        brief: '<strong>40% Moderada-alta:</strong> presencia envolvente y balanceada para uso prolongado.',
-        cls: 'EDP suave',
-        heading: '40% — Presencia envolvente moderada',
-        balance: '40% esencia aromática / 60% vehículo disolvente.',
-        volatility: 'Evaporación más gradual; las notas de fondo sostienen el aroma por más horas.',
-        oiliness: 'Tacto ligeramente untuoso en piel que ayuda a anclar la fragancia.',
-        care: 'Aplicar preferentemente sobre piel o a distancia en ropa resistente.',
-        summary: 'Ofrece un perfil equilibrado entre difusión y permanencia.'
-      },
-      45: {
-        brief: '<strong>45% Eau de Parfum (EDP):</strong> buena fijación y profundidad de notas de fondo.',
-        cls: 'Eau de Parfum (EDP)',
-        heading: '45% — Perfil Eau de Parfum de fijación media-alta',
-        balance: '45% esencia aromática / 55% vehículo disolvente.',
-        volatility: 'Menor volatilidad relativa de las fracciones pesadas; evolución más pausada en piel.',
-        oiliness: 'Carga oleosa moderada con mayor suavidad al contacto.',
-        care: 'Precaución con tejidos sensibles; aplicar con moderación.',
-        summary: 'Concentración robusta para jornadas largas y mayor profundidad aromática.'
-      },
-      50: {
-        brief: '<strong>50% Mitad esencia:</strong> mayor persistencia y cuerpo marcado en notas de base.',
-        cls: 'EDP concentrado',
-        heading: '50% — Mitad esencia aromática, alta persistencia',
-        balance: '50% esencia aromática / 50% vehículo disolvente.',
-        volatility: 'El vehículo se evapora primero y deja una mayor fracción de moléculas menos volátiles en piel.',
-        oiliness: 'Sensación aceitosa perceptiblemente mayor que en niveles bajos.',
-        care: 'Evitar aplicación directa y cercana en prendas delicadas.',
-        summary: 'Prioriza la duración y el desarrollo de las notas de fondo.'
-      },
-      55: {
-        brief: '<strong>55% Alta concentración:</strong> estela densa y fijación sostenida en la piel.',
-        cls: 'Concentrado alto',
-        heading: '55% — Estela densa y fijación sostenida',
-        balance: '55% esencia aromática / 45% vehículo disolvente.',
-        volatility: 'Baja volatilidad de los componentes pesados, extendiendo la presencia residual.',
-        oiliness: 'Tacto más untuoso y aceitoso; conviene moderar la cantidad aplicada.',
-        care: 'Riesgo moderado en telas delicadas; probar antes en zona oculta.',
-        summary: 'Fórmula con mayor peso de aceites aromáticos para larga duración.'
-      },
-      60: {
-        brief: '<strong>60% Alta densidad:</strong> fijación marcada y evolución lenta, ideal para tardes o noches.',
-        cls: 'Extrait ligero',
-        heading: '60% — Alta densidad aromática y fijación',
-        balance: '60% esencia aromática / 40% vehículo disolvente.',
-        volatility: 'Evaporación más lenta de las notas medias y de fondo, con estela más compacta.',
-        oiliness: 'Carga oleosa notable; los lípidos aromáticos aportan mayor cuerpo en piel.',
-        care: 'Aplicar con cuidado lejos de prendas finas o claras.',
-        summary: 'Enfoque claro en permanencia y profundidad aromática.'
-      },
-      65: {
-        brief: '<strong>65% Fijación intensa:</strong> gran permanencia y carácter aromático denso.',
-        cls: 'Extrait concentrado',
-        heading: '65% — Fijación intensa y evolución prolongada',
-        balance: '65% esencia aromática / 35% vehículo disolvente.',
-        volatility: 'Predominio progresivo de compuestos de baja volatilidad que anclan el aroma en piel.',
-        oiliness: 'Sensación aceitosa clara al tacto; se recomienda dosificar con mesura.',
-        care: 'Precaución elevada en tejidos delicados por su mayor contenido oleoso.',
-        summary: 'Nivel de alta concentración previo al tramo de mayor untuosidad.'
-      },
-      70: {
-        brief: '<strong>70% Alta fijación y carga oleosa (Sugerido):</strong> muy duradero; desde aquí sube el carácter aceitoso.',
-        cls: 'Alta fijación / Carga oleosa',
-        heading: '70% — Alta fijación y mayor carga oleosa',
-        balance: '70% esencia aromática / 30% vehículo disolvente.',
-        volatility: 'Evaporación lenta de compuestos pesados: gran fijación en piel y persistencia prolongada.',
-        oiliness: 'A partir del 70% el carácter aceitoso se hace bien patente por la alta proporción de aceites aromáticos.',
-        care: 'Precaución en prendas delicadas o claras: puede dejar huella oleosa si se aplica muy cerca.',
-        summary: 'Nivel sugerido de alta duración; combina fuerte fijación con sensación más aceitosa.'
-      },
-      75: {
-        brief: '<strong>75% Muy aceitoso y duradero:</strong> alta carga de aceites aromáticos y fijación prolongada.',
-        cls: 'Extrait denso',
-        heading: '75% — Concentración densa y muy aceitosa',
-        balance: '75% esencia aromática / 25% vehículo disolvente.',
-        volatility: 'Baja volatilidad de las notas base; liberación gradual y duradera sobre la piel.',
-        oiliness: 'Tacto bastante aceitoso; pocas aplicaciones bastan para lograr presencia.',
-        care: 'Evitar aplicar sobre tejidos finos; priorizar zonas de pulso en piel.',
-        summary: 'Predominio claro de aceites aromáticos enfocado en larga duración.'
-      },
-      80: {
-        brief: '<strong>80% Alta untuosidad:</strong> concentración muy rica en aceites y de gran fijación.',
-        cls: 'Extrait intenso',
-        heading: '80% — Alta untuosidad y fijación profunda',
-        balance: '80% esencia aromática / 20% vehículo disolvente.',
-        volatility: 'Evaporación lenta de fracciones pesadas, manteniendo el fondo aromático durante horas.',
-        oiliness: 'Sensación aceitosa pronunciada; conviene aplicar con moderación.',
-        care: 'Riesgo de manchar prendas delicadas; usar con precaución.',
-        summary: 'Fórmula muy cargada de aceites aromáticos para máxima fijación.'
-      },
-      85: {
-        brief: '<strong>85% Ultra concentrado:</strong> textura muy aceitosa y fijación extrema.',
-        cls: 'Ultra concentrado',
-        heading: '85% — Densidad oleosa muy alta',
-        balance: '85% esencia aromática / 15% vehículo disolvente.',
-        volatility: 'Mínima fracción volátil ligera; dominan moléculas pesadas de lenta evaporación.',
-        oiliness: 'Muy aceitoso y denso al tacto si se aplica en exceso.',
-        care: 'No aplicar sobre telas delicadas; usar en pequeñas cantidades.',
-        summary: 'Alta concentración lipofílica pensada para fijación intensa y prolongada.'
-      },
-      90: {
-        brief: '<strong>90% Casi esencia pura:</strong> altísima densidad aceitosa y permanencia muy prolongada.',
-        cls: 'Casi esencia pura',
-        heading: '90% — Concentración casi pura y muy aceitosa',
-        balance: '90% esencia aromática / 10% vehículo disolvente.',
-        volatility: 'Evaporación muy lenta; predomina el anclaje prolongado de compuestos pesados.',
-        oiliness: 'Muy aceitoso y de textura rica; basta una mínima dosis.',
-        care: 'Alto riesgo de dejar marca en tejidos; aplicar con cuidado en piel.',
-        summary: 'Cercano a la esencia pura, con fuerte carácter oleoso y alta fijación.'
-      },
-      95: {
-        brief: '<strong>95% Muy concentrado y aceitoso:</strong> densidad máxima antes de la esencia pura sin diluir.',
-        cls: 'Pre-esencia pura',
-        heading: '95% — Máxima densidad antes de esencia pura',
-        balance: '95% esencia aromática / 5% vehículo disolvente.',
-        volatility: 'Liberación muy pausada y sostenida de notas de larga permanencia.',
-        oiliness: 'Muy aceitoso; dosificar con precisión para evitar exceso en piel.',
-        care: 'Evitar contacto directo con ropa delicada o de fibras sensibles.',
-        summary: 'Concentración sumamente elevada con textura densa y aceitosa.'
-      },
-      100: {
-        brief: '<strong>100% Esencia pura sin diluir:</strong> aceite aromático puro al 100%, muy aceitoso y de máxima fijación.',
-        cls: 'Esencia pura (100%)',
-        heading: '100% — Esencia pura sin diluir',
-        balance: '100% esencia aromática pura sin diluir (0% vehículo añadido).',
-        volatility: 'Sin vehículo de arrastre: evaporación lenta y prolongada, con fijación muy alta en piel.',
-        oiliness: 'Totalmente oleoso y concentrado; basta una cantidad mínima para gran duración.',
-        care: 'Puede manchar tejidos o prendas delicadas y resultar pesado si se aplica en exceso.',
-        summary: 'Esencia pura sin diluir: máxima concentración, carácter aceitoso y persistencia.'
-      }
-    };
+  "5": {
+    "brief": "<strong>Bruma ligera:</strong> Un toque sutil y fresco.",
+    "cls": "Bruma ligera",
+    "heading": "5% — Bruma ligera",
+    "balance": "5% esencia aromática / 95% vehículo restante.",
+    "volatility": "La duración y la proyección dependen de la composición de la fragancia; no se garantizan por el porcentaje.",
+    "oiliness": "Perfil de menor carga de esencia; el tacto depende de la formulación.",
+    "care": "No pulverizar directamente sobre ropa. Uso en piel según fórmula validada; dejar secar antes de vestir.",
+    "summary": "Un toque sutil y fresco.",
+    "shortCare": "Evita aplicar sobre ropa. Piel: fórmula validada."
+  },
+  "10": {
+    "brief": "<strong>Colonia suave:</strong> Presencia discreta, poco invasiva.",
+    "cls": "Colonia suave",
+    "heading": "10% — Colonia suave",
+    "balance": "10% esencia aromática / 90% vehículo restante.",
+    "volatility": "La duración y la proyección dependen de la composición de la fragancia; no se garantizan por el porcentaje.",
+    "oiliness": "Perfil de menor carga de esencia; el tacto depende de la formulación.",
+    "care": "No pulverizar directamente sobre ropa. Uso en piel según fórmula validada; dejar secar antes de vestir.",
+    "summary": "Presencia discreta, poco invasiva.",
+    "shortCare": "Evita aplicar sobre ropa. Piel: fórmula validada."
+  },
+  "15": {
+    "brief": "<strong>Frescor aromático:</strong> Más cuerpo sin perder ligereza.",
+    "cls": "Frescor aromático",
+    "heading": "15% — Frescor aromático",
+    "balance": "15% esencia aromática / 85% vehículo restante.",
+    "volatility": "La duración y la proyección dependen de la composición de la fragancia; no se garantizan por el porcentaje.",
+    "oiliness": "Perfil de menor carga de esencia; el tacto depende de la formulación.",
+    "care": "No pulverizar directamente sobre ropa. Uso en piel según fórmula validada; dejar secar antes de vestir.",
+    "summary": "Más cuerpo sin perder ligereza.",
+    "shortCare": "Evita aplicar sobre ropa. Piel: fórmula validada."
+  },
+  "20": {
+    "brief": "<strong>Suave diario:</strong> Equilibrio entre frescor y presencia.",
+    "cls": "Suave diario",
+    "heading": "20% — Suave diario",
+    "balance": "20% esencia aromática / 80% vehículo restante.",
+    "volatility": "La duración y la proyección dependen de la composición de la fragancia; no se garantizan por el porcentaje.",
+    "oiliness": "Perfil de menor carga de esencia; el tacto depende de la formulación.",
+    "care": "No pulverizar directamente sobre ropa. Uso en piel según fórmula validada; dejar secar antes de vestir.",
+    "summary": "Equilibrio entre frescor y presencia.",
+    "shortCare": "Evita aplicar sobre ropa. Piel: fórmula validada."
+  },
+  "25": {
+    "brief": "<strong>Aroma definido:</strong> Más carácter para el día a día.",
+    "cls": "Aroma definido",
+    "heading": "25% — Aroma definido",
+    "balance": "25% esencia aromática / 75% vehículo restante.",
+    "volatility": "La duración y la proyección dependen de la composición de la fragancia; no se garantizan por el porcentaje.",
+    "oiliness": "Perfil de menor carga de esencia; el tacto depende de la formulación.",
+    "care": "No pulverizar directamente sobre ropa. Uso en piel según fórmula validada; dejar secar antes de vestir.",
+    "summary": "Más carácter para el día a día.",
+    "shortCare": "Evita aplicar sobre ropa. Piel: fórmula validada."
+  },
+  "30": {
+    "brief": "<strong>Intensidad media:</strong> Aroma con cuerpo más perceptible.",
+    "cls": "Intensidad media",
+    "heading": "30% — Intensidad media",
+    "balance": "30% esencia aromática / 70% vehículo restante.",
+    "volatility": "La duración y la proyección dependen de la composición de la fragancia; no se garantizan por el porcentaje.",
+    "oiliness": "Perfil de menor carga de esencia; el tacto depende de la formulación.",
+    "care": "No pulverizar directamente sobre ropa. Uso en piel según fórmula validada; dejar secar antes de vestir.",
+    "summary": "Aroma con cuerpo más perceptible.",
+    "shortCare": "Evita aplicar sobre ropa. Piel: fórmula validada."
+  },
+  "35": {
+    "brief": "<strong>Concentración media-alta:</strong> Presencia aromática más marcada.",
+    "cls": "Concentración media-alta",
+    "heading": "35% — Concentración media-alta",
+    "balance": "35% esencia aromática / 65% vehículo restante.",
+    "volatility": "La duración y la proyección dependen de la composición de la fragancia; no se garantizan por el porcentaje.",
+    "oiliness": "Perfil de menor carga de esencia; el tacto depende de la formulación.",
+    "care": "No pulverizar directamente sobre ropa. Uso en piel según fórmula validada; dejar secar antes de vestir.",
+    "summary": "Presencia aromática más marcada.",
+    "shortCare": "Evita aplicar sobre ropa. Piel: fórmula validada."
+  },
+  "40": {
+    "brief": "<strong>Envolvente:</strong> Perfil rico y con carácter.",
+    "cls": "Envolvente",
+    "heading": "40% — Envolvente",
+    "balance": "40% esencia aromática / 60% vehículo restante.",
+    "volatility": "La duración y la proyección dependen de la composición de la fragancia; no se garantizan por el porcentaje.",
+    "oiliness": "Puede presentar un tacto más untuoso según la composición.",
+    "care": "No pulverizar directamente sobre ropa. Uso en piel según fórmula validada; dejar secar antes de vestir.",
+    "summary": "Perfil rico y con carácter.",
+    "shortCare": "Evita aplicar sobre ropa. Piel: fórmula validada."
+  },
+  "45": {
+    "brief": "<strong>Intenso equilibrado:</strong> Mayor proporción de esencia.",
+    "cls": "Intenso equilibrado",
+    "heading": "45% — Intenso equilibrado",
+    "balance": "45% esencia aromática / 55% vehículo restante.",
+    "volatility": "La duración y la proyección dependen de la composición de la fragancia; no se garantizan por el porcentaje.",
+    "oiliness": "Puede presentar un tacto más untuoso según la composición.",
+    "care": "No pulverizar directamente sobre ropa. Uso en piel según fórmula validada; dejar secar antes de vestir.",
+    "summary": "Mayor proporción de esencia.",
+    "shortCare": "Evita aplicar sobre ropa. Piel: fórmula validada."
+  },
+  "50": {
+    "brief": "<strong>Mitad esencia:</strong> Cuerpo aromático y tacto más rico.",
+    "cls": "Mitad esencia",
+    "heading": "50% — Mitad esencia",
+    "balance": "50% esencia aromática / 50% vehículo restante.",
+    "volatility": "La duración y la proyección dependen de la composición de la fragancia; no se garantizan por el porcentaje.",
+    "oiliness": "Puede presentar un tacto más untuoso según la composición.",
+    "care": "No pulverizar directamente sobre ropa. Uso en piel según fórmula validada; dejar secar antes de vestir.",
+    "summary": "Cuerpo aromático y tacto más rico.",
+    "shortCare": "Evita aplicar sobre ropa. Piel: fórmula validada."
+  },
+  "55": {
+    "brief": "<strong>Concentrado alto:</strong> Mayor carga de esencia, posible untuosidad.",
+    "cls": "Concentrado alto",
+    "heading": "55% — Concentrado alto",
+    "balance": "55% esencia aromática / 45% vehículo restante.",
+    "volatility": "La duración y la proyección dependen de la composición de la fragancia; no se garantizan por el porcentaje.",
+    "oiliness": "Puede presentar un tacto más untuoso según la composición.",
+    "care": "No pulverizar directamente sobre ropa. Uso en piel según fórmula validada; dejar secar antes de vestir.",
+    "summary": "Mayor carga de esencia, posible untuosidad.",
+    "shortCare": "Evita aplicar sobre ropa. Piel: fórmula validada."
+  },
+  "60": {
+    "brief": "<strong>Intenso:</strong> Perfil de mayor densidad aromática.",
+    "cls": "Intenso",
+    "heading": "60% — Intenso",
+    "balance": "60% esencia aromática / 40% vehículo restante.",
+    "volatility": "La duración y la proyección dependen de la composición de la fragancia; no se garantizan por el porcentaje.",
+    "oiliness": "Puede presentar un tacto más untuoso según la composición.",
+    "care": "No pulverizar directamente sobre ropa. Uso en piel según fórmula validada; dejar secar antes de vestir.",
+    "summary": "Perfil de mayor densidad aromática.",
+    "shortCare": "Evita aplicar sobre ropa. Piel: fórmula validada."
+  },
+  "65": {
+    "brief": "<strong>Muy intenso:</strong> Concentración alta, tacto potencialmente oleoso.",
+    "cls": "Muy intenso",
+    "heading": "65% — Muy intenso",
+    "balance": "65% esencia aromática / 35% vehículo restante.",
+    "volatility": "La duración y la proyección dependen de la composición de la fragancia; no se garantizan por el porcentaje.",
+    "oiliness": "Puede presentar un tacto más untuoso según la composición.",
+    "care": "No pulverizar directamente sobre ropa. Uso en piel según fórmula validada; dejar secar antes de vestir.",
+    "summary": "Concentración alta, tacto potencialmente oleoso.",
+    "shortCare": "Evita aplicar sobre ropa. Piel: fórmula validada."
+  },
+  "70": {
+    "brief": "<strong>Recomendado por Fitocosmética:</strong> Nuestro punto de alta intensidad y 30% de vehículo.",
+    "cls": "Recomendado por Fitocosmética",
+    "heading": "70% — Recomendado por Fitocosmética",
+    "balance": "70% esencia aromática / 30% vehículo restante.",
+    "volatility": "La duración y la proyección dependen de la composición de la fragancia; no se garantizan por el porcentaje.",
+    "oiliness": "La carga de esencia puede dejar residuo oleoso.",
+    "care": "No aplicar directamente sobre ropa; puede manchar. Solo usar en piel si el laboratorio valida la fórmula; dejar secar antes de vestir.",
+    "summary": "Nuestro punto de alta intensidad y 30% de vehículo.",
+    "shortCare": "Puede manchar: evita la ropa. Piel solo con fórmula validada."
+  },
+  "75": {
+    "brief": "<strong>Extra intenso:</strong> Más esencia y posible residuo aceitoso.",
+    "cls": "Extra intenso",
+    "heading": "75% — Extra intenso",
+    "balance": "75% esencia aromática / 25% vehículo restante.",
+    "volatility": "La duración y la proyección dependen de la composición de la fragancia; no se garantizan por el porcentaje.",
+    "oiliness": "La carga de esencia puede dejar residuo oleoso.",
+    "care": "No aplicar directamente sobre ropa; puede manchar. Solo usar en piel si el laboratorio valida la fórmula; dejar secar antes de vestir.",
+    "summary": "Más esencia y posible residuo aceitoso.",
+    "shortCare": "Puede manchar: evita la ropa. Piel solo con fórmula validada."
+  },
+  "80": {
+    "brief": "<strong>Superintenso:</strong> Carga aromática muy alta, puede dejar marcas.",
+    "cls": "Superintenso",
+    "heading": "80% — Superintenso",
+    "balance": "80% esencia aromática / 20% vehículo restante.",
+    "volatility": "La duración y la proyección dependen de la composición de la fragancia; no se garantizan por el porcentaje.",
+    "oiliness": "La carga de esencia puede dejar residuo oleoso.",
+    "care": "No aplicar directamente sobre ropa; puede manchar. Solo usar en piel si el laboratorio valida la fórmula; dejar secar antes de vestir.",
+    "summary": "Carga aromática muy alta, puede dejar marcas.",
+    "shortCare": "Puede manchar: evita la ropa. Piel solo con fórmula validada."
+  },
+  "85": {
+    "brief": "<strong>Ultra intenso:</strong> Elevada carga de esencia, textura más oleosa.",
+    "cls": "Ultra intenso",
+    "heading": "85% — Ultra intenso",
+    "balance": "85% esencia aromática / 15% vehículo restante.",
+    "volatility": "La duración y la proyección dependen de la composición de la fragancia; no se garantizan por el porcentaje.",
+    "oiliness": "La carga de esencia puede dejar residuo oleoso.",
+    "care": "No aplicar directamente sobre ropa; puede manchar. Solo usar en piel si el laboratorio valida la fórmula; dejar secar antes de vestir.",
+    "summary": "Elevada carga de esencia, textura más oleosa.",
+    "shortCare": "Puede manchar: evita la ropa. Piel solo con fórmula validada."
+  },
+  "90": {
+    "brief": "<strong>Casi sin diluir:</strong> 90% de esencia; alto riesgo de manchar.",
+    "cls": "Casi sin diluir",
+    "heading": "90% — Casi sin diluir",
+    "balance": "90% esencia aromática / 10% vehículo restante.",
+    "volatility": "La duración y la proyección dependen de la composición de la fragancia; no se garantizan por el porcentaje.",
+    "oiliness": "La carga de esencia puede dejar residuo oleoso.",
+    "care": "No aplicar directamente sobre ropa; puede manchar. Solo usar en piel si el laboratorio valida la fórmula; dejar secar antes de vestir.",
+    "summary": "90% de esencia; alto riesgo de manchar.",
+    "shortCare": "Puede manchar: evita la ropa. Piel solo con fórmula validada."
+  },
+  "95": {
+    "brief": "<strong>Máxima intensidad diluida:</strong> 95% de esencia; posible residuo oleoso.",
+    "cls": "Máxima intensidad diluida",
+    "heading": "95% — Máxima intensidad diluida",
+    "balance": "95% esencia aromática / 5% vehículo restante.",
+    "volatility": "La duración y la proyección dependen de la composición de la fragancia; no se garantizan por el porcentaje.",
+    "oiliness": "La carga de esencia puede dejar residuo oleoso.",
+    "care": "No aplicar directamente sobre ropa; puede manchar. Solo usar en piel si el laboratorio valida la fórmula; dejar secar antes de vestir.",
+    "summary": "95% de esencia; posible residuo oleoso.",
+    "shortCare": "Puede manchar: evita la ropa. Piel solo con fórmula validada."
+  },
+  "100": {
+    "brief": "<strong>Esencia sin diluir:</strong> Sin vehículo añadido; no aplicar directamente en la piel.",
+    "cls": "Esencia sin diluir",
+    "heading": "100% — Esencia sin diluir",
+    "balance": "100% esencia aromática / 0% vehículo restante.",
+    "volatility": "La duración y la proyección dependen de la composición de la fragancia; no se garantizan por el porcentaje.",
+    "oiliness": "La carga de esencia puede dejar residuo oleoso.",
+    "care": "No aplicar directamente en piel ni ropa. El laboratorio debe confirmar la dilución y el uso.",
+    "summary": "Sin vehículo añadido; no aplicar directamente en la piel.",
+    "shortCare": "No aplicar puro en piel ni ropa."
+  }
+};
 
     let currentMode = 'detal';
     let currentBottle = '3ml';
@@ -3987,6 +4028,8 @@
 
       const tech = getPurityTech(purity);
       document.getElementById('intensityBrief').innerHTML = tech.brief;
+      document.getElementById('fitoShortCare').textContent=tech.shortCare;
+      document.getElementById('fitoFormulaNote').textContent=purity===100?'Sin vehículo añadido.':'Feromonas en fórmulas que las incorporan.';
       document.getElementById('techPctSelect').value = String(purity);
       document.getElementById('techHeading').textContent = tech.heading;
       document.getElementById('techBadge').textContent = tech.cls;
@@ -4006,6 +4049,9 @@
       const modeLabel = currentMode === 'mayor' ? 'Al Mayor' : 'Al Detal';
       const showUnitCallout = unitUSD!==null&&(currentMode === 'mayor' || quantity >= 6);
       const perfumeLabel = selectedPerfume.name ? selectedPerfume.name : 'Por definir';
+      document.getElementById('fitoPanelFragrance').textContent=perfumeLabel;
+      document.getElementById('fitoPanelQty').textContent=quantity+' '+(quantity===1?'unidad':'unidades');
+      document.getElementById('fitoPanelPriceLabel').textContent=currentModel()&&fitoStockLoaded&&!modelInStock(currentModel())?'Precio referencial · a consulta':'Total estimado';
 
       const catalogLinkEl = document.getElementById('btnBridgeCatalog');
       if (catalogLinkEl) {
@@ -4433,5 +4479,5 @@ ${lines}
     }
 
   </script>
-<script src="../Fraganciasdisponibles-/visor.js" defer></script><script src="../Fraganciasdisponibles-/visual/cine.js" defer></script><script defer src="../Fraganciasdisponibles-/estadisticas.js?v=5" data-app="calculadora"></script><script defer src="./layering.js?v=guide-6"></script><script defer src="../fitocosmetica100-/lanzamiento.js"></script></body>
+<script src="../Fraganciasdisponibles-/visor.js" defer></script><script src="../Fraganciasdisponibles-/visual/cine.js" defer></script><script defer src="../Fraganciasdisponibles-/estadisticas.js?v=5" data-app="calculadora"></script><script defer src="./layering.js?v=panel-7"></script><script defer src="../fitocosmetica100-/lanzamiento.js"></script></body>
 </html>
