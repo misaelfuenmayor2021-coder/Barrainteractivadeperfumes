@@ -37,7 +37,8 @@
  const form=$("[data-layer-final]"),load=$("[data-layer-load]"),status=$("[data-layer-status]"),requestStatus=$("[data-layer-request-status]"),purity=$("#layer-purity"),purityLabel=$("#layer-purity-label"),quantity=$("#layer-qty"),quote=$("[data-layer-quote]"),result=$("[data-layer-result]"),fill=$("[data-layer-fill]"),readout=$("[data-layer-readout]"),amounts=$("[data-layer-amounts]");
  const slots=[...panel.querySelectorAll("[data-layer-slot]")],base=new URL(panel.dataset.catalogo);
  const selected=["","",""];let bottleId="",size=null,fragrances=[],bottles=[],confirmed=false,refreshing=null,submitting=false,guidePlayed=false,lastGuideAt=0,activePicker=null,pickerTimer=0,trigger=null,previousHash="",openedFromButton=false,pickerReturnScroll=0;
- let saleMode="detal";
+ let saleMode="detal",collapsedBottleId="";
+ const bottleSummary=$("[data-layer-bottle-summary]"),bottleChange=$("[data-layer-change-bottle]");
  const guideText="En el layering eliges dos fragancias disponibles, o una tercera si lo deseas. Abre el catálogo, elige tus aromas, selecciona el frasco y mueve la barra de concentración. Mezclamos las esencias en partes iguales y enviamos tu solicitud al laboratorio.";
  let lastLayerPurity=null,layerVoiceTimer=null;
  const celebrationNodes=[document.getElementById("fireworksCanvas70"),document.getElementById("fito70Message")].filter(Boolean);
@@ -111,20 +112,43 @@
   }
   $("[data-layer-remove]").hidden=!selected[2];
  }
+ function guideLayerStep(target,focusTarget){
+  if(!target||target.hidden)return;
+  requestAnimationFrame(()=>{
+   const head=dialog.querySelector(".layer-screen-bar"),offset=(head?.getBoundingClientRect().height||0)+12;
+   const top=Math.max(0,target.getBoundingClientRect().top-dialog.getBoundingClientRect().top+dialog.scrollTop-offset);
+   dialog.scrollTo({top,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches||document.body.classList.contains("fito-motion-off")?"auto":"smooth"});
+   focusTarget?.focus({preventScroll:true});
+  });
+ }
+ function confirmLayerBottle(id){
+  if(submitting||!completeFrag()||!bottles.some(x=>x.id===id&&x.disponible===true&&x.ml))return;
+  bottleId=id;collapsedBottleId=bottleSummary?id:"";renderBottles();update();layerPurityFeedback(true);
+  guideLayerStep($(".layer-range"),purity);
+ }
+ if(bottleChange)bottleChange.addEventListener("click",()=>{
+  if(submitting)return;
+  collapsedBottleId="";renderBottles();update();guideLayerStep($("[data-layer-bottles]"),$("[data-layer-sizes] button[aria-pressed=true]"));
+ });
  function renderBottles(){
-  const section=$("[data-layer-bottles]");section.hidden=!completeFrag();if(section.hidden)return;
+  const section=$("[data-layer-bottles]"),model=selectedBottle(),ready=!!completeFrag(),closed=!!(ready&&model&&bottleSummary&&collapsedBottleId===model.id);
+  if(!closed&&confirmed)collapsedBottleId="";
+  section.hidden=!ready||closed;
+  if(bottleSummary){bottleSummary.hidden=!closed;const name=$("[data-layer-bottle-summary-name]");if(name)name.textContent=model?model.nombre+" · "+fmt(model.ml)+" ml · Disponible":""}
+  if(bottleChange)bottleChange.disabled=submitting;
+  if(section.hidden)return;
   const sizes=[...new Set(bottles.filter(x=>x.ml).map(x=>x.ml))].sort((a,b)=>a-b);
   if(size===null||!sizes.includes(size)){const avail=bottles.find(x=>x.disponible&&x.ml);size=avail?.ml??sizes[0]??null}
   const sizeHost=$("[data-layer-sizes]"),grid=$("[data-layer-bottle-grid]"),other=$("[data-layer-other-bottles]"),otherGrid=$("[data-layer-bottle-other-grid]");
   sizeHost.replaceChildren();grid.replaceChildren();otherGrid.replaceChildren();
   const available=bottles.filter(x=>x.disponible===true&&x.ml);
   $("[data-layer-stock-summary]").textContent=available.length+" modelos disponibles de "+bottles.length+" publicados · solo se puede elegir un frasco confirmado.";
-  for(const n of sizes){const btn=document.createElement("button");btn.type="button";const count=available.filter(x=>x.ml===n).length;const label=document.createElement("strong");label.textContent=n+" ml";const stock=document.createElement("span");stock.textContent=count?count+" disponible"+(count===1?"":"s"):"Sin existencias";stock.className=count?"layer-capacity-yes":"layer-capacity-no";btn.append(label,stock);btn.className="layer-size";btn.setAttribute("aria-pressed",String(n===size));btn.addEventListener("click",()=>{size=n;renderBottles()});sizeHost.append(btn)}
+  for(const n of sizes){const btn=document.createElement("button");btn.type="button";const count=available.filter(x=>x.ml===n).length;const label=document.createElement("strong");label.textContent=n+" ml";const stock=document.createElement("span");stock.textContent=count?count+" disponible"+(count===1?"":"s"):"Sin existencias";stock.className=count?"layer-capacity-yes":"layer-capacity-no";btn.append(label,stock);btn.className="layer-size";btn.setAttribute("aria-pressed",String(n===size));btn.addEventListener("click",()=>{if(submitting)return;if(size!==n)bottleId="";size=n;collapsedBottleId="";const options=available.filter(x=>x.ml===n);if(options.length===1){confirmLayerBottle(options[0].id);return}renderBottles();update();guideLayerStep(grid)});sizeHost.append(btn)}
   function card(item,target){
    const outer=document.createElement("div");outer.className="layer-bottle-card "+(item.disponible&&item.ml?"layer-bottle-in-stock":"layer-bottle-out-of-stock");
    const btn=document.createElement("button");btn.type="button";btn.dataset.layerBottleId=item.id;btn.className="layer-bottle-option";btn.disabled=!item.disponible||!item.ml||!confirmed||submitting;btn.setAttribute("aria-pressed",String(item.id===bottleId));btn.setAttribute("aria-label",item.nombre+" · "+(item.disponible&&item.ml?"Disponible":"No seleccionable"));
    const label=document.createElement("strong");label.textContent=item.nombre;const badge=document.createElement("span");badge.className=item.disponible&&item.ml?"layer-stock-yes":"layer-stock-no";badge.textContent=item.disponible?(item.ml?"✓ DISPONIBLE":"CAPACIDAD POR CONFIRMAR"):"✕ NO DISPONIBLE";
-   btn.append(photo(item,item.ml?item.ml+" ml":"Frasco"),label,badge);btn.onclick=()=>{if(!confirmed||!bottles.some(x=>x.id===item.id&&x.disponible&&x.ml))return;bottleId=item.id;renderBottles();update();layerPurityFeedback(true);form.scrollIntoView({block:"start",behavior:"smooth"})};outer.append(btn);
+   btn.append(photo(item,item.ml?item.ml+" ml":"Frasco"),label,badge);btn.onclick=()=>confirmLayerBottle(item.id);outer.append(btn);
    const im=photoUrl(item.imagenGrande)||photoUrl(item.imagen);if(im){const zoom=document.createElement("button");zoom.type="button";zoom.textContent="Ampliar foto";zoom.className="text-link layer-bottle-zoom";zoom.addEventListener("click",()=>{const view=document.getElementById("layer-bottle-photo");view.querySelector("img").src=im;view.querySelector("img").alt=item.nombre;view.querySelector("strong").textContent=item.nombre;view.showModal()});outer.append(zoom)}target.append(outer);
   }
   for(const x of bottles.filter(x=>x.ml===size))card(x,grid);
@@ -136,7 +160,7 @@
   const p=Number(purity.value),qty=Number(quantity.value),ids=currentIds();
   const min=saleMode==="mayor"?6:1,validQty=Number.isSafeInteger(qty)&&qty>=min&&qty<=999,model=selectedBottle(),sel=completeFrag()&&model?choice(fragrances,bottles,ids,bottleId,p):null;
   const value=sel?currentTotals(model,p,qty):null;syncPrice(value);syncMode();
-  form.hidden=!sel;result.hidden=!sel;quote.hidden=!sel||!validQty||!value;quote.disabled=submitting||!confirmed;purityLabel.textContent=p+"%";fill.style.setProperty("--essence",p+"%");fill.style.setProperty("--parts",String(ids.length||2));fill.classList.toggle("layer-three",ids.length===3);$("[data-layer-70]").hidden=p!==70;
+  form.hidden=!sel;result.hidden=!sel;quote.hidden=!sel||!validQty||!value;quote.disabled=submitting||!confirmed;purityLabel.textContent=p+"%";purity.style.setProperty("--fito-range-fill",((p-5)/95*100)+"%");fill.style.setProperty("--essence",p+"%");fill.style.setProperty("--parts",String(ids.length||2));fill.classList.toggle("layer-three",ids.length===3);$("[data-layer-70]").hidden=p!==70;
   if(!sel)return;
   readout.textContent=fmt(model.ml)+" ml · "+p+"% de concentración total · "+ids.length+" esencias en partes iguales";
   amounts.replaceChildren();
@@ -192,7 +216,7 @@
   const duplicate=selected.some((id,i)=>i!==p.slot-1&&id===d.id);
   if(!ok||duplicate||!fragrances.some(x=>x.id===d.id&&x.disponible===true)){p.accepting=false;pickerStatus.textContent=duplicate?"Esa fragancia ya está en tu mezcla. Elige otra.":"No se ha podido confirmar la disponibilidad de esa fragancia. Elige otra o reintenta.";return}
   selected[p.slot-1]=d.id;closePicker();render();status.textContent="✓ Fragancia "+p.slot+" elegida. "+fragrances.filter(x=>x.disponible).length+" disponibles.";
-  if(p.slot===1&&!selected[1]){slots[1].focus({preventScroll:true});layerSay("Perfecto. Ahora elige tu segunda fragancia.");}else if(completeFrag()){layerSay("Excelente mezcla. Puedes añadir una tercera fragancia o elegir tu frasco. Te recomendamos una concentración total del setenta por ciento.");}
+  if(p.slot===1&&!selected[1]){guideLayerStep(slots[1],slots[1]);layerSay("Perfecto. Ahora elige tu segunda fragancia.");}else if(completeFrag()){layerSay("Excelente mezcla. Puedes añadir una tercera fragancia o elegir tu frasco. Te recomendamos una concentración total del setenta por ciento.");if(p.slot===3){if(bottleSummary&&!bottleSummary.hidden)guideLayerStep($(".layer-range"),purity);else guideLayerStep($("[data-layer-bottles]"));}else guideLayerStep(slots[2],slots[2]);}
  });
  function openScreen(){if(!dialog.open){dialog.showModal();layerCelebrationHome(true);lastLayerPurity=null;guidePlayed=false;document.body.classList.add("layering-screen-open");dialog.scrollTop=0;syncMusic();refreshStock();if(typeof fetchBCVRate==="function")fetchBCVRate()}explain()}
  function stopScreen(){closePicker();clearTimeout(layerVoiceTimer);if(dialog.open){layerCelebrationHome(false);dialog.close();}document.body.classList.remove("layering-screen-open");if(typeof speechQueue!=="undefined"){const i=speechQueue.indexOf(guideText);if(i!==-1)speechQueue.splice(i,1)}if(trigger){trigger.focus({preventScroll:true});trigger=null}}
