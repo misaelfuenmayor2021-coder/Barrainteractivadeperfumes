@@ -161,3 +161,20 @@ body.layering-screen-open{overflow:hidden!important}
 #layering .layer-bottle-out-of-stock .layer-bottle-option img{opacity:1;filter:none}
 #layering .layer-consult-link{display:block;padding:10px 6px;border:1px solid #d9b77a;border-radius:9px;text-decoration:none;color:#ffe0a4;text-align:center;font-size:.83rem;font-weight:700;overflow-wrap:anywhere}
 @media(max-width:480px){#layering .layer-bottle-summary{flex-direction:column;align-items:stretch}#layering .layer-bottle-summary button{width:100%}}
+
+/* Panel único: selección, intensidad, precio y cuidado. */
+#layering .layer-range .layer-label label{font-size:clamp(1rem,3vw,1.3rem)}
+#layering .layer-range .layer-label output{font-size:clamp(1.65rem,6vw,2.4rem)}
+#layering .layer-range .layer-live-price{display:block;margin:8px 0;padding:9px 12px;border:1px solid #76b8ff;background:#0b2854;border-radius:12px}
+#layering .layer-range .layer-price-total{gap:3px;min-width:0}
+#layering .layer-range .layer-bcv{display:block;margin-top:3px;color:#dceaff;font-size:.75rem}
+#layering .layer-range .layer-bcv summary{cursor:pointer}
+#layering .layer-range .layer-bcv strong{display:inline;color:#e5f2ff;font-size:inherit}
+#layering .layer-range .layer-bcv button{margin:7px 0}
+#layering .layer-range [data-layer-unit]{font-size:.75rem}
+#layering .layer-range .layer-presets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:8px 0}
+#layering .layer-range .layer-presets button{padding:8px 3px;min-height:37px;white-space:normal;font-size:.75rem}
+#layering .layer-range .layer-slider-scale{margin:0 0 6px;font-size:.75rem}
+#layering .layer-range .layer-fill{margin-top:6px;height:9px}
+#layering .layer-range .fito-panel-description{margin:8px 0}
+@media(max-width:480px){#layering-screen #layering .layer-range{padding:11px 10px}#layering .layer-range .layer-label output{padding:6px 8px}#layering .layer-range .layer-live-price{padding:8px 10px}}
