@@ -1,6 +1,6 @@
-const SHELL="fito-tienda-shell-v2",MEDIA="fito-tienda-media-v1";
+const SHELL="fito-tienda-shell-v3",MEDIA="fito-tienda-media-v1";
 const urls=["./","./index.html","./app.js","./manifest.webmanifest","../icon-192.png","../icon-512.png"];
-self.addEventListener("install",e=>e.waitUntil((async()=>{let c=await caches.open(SHELL);await c.addAll(urls);await self.skipWaiting()})()));
+self.addEventListener("install",e=>e.waitUntil((async()=>{let c=await caches.open(SHELL);await c.addAll(urls.map(url=>new Request(new URL(url,self.registration.scope).href,{cache:"reload"})));await self.skipWaiting()})()));
 self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
 async function range(req,res){let h=req.headers.get("range");if(!h)return res;let m=h.match(/^bytes=(\d+)-(\d*)$/);if(!m||res.type==="opaque")return res;let b=await res.blob(),start=+m[1],end=m[2]?Math.min(+m[2],b.size-1):b.size-1;if(start>=b.size||end<start)return new Response(null,{status:416,headers:{"Content-Range":"bytes */"+b.size}});return new Response(b.slice(start,end+1),{status:206,headers:{"Content-Type":res.headers.get("Content-Type")||"audio/mpeg","Content-Range":"bytes "+start+"-"+end+"/"+b.size,"Content-Length":String(end-start+1),"Accept-Ranges":"bytes"}})}
 self.addEventListener("fetch",e=>{let req=e.request;if(req.method!=="GET")return;e.respondWith((async()=>{let shell=await caches.open(SHELL),media=await caches.open(MEDIA);if(req.mode==="navigate"&&new URL(req.url).pathname.startsWith(new URL(self.registration.scope).pathname)){return (await shell.match(new URL("./",self.registration.scope).href))||fetch(req)}let hit=await shell.match(req.url)||await media.match(req.url);if(hit)return range(req,hit);return fetch(req)})())});
