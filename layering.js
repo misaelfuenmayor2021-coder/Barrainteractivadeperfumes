@@ -163,11 +163,13 @@
   form.hidden=!sel;result.hidden=!sel;quote.hidden=!sel||!validQty||!value;quote.disabled=submitting||!confirmed;purityLabel.textContent=p+"%";purity.style.setProperty("--fito-range-fill",((p-5)/95*100)+"%");fill.style.setProperty("--essence",p+"%");fill.style.setProperty("--parts",String(ids.length||2));fill.classList.toggle("layer-three",ids.length===3);$("[data-layer-70]").hidden=p!==70;
   if(!sel)return;
   const tech=typeof getPurityTech==="function"?getPurityTech(p):null;
+  if($("[data-layer-panel-frags]")){
   $("[data-layer-panel-frags]").textContent=sel.selected.map(x=>x.nombre).join(" + ");
   $("[data-layer-panel-bottle]").textContent=model.nombre+" · "+fmt(model.ml)+" ml";
   $("[data-layer-panel-qty]").textContent=(saleMode==="mayor"?"Al mayor":"Al detal")+" · "+qty+" "+(qty===1?"unidad":"unidades");
   if(tech){$("[data-layer-brief]").innerHTML=tech.brief;$("[data-layer-care]").textContent=tech.shortCare;}
   $("[data-layer-formula]").textContent=p===100?"Sin vehículo añadido.":"Feromonas en fórmulas que las incorporan.";
+  }
   readout.textContent=fmt(model.ml)+" ml · "+p+"% de concentración total · "+ids.length+" esencias en partes iguales";
   amounts.replaceChildren();
   const values=[...sel.selected.map((x,i)=>[x.nombre,sel.mix.parts[i],ids.length===3]),["Vehículo",sel.mix.vehicle,false]];
