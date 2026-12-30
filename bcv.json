@@ -1,11 +1,10 @@
 {
   "moneda": "USD",
-  "tasa": 950.6469,
-  "fechaValor": "2026-12-30",
-  "consultado": "2026-12-30T18:04:45Z",
-  "origen": "https://ve.dolarapi.com/v1/dolares/oficial/ultimo",
+  "tasa": 950.7704,
+  "fechaValor": "2027-01-04",
+  "consultado": "2026-12-30T23:34:36Z",
+  "origen": "https://rates.dolarvzla.com/bcv/current.json",
   "fuentes": [
-    "https://ve.dolarapi.com/v1/dolares/oficial/ultimo",
     "https://rates.dolarvzla.com/bcv/current.json",
     "https://cablepar.com.ve/proxy_dolar.php"
   ],
