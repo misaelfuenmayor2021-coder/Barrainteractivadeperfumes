@@ -1,0 +1,25 @@
+{
+  "name": "Fitocosmética y Perfumes al 100% · Modo Tienda",
+  "short_name": "Fito Tienda",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a1a1e",
+  "theme_color": "#102b29",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "../icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
