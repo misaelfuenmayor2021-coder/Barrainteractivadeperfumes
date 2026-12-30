@@ -2344,7 +2344,7 @@
     #fitoIntensityPanel #puritySlider:focus-visible{outline:3px solid white!important;outline-offset:1px;border-radius:10px}
     .fito-intensity-scale{display:flex;justify-content:space-between;font-size:.8rem;font-weight:700;color:#e4f3ff;gap:8px}
     @media(max-width:480px){#fitoChangeBottle{width:100%}}
-</style><link rel="stylesheet" href="../Fraganciasdisponibles-/visual/promotores.css"><link rel="stylesheet" href="./layering.css?v=price-4"></head>
+</style><link rel="stylesheet" href="../Fraganciasdisponibles-/visual/promotores.css"><link rel="stylesheet" href="./layering.css?v=guide-6"></head>
 <body class="fito-cinecalc">
 
   <audio id="fitoRecorded70" src="./recomendacion-70.mp3" preload="none"></audio><canvas id="fireworksCanvas70" aria-hidden="true"></canvas><div id="fito70Message" hidden aria-hidden="true"><span class="fito70-kicker">FITOCOSMÉTICA · 70 %</span><strong>¡Esta es tu fragancia!</strong><span>Intensidad recomendada por Fitocosmética</span><span>Tu aroma. Tu estilo. Tu personalidad.</span></div>
@@ -2490,7 +2490,7 @@
           <span>100 ml</span>
         </button>
       </div>
-      <p class="fito-capacity-help">Aquí aparecen únicamente las capacidades y modelos de Fitocosmética. Los modelos agotados se pueden consultar y solicitar por encargo.</p>
+      <p class="fito-capacity-help">Aquí aparecen únicamente las capacidades y modelos de Fitocosmética. Los frascos agotados son referencias: consulta pedidos especiales desde 100 unidades.</p>
       <section class="fito-envases" aria-label="Modelos de envases y disponibilidad"><div class="fito-envase-head"><strong>Elige el modelo de envase</strong><button type="button" id="fitoTV" onclick="toggleFitoTV()">Modo TV</button></div><p id="fitoBottleStatus" role="status">Consultando envases…</p><p id="fitoInventorySync" role="status" style="font-size:.76rem;color:var(--gold-soft);margin:5px 0;">Consultando existencias...</p><button type="button" id="fitoRefreshInventory" class="fito-zoom-btn" onclick="refreshFito()">Actualizar existencias</button><div id="fitoBottleModels" class="fito-model-grid"></div><details id="fitoOtherEnvases" style="margin-top:12px"><summary>Otros envases · capacidad por confirmar</summary><div id="fitoOtherModels" class="fito-model-grid"></div></details><p id="fitoModelChosen" role="status" aria-live="polite">Modelo por confirmar</p><button id="fitoContinueToPurity" type="button" hidden>Continuar a concentración →</button></section>
       </div>
       <div id="fitoBottleCollapsed" hidden><div><strong>1. Frasco elegido</strong><p id="fitoCollapsedModel" role="status"></p></div><button type="button" id="fitoChangeBottle" aria-controls="fitoBottlePicker" aria-expanded="false">Cambiar frasco</button></div>
@@ -2731,22 +2731,23 @@
   <div class="layering-hero"><img src="../Fraganciasdisponibles-/visual/fito-cine.webp" width="1536" height="864" alt="Frascos de perfume en tonos esmeralda y dorado" loading="lazy"><div><h2 id="layer-title">Perfumería · El arte del layering</h2><p>Elige dos fragancias disponibles o añade una tercera. Creamos tu combinación en el frasco y la concentración que prefieras.</p><div class="layer-media"><a class="text-link" href="https://misaelfuenmayor2021-coder.github.io/fitocosmetica100-/perfumeria.html#presentacion">Video explicativo de layering ↗</a><button type="button" class="layer-guide" data-layer-voice>Escuchar explicación</button></div><p class="layer-voice-note" data-layer-voice-status role="status"></p></div></div>
   <section class="layer-audio" aria-label="Música de Fitocosmética"><button type="button" class="btn btn-gold" data-layer-music aria-pressed="false">▶ Música: OFF</button><label>Canción <select data-layer-track aria-label="Canción de fondo"><option value="salsa">El aroma de tu corazón</option><option value="original">Música original</option></select></label><label>Volumen <input data-layer-volume aria-label="Volumen de música" type="range" min="0" max="1" step="0.05" value="0.45"></label><p data-layer-music-status role="status"></p></section>
   <div class="layering-builder">
-   <div class="section-heading"><div><h3>Elige tus fragancias</h3><p>Solo las disponibles en el catálogo de perfumes.</p></div><button class="layer-guide" type="button" data-layer-load>Actualizar existencias</button></div>
+   <div class="section-heading"><div><h3>1. Elige tus fragancias</h3><p>Solo las disponibles en el catálogo de perfumes.</p></div><button class="layer-guide" type="button" data-layer-load>Actualizar existencias</button></div>
    <p role="status" aria-live="polite" data-layer-status class="selector-status">Consultando existencias publicadas…</p>
    <div class="layer-choice-grid" aria-label="Fragancias de tu combinación">
     <button type="button" class="layer-pick-card" data-layer-slot="1"><span class="layer-pick-num">01</span><span data-layer-image></span><span class="layer-pick-info"><strong>Primera fragancia</strong><span data-layer-pick-name>Seleccionar en catálogo</span></span><span class="layer-pick-arrow" aria-hidden="true">›</span></button>
     <button type="button" class="layer-pick-card" data-layer-slot="2"><span class="layer-pick-num">02</span><span data-layer-image></span><span class="layer-pick-info"><strong>Segunda fragancia</strong><span data-layer-pick-name>Seleccionar en catálogo</span></span><span class="layer-pick-arrow" aria-hidden="true">›</span></button>
     <div class="layer-third-wrap"><button type="button" class="layer-pick-card layer-optional" data-layer-slot="3"><span class="layer-pick-num">+</span><span data-layer-image></span><span class="layer-pick-info"><strong>Tercera fragancia · opcional</strong><span data-layer-pick-name>Añadir desde el catálogo</span></span><span class="layer-pick-arrow" aria-hidden="true">›</span></button><button type="button" class="layer-guide layer-remove" data-layer-remove hidden>Quitar tercera fragancia</button></div>
    </div>
-   <section data-layer-bottles hidden class="layer-bottle-section" aria-labelledby="layer-bottle-title"><h3 id="layer-bottle-title">Elige tu frasco</h3><p>Los mismos modelos y fotos del catálogo. Solo los disponibles se pueden elegir.</p><p class="layer-stock-summary" data-layer-stock-summary role="status"></p><div class="layer-size-bar" data-layer-sizes aria-label="Capacidades"></div><div class="layer-bottle-grid" data-layer-bottle-grid></div><details data-layer-other-bottles hidden><summary>Ver otros modelos de referencia</summary><div class="layer-bottle-grid" data-layer-bottle-other-grid></div></details><p data-layer-bottle-status role="status"></p></section>
+   <section id="layerBottlePicker" data-layer-bottles hidden class="layer-bottle-section" aria-labelledby="layer-bottle-title"><h3 id="layer-bottle-title">2. Elige tu frasco</h3><p>Elige un frasco disponible. Los agotados se muestran como referencia para consultas de 100 unidades o más.</p><p class="layer-stock-summary" data-layer-stock-summary role="status"></p><div class="layer-size-bar" data-layer-sizes aria-label="Capacidades"></div><div class="layer-bottle-grid" data-layer-bottle-grid></div><details data-layer-other-bottles hidden><summary>Ver otros modelos de referencia</summary><div class="layer-bottle-grid" data-layer-bottle-other-grid></div></details><p data-layer-bottle-status role="status"></p></section>
+   <div class="layer-bottle-summary" data-layer-bottle-summary hidden><div><strong>Frasco elegido</strong><p data-layer-bottle-summary-name role="status"></p></div><button type="button" data-layer-change-bottle aria-controls="layerBottlePicker">Cambiar frasco</button></div>
    <form data-layer-final hidden>
    <h3>Personaliza tu perfume</h3>
-   <div class="layer-sale-mode" aria-label="Modalidad de venta"><button type="button" data-layer-mode="detal" aria-pressed="true">Al detal</button><button type="button" data-layer-mode="mayor" aria-pressed="false">Al mayor · desde 6</button></div>
-   <div class="layer-quantity"><label for="layer-qty">Cantidad de frascos</label><input id="layer-qty" type="number" min="1" max="999" step="1" value="1" required></div>
-   <div class="layer-range"><div class="layer-label"><label for="layer-purity">Concentración total de esencias</label><output id="layer-purity-label" for="layer-purity">70%</output></div><input id="layer-purity" type="range" min="5" max="100" step="5" value="70"><div class="layer-presets" aria-label="Concentraciones sugeridas"><button type="button" data-layer-purity="5">5%</button><button type="button" data-layer-purity="30">30%</button><button type="button" data-layer-purity="50">50%</button><button type="button" data-layer-purity="70">70%</button><button type="button" data-layer-purity="100">100%</button></div><div class="layer-fill" data-layer-fill aria-hidden="true"></div><p class="layer-recommendation" data-layer-70>70% recomendado por Fitocosmética</p><div class="layer-live-price" aria-label="Precio y tasa BCV">
+   <div class="layer-range"><div class="layer-label"><label for="layer-purity">3. Ajusta la concentración total</label><output id="layer-purity-label" for="layer-purity">70%</output></div><p class="layer-slider-hint">Desliza el círculo para ajustar la intensidad de tu mezcla.</p><input id="layer-purity" type="range" min="5" max="100" step="5" value="70"><div class="layer-slider-scale" aria-hidden="true"><span>5% · Suave</span><span>100% · Intenso</span></div><div class="layer-presets" aria-label="Concentraciones sugeridas"><button type="button" data-layer-purity="5">5%</button><button type="button" data-layer-purity="30">30%</button><button type="button" data-layer-purity="50">50%</button><button type="button" data-layer-purity="70">70%</button><button type="button" data-layer-purity="100">100%</button></div><div class="layer-fill" data-layer-fill aria-hidden="true"></div><p class="layer-recommendation" data-layer-70>70% recomendado por Fitocosmética</p><div class="layer-live-price" aria-label="Precio y tasa BCV">
        <div class="layer-price-total"><span>Total estimado</span><strong data-layer-usd>—</strong><strong data-layer-bs>Bs. —</strong><p data-layer-unit></p></div>
        <div class="layer-bcv"><div><span>Tasa BCV · misma de la calculadora</span><strong data-layer-rate>Por confirmar</strong></div><button type="button" class="layer-guide" data-layer-refresh-bcv>Actualizar BCV</button><p data-layer-bcv-source role="status"></p></div>
      </div></div>
+   <div class="layer-sale-mode" aria-label="Modalidad de venta"><button type="button" data-layer-mode="detal" aria-pressed="true">Al detal</button><button type="button" data-layer-mode="mayor" aria-pressed="false">Al mayor · desde 6</button></div>
+   <div class="layer-quantity"><label for="layer-qty">Cantidad de frascos</label><input id="layer-qty" type="number" min="1" max="999" step="1" value="1" required></div>
    <div class="layer-result" data-layer-result hidden aria-live="polite"><p data-layer-readout></p><div class="layer-amounts" data-layer-amounts></div><p>Distribución orientativa en partes iguales. El laboratorio confirma la compatibilidad, preparación y cotización. No se ha reservado inventario.</p></div>
    <button type="submit" class="btn btn-gold" data-layer-quote hidden>Solicitar preparación al laboratorio ↗</button><p data-layer-request-status role="status"></p>
    </form>
@@ -2832,7 +2833,7 @@
       document.getElementById("fitoBottlePicker").hidden=closed;
       document.getElementById("fitoBottleCollapsed").hidden=!closed;
       const text=document.getElementById("fitoCollapsedModel");
-      text.textContent=selected?selected.nombre+" · "+selected.ml+" ml · "+(modelInStock(selected)?"Disponible":fitoStockLoaded?"Por encargo":"Existencias por confirmar"):"";
+      text.textContent=selected?selected.nombre+" · "+selected.ml+" ml · "+(modelInStock(selected)?"Disponible":fitoStockLoaded?"A consulta desde 100 unidades":"Existencias por confirmar"):"";
     }
     function guideToFitoStep(target,focusTarget){
       if(!target)return;
@@ -2859,9 +2860,9 @@
       const {refs,available,chosen}=resolveFitoSelection(fitoModels,currentBottle,fitoModelId,fitoStockLoaded);
       fitoModelId=chosen;
       const selected=currentModel(),visible=refs.slice().sort((a,b)=>Number(modelInStock(b))-Number(modelInStock(a)));
-      status.textContent=!fitoStockLoaded?"Modelos de referencia · existencias por confirmar.":refs.length?`${refs.length} modelos · ${available.length} en existencia · ${refs.length-available.length} por encargo. Elige el que prefieras.`:"No hay modelos registrados para esta capacidad. Consulta por WhatsApp.";
+      status.textContent=!fitoStockLoaded?"Modelos de referencia · existencias por confirmar.":refs.length?`${refs.length} modelos · ${available.length} en existencia · ${refs.length-available.length} a consulta (desde 100 unidades). Elige el que prefieras.`:"No hay modelos registrados para esta capacidad. Consulta por WhatsApp.";
       const chosenText=document.getElementById("fitoModelChosen");
-      chosenText.textContent=selected?"✓ Frasco elegido: "+selected.nombre+" · "+selected.ml+" ml · "+(modelInStock(selected)?"Disponible":fitoStockLoaded?"No disponible, por encargo":"Existencias por confirmar"):refs.length>1?"Selecciona uno de los modelos de referencia.":"Frasco por confirmar";
+      chosenText.textContent=selected?"✓ Frasco elegido: "+selected.nombre+" · "+selected.ml+" ml · "+(modelInStock(selected)?"Disponible":fitoStockLoaded?"No disponible · a consulta":"Existencias por confirmar"):refs.length>1?"Selecciona uno de los modelos de referencia.":"Frasco por confirmar";
       chosenText.classList.toggle("confirmed",!!selected);
       document.getElementById("fitoContinueToPurity").hidden=!selected;
       syncFitoBottlePicker();
@@ -2869,12 +2870,12 @@
       renderOtherFitoModels();
       for(const x of visible){
         const isChosen=x.id===fitoModelId,inStock=modelInStock(x);
-        const btn=document.createElement("button");btn.type="button";btn.className="fito-model"+(isChosen?" chosen":"")+(inStock?" stock-yes":" stock-no");btn.dataset.modelId=x.id;btn.setAttribute("aria-pressed",String(isChosen));btn.setAttribute("aria-label",x.nombre+" — "+(inStock?"Disponible":fitoStockLoaded?"No disponible, por encargo":"Existencias por confirmar")+(isChosen?" — elegido":""));
+        const btn=document.createElement("button");btn.type="button";btn.className="fito-model"+(isChosen?" chosen":"")+(inStock?" stock-yes":" stock-no");btn.dataset.modelId=x.id;btn.setAttribute("aria-pressed",String(isChosen));btn.setAttribute("aria-label",x.nombre+" — "+(inStock?"Disponible":fitoStockLoaded?"No disponible · a consulta":"Existencias por confirmar")+(isChosen?" — elegido":""));
         const im=x.imagen&&fitoImageURL(x.imagen);
         const thumb=document.createElement("span");thumb.className="fito-placeholder";thumb.textContent=x.ml+" ml";
         if(im){const img=document.createElement("img");img.loading="lazy";img.decoding="async";img.alt=x.nombre;img.src=im;img.onerror=()=>{const fallback=x.imagenGrande&&fitoImageURL(x.imagenGrande);if(fallback&&img.src!==fallback)img.src=fallback;else img.replaceWith(thumb)};btn.append(img)}else btn.append(thumb);
         const name=document.createElement("span");name.className="model-name";name.textContent=x.nombre;btn.append(name);
-        const badge=document.createElement("span");badge.className="model-stock";badge.textContent=inStock?"✓ DISPONIBLE":fitoStockLoaded?"NO DISPONIBLE · POR ENCARGO":"EXISTENCIAS POR CONFIRMAR";btn.append(badge);const action=document.createElement("span");action.className="model-action";action.textContent=isChosen?"✓ Elegido":"Elegir este frasco";btn.append(action);
+        const badge=document.createElement("span");badge.className="model-stock";badge.textContent=inStock?"✓ DISPONIBLE":fitoStockLoaded?"NO DISPONIBLE · A CONSULTA":"EXISTENCIAS POR CONFIRMAR";btn.append(badge);const action=document.createElement("span");action.className="model-action";action.textContent=isChosen?"✓ Elegido":inStock?"Elegir este frasco":fitoStockLoaded?"Ver precio de referencia":"Ver modelo";btn.append(action);
         btn.onclick=()=>{const live=fitoModels.find(v=>v.id===x.id&&v.ml===parseInt(currentBottle));if(!live)return;fitoModelId=live.id;renderFitoModels();updateUI();confirmFitoBottle()};
         const outer=document.createElement("div");outer.className="fito-model-wrap";outer.append(btn);
         if(im){const zoom=document.createElement("button");zoom.type="button";zoom.className="fito-zoom-btn";zoom.textContent="⌕ Ampliar";zoom.dataset.fitoZoom=x.imagenGrande?fitoImageURL(x.imagenGrande)||im:im;zoom.dataset.fitoName=x.nombre;zoom.setAttribute("aria-label","Ampliar imagen de "+x.nombre);outer.append(zoom)}
@@ -2884,16 +2885,16 @@
     function renderOtherFitoModels(){
       const wrap=document.getElementById('fitoOtherModels'),details=document.getElementById('fitoOtherEnvases');
       const others=fitoModels.filter(x=>!Number.isInteger(x.ml)||x.ml<=0||x.ml>1000);details.hidden=!others.length;wrap.replaceChildren();
-      for(const x of others){const el=document.createElement('div');el.className='fito-model';const name=document.createElement('strong');name.textContent=x.nombre;const im=x.imagen&&fitoImageURL(x.imagen);if(im){const img=document.createElement('img');img.loading='lazy';img.alt=x.nombre;img.src=im;el.append(img)}el.append(name);const badge=document.createElement('span');badge.className='model-stock';badge.textContent=modelInStock(x)?'✓ DISPONIBLE':fitoStockLoaded?'NO DISPONIBLE · POR ENCARGO':'EXISTENCIAS POR CONFIRMAR';el.append(badge);const link=document.createElement('a');link.className='fito-zoom-btn';link.textContent='Consultar capacidad';link.href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent('Hola, quiero consultar el envase '+x.nombre+' y su capacidad para un pedido.');link.target='_blank';link.rel='noopener noreferrer';el.append(link);wrap.append(el)}
+      for(const x of others){const el=document.createElement('div');el.className='fito-model';const name=document.createElement('strong');name.textContent=x.nombre;const im=x.imagen&&fitoImageURL(x.imagen);if(im){const img=document.createElement('img');img.loading='lazy';img.alt=x.nombre;img.src=im;el.append(img)}el.append(name);const badge=document.createElement('span');badge.className='model-stock';badge.textContent=modelInStock(x)?'✓ DISPONIBLE':fitoStockLoaded?'NO DISPONIBLE · A CONSULTA':'EXISTENCIAS POR CONFIRMAR';el.append(badge);const link=document.createElement('a');link.className='fito-zoom-btn';link.textContent='Consultar capacidad';link.href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent('Hola, quiero consultar el envase '+x.nombre+' y su capacidad para un pedido.');link.target='_blank';link.rel='noopener noreferrer';el.append(link);wrap.append(el)}
     }
     function syncFitoOrderSelection(){
       const chosen=currentModel(),notice=document.getElementById("fitoOrderNotice"),btn=document.getElementById("fitoAddOrderBtn");
-      const priced=currentFitoPrice()!==null,request=isFitoRequest();
-      btn.disabled=!chosen||!priced;notice.hidden=!!chosen&&priced&&!request;
-      btn.textContent=request?"+ Agregar al encargo":"+ Agregar al pedido";
-      notice.textContent=chosen&&!priced?"Venta temporalmente suspendida: el precio no cubre el costo directo registrado.":!chosen?"Elige un modelo para agregarlo a tu lista.":request?"Encargo sujeto a confirmación de existencias, fecha de entrega y condiciones con Fitocosmética. Puedes consultar el precio y enviar tu solicitud.":"";
-      document.getElementById("fitoSelectedModelSummary").textContent=chosen?"✓ Modelo: "+chosen.nombre+(modelInStock(chosen)?" · Disponible":" · Por encargo"):"Modelo por confirmar";
-      document.getElementById("directWaBtn").textContent=chosen?(request?"Solicitar encargo por WhatsApp":"Pedir por WhatsApp"):"Consultar por WhatsApp";
+      const priced=currentFitoPrice()!==null,request=isFitoRequest(),consultOnly=!!chosen&&fitoStockLoaded&&!modelInStock(chosen);
+      btn.disabled=!chosen||!priced||consultOnly;notice.hidden=!!chosen&&priced&&!request;
+      btn.textContent=consultOnly?"Solo consulta desde 100 unidades":request?"+ Agregar al encargo":"+ Agregar al pedido";
+      notice.textContent=consultOnly?"Frasco agotado. Precio referencial; consulta pedidos especiales desde 100 unidades por WhatsApp.":chosen&&!priced?"Venta temporalmente suspendida: el precio no cubre el costo directo registrado.":!chosen?"Elige un modelo para agregarlo a tu lista.":request?"Encargo sujeto a confirmación de existencias, fecha de entrega y condiciones con Fitocosmética. Puedes consultar el precio y enviar tu solicitud.":"";
+      document.getElementById("fitoSelectedModelSummary").textContent=chosen?"✓ Modelo: "+chosen.nombre+(modelInStock(chosen)?" · Disponible":" · A consulta"):"Modelo por confirmar";
+      document.getElementById("directWaBtn").textContent=chosen?(consultOnly?"Consultar desde 100 unidades · WhatsApp":request?"Solicitar encargo por WhatsApp":"Pedir por WhatsApp"):"Consultar por WhatsApp";
     }
     document.getElementById("fitoContinueToPurity").onclick=confirmFitoBottle;
     async function refreshFito(){
@@ -2983,7 +2984,7 @@
         if(!btn){btn=document.createElement('button');btn.type='button';btn.className='bottle-choice-btn';btn.dataset.bottle=key;const label=document.createElement('span');label.className='capacity-vol';label.textContent=bottleLabels[key];btn.append(label);btn.onclick=()=>selectBottle(key);wrap.append(btn)}
         let badge=btn.querySelector('.capacity-stock');if(!badge){badge=document.createElement('span');badge.className='capacity-stock';btn.append(badge)}
         const available=fitoStockLoaded?fitoModels.filter(x=>x.ml===parseInt(key)&&x.disponible===true).length:0;
-        const status=!fitoStockLoaded?'Por confirmar':available?available+' disponible'+(available===1?'':'s'):'No disponible · encargo';
+        const status=!fitoStockLoaded?'Por confirmar':available?available+' disponible'+(available===1?'':'s'):'A consulta · sin stock';
         badge.textContent=status;btn.classList.toggle('stock-yes',available>0);btn.classList.toggle('stock-no',fitoStockLoaded&&available===0);btn.classList.toggle('active',key===currentBottle);btn.setAttribute('aria-pressed',String(key===currentBottle));btn.setAttribute('aria-label',bottleLabels[key]+' · '+status);btn.disabled=false;btn.hidden=false;
       }
       for(const btn of [...wrap.querySelectorAll('button[data-bottle]')].sort((a,b)=>parseInt(a.dataset.bottle)-parseInt(b.dataset.bottle)))wrap.append(btn);
@@ -4040,12 +4041,15 @@
       const directMsg = encodeURIComponent(
 `¡Hola! ${isFitoRequest()?"Quiero solicitar un encargo sujeto a confirmación:":"Quiero consultar/pedir:"}
 • Fragancia: ${perfumeLabel}${selectedPerfume.category ? ` (${selectedPerfume.category})` : ''} — ${selectedPerfume.name&&fitoFragrancesLoaded&&fitoFragrances.some(x=>x.nombre===selectedPerfume.name&&x.disponible)?"Disponible en catálogo":"Disponibilidad por confirmar"}
-• Frasco: ${bottleLabels[currentBottle]||'Sin frasco seleccionado'} — ${currentModel()?.nombre || 'Modelo por confirmar'} — ${modelInStock(currentModel())?'Disponible':fitoStockLoaded?'No disponible, por encargo':'Existencias por confirmar'}
+• Frasco: ${bottleLabels[currentBottle]||'Sin frasco seleccionado'} — ${currentModel()?.nombre || 'Modelo por confirmar'} — ${modelInStock(currentModel())?'Disponible':fitoStockLoaded?'No disponible · a consulta':'Existencias por confirmar'}
 • Intensidad: ${purity}%
 • Cantidad: ${quantity} (${modeLabel})${unitLineWa}
 • ${currentBottle?`Total estimado: ${formatUSD(totalUSD)} / ${formatBS(totalUSD)} (BCV: ${formatRateNum()} Bs. - ${fitoBCVSource} - ${BCV_OFFICIAL_URL})`:"Sin frasco disponible; confirmar existencias."}`
       );
-      document.getElementById('directWaBtn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(window.FitoReferidos?.message(decodeURIComponent(directMsg),currentMode==='detal'&&totalUSD!==null?totalUSD:0,currentMode==='mayor'&&totalUSD!==null?totalUSD:0)||decodeURIComponent(directMsg))}`;
+      const consultBottleOnly=!!currentModel()&&fitoStockLoaded&&!modelInStock(currentModel());
+      const bottleConsult="¡Hola! Quiero consultar un pedido especial de "+Math.max(100,quantity)+" unidades del frasco "+(currentModel()?.nombre||"")+" ("+bottleLabels[currentBottle]+"). Fragancia: "+perfumeLabel+". Concentración: "+purity+"%. ¿Pueden confirmar disponibilidad, precio y plazo?";
+      const finalDirect=consultBottleOnly?bottleConsult:decodeURIComponent(directMsg);
+      document.getElementById('directWaBtn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(window.FitoReferidos?.message(finalDirect,!consultBottleOnly&&currentMode==='detal'&&totalUSD!==null?totalUSD:0,!consultBottleOnly&&currentMode==='mayor'&&totalUSD!==null?totalUSD:0)||finalDirect)}`;
 
       const consultMsg = encodeURIComponent(
 `¡Hola! Quiero consultar disponibilidad de fragancias con mi asesor:
@@ -4089,7 +4093,7 @@ ${selectedPerfume.name ? `• Fragancia(s) seleccionada(s): ${selectedPerfume.na
     }
 
     function addToCart() {
-      if(!currentModel()||currentFitoPrice()===null){syncFitoOrderSelection();document.getElementById("fitoOrderNotice").scrollIntoView({block:"center"});return}
+      if(!currentModel()||currentFitoPrice()===null||(fitoStockLoaded&&!modelInStock(currentModel()))){syncFitoOrderSelection();document.getElementById("fitoOrderNotice").scrollIntoView({block:"center"});return}
       const purity = parseInt(document.getElementById('puritySlider').value, 10);
       const modeKey = currentMode;
       const minQty = getMinQty(modeKey);
@@ -4429,5 +4433,5 @@ ${lines}
     }
 
   </script>
-<script src="../Fraganciasdisponibles-/visor.js" defer></script><script src="../Fraganciasdisponibles-/visual/cine.js" defer></script><script defer src="../Fraganciasdisponibles-/estadisticas.js?v=5" data-app="calculadora"></script><script defer src="./layering.js?v=experience-5"></script><script defer src="../fitocosmetica100-/lanzamiento.js"></script></body>
+<script src="../Fraganciasdisponibles-/visor.js" defer></script><script src="../Fraganciasdisponibles-/visual/cine.js" defer></script><script defer src="../Fraganciasdisponibles-/estadisticas.js?v=5" data-app="calculadora"></script><script defer src="./layering.js?v=guide-6"></script><script defer src="../fitocosmetica100-/lanzamiento.js"></script></body>
 </html>
