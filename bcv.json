@@ -2,7 +2,7 @@
   "moneda": "USD",
   "tasa": 950.7704,
   "fechaValor": "2027-01-04",
-  "consultado": "2027-01-02T02:57:50Z",
+  "consultado": "2027-01-02T10:12:53Z",
   "origen": "https://ve.dolarapi.com/v1/dolares/oficial/ultimo",
   "fuentes": [
     "https://ve.dolarapi.com/v1/dolares/oficial/ultimo",
